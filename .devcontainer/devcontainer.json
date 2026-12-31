@@ -1,0 +1,10 @@
+{
+  "name": "Access Is Not Use | Replication",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "postCreateCommand": "python -m pip install -r requirements-tested.txt && python -m unittest discover -s tests -v",
+  "customizations": {
+    "vscode": {
+      "settings": { "python.defaultInterpreterPath": "/usr/local/bin/python" }
+    }
+  }
+}

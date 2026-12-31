@@ -1,0 +1,7 @@
+# Exact input bytes matter for SHA-256 verification, including mixed CSV line endings.
+* -text
+*.xpt binary
+*.xls binary
+*.xlsx binary
+*.pdf binary
+*.png binary

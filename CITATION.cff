@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using these results or replication files."
+title: "Access Is Not Use: Device Subsidies and Aftercare Capacity in Hearing-Aid Provision"
+authors:
+  - family-names: Tang
+    given-names: Rhibull
+    affiliation: Shenzhen Middle School
+version: 1.5.1
+repository-code: "https://github.com/EcstaticMurdockal/access-is-not-use"
+preferred-citation:
+  type: unpublished
+  title: "Access Is Not Use: Device Subsidies and Aftercare Capacity in Hearing-Aid Provision"
+  authors:
+    - family-names: Tang
+      given-names: Rhibull
+  year: 2026
+  month: 11
+  url: "https://github.com/EcstaticMurdockal/access-is-not-use/blob/main/paper/access-is-not-use.pdf"
