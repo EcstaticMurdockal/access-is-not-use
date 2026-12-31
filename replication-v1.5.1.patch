@@ -1,0 +1,1492 @@
+diff --git a/.devcontainer/devcontainer.json b/.devcontainer/devcontainer.json
+new file mode 100644
+index 0000000..6a02af0
+--- /dev/null
++++ b/.devcontainer/devcontainer.json
+@@ -0,0 +1,10 @@
++{
++  "name": "Access Is Not Use | Replication",
++  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
++  "postCreateCommand": "python -m pip install -r requirements-tested.txt && python -m unittest discover -s tests -v",
++  "customizations": {
++    "vscode": {
++      "settings": { "python.defaultInterpreterPath": "/usr/local/bin/python" }
++    }
++  }
++}
+diff --git a/.gitattributes b/.gitattributes
+new file mode 100644
+index 0000000..50c6132
+--- /dev/null
++++ b/.gitattributes
+@@ -0,0 +1,7 @@
++# Exact input bytes matter for SHA-256 verification, including mixed CSV line endings.
++* -text
++*.xpt binary
++*.xls binary
++*.xlsx binary
++*.pdf binary
++*.png binary
+diff --git a/.gitignore b/.gitignore
+index 2abae29..aeb6e8c 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -10,3 +10,9 @@ __pycache__/
+ *.fmt
+ reproduction_run/
+ replication/nhs_aqp_pretrend_audit/*.png
++.DS_Store
++Thumbs.db
++.env
++.env.*
++.ipynb_checkpoints/
++*.synctex.gz
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 068a7bf..4daf344 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,9 @@
+ # Release history
+ 
++## v1.5.1
++
++Adds the manuscript and source, a normalized benchmark plot, a replication guide and a Python 3.12 development container. The two-group solver evaluates trial demand with scalars and checks its capacity residual. The offline runner executes the model once and records input verification. The prior script name remains available. The archived data, model assumptions and reported numerical results are unchanged.
++
+ ## v1.5.0
+ 
+ Adds reproducible analyses of professional consultation after a subsidized purchase in Tokyo, purchase histories in France, US audiology visits and guided rehabilitation for existing Swedish users. Two additional checks cover Korean use surveys and NHS fitting versus pathway counts. Each result includes a cited public input and an offline rebuilding command. These sources leave the subsidy effect on a clinic’s existing patients’ follow-up unidentified.
+diff --git a/CITATION.cff b/CITATION.cff
+new file mode 100644
+index 0000000..eb06f26
+--- /dev/null
++++ b/CITATION.cff
+@@ -0,0 +1,18 @@
++cff-version: 1.2.0
++message: "Please cite the paper when using these results or replication files."
++title: "Access Is Not Use: Device Subsidies and Aftercare Capacity in Hearing-Aid Provision"
++authors:
++  - family-names: Tang
++    given-names: Rhibull
++    affiliation: Shenzhen Middle School
++version: 1.5.1
++repository-code: "https://github.com/EcstaticMurdockal/access-is-not-use"
++preferred-citation:
++  type: unpublished
++  title: "Access Is Not Use: Device Subsidies and Aftercare Capacity in Hearing-Aid Provision"
++  authors:
++    - family-names: Tang
++      given-names: Rhibull
++  year: 2026
++  month: 11
++  url: "https://github.com/EcstaticMurdockal/access-is-not-use/blob/main/paper/access-is-not-use.pdf"
+diff --git a/MANIFEST_SHA256.json b/MANIFEST_SHA256.json
+index ef72e01..64bcc72 100644
+--- a/MANIFEST_SHA256.json
++++ b/MANIFEST_SHA256.json
+@@ -1,11 +1,18 @@
+ {
+-  ".gitignore": "f10c0a0c919d4efe2bb4b186063d63b398ca5f93cfaaeb8d278c14833437f25f",
+-  "CHANGELOG.md": "2b7a08b9874ad79ded4f78fa2c4a9083eb522ff8c849b0d736cda8df2a82f7c2",
+-  "README.md": "ff49c815f4093566815456ffcf7bd0aa529fc9cd25a88dd639675800fa4c6448",
++  ".devcontainer/devcontainer.json": "1f9a4240b4ab35065c4b7cd1f185fa56d6bc4e70cda946acf3119264f59d3a28",
++  ".gitattributes": "bb1620641eaa56843aabf6d6901d59d4c6e61a76d0915a6d7448a6424505e4a0",
++  ".gitignore": "38b2c2a9f914dce9cc79daecc4b9f0b6816e9a63c0c880f60d1f17676288235d",
++  "CHANGELOG.md": "788993ca457f912f147a0b438da5c6ee569cd66b4c23f3fedf7c3ed9fe27323b",
++  "CITATION.cff": "bf18f5da1129697541978f0cb35a9db17a040d5cfc6989549afe7b9e832f76c9",
++  "README.md": "4a5a128be7f26a2fc29d697f1406ba30a20a260e40edef8d1a355cf77c33a9a8",
++  "REPLICATION.md": "106f71170a3388dfeb82c560226a19e31bc35521fe5e901a166d16e5010f58a4",
+   "RESULTS_MAP.csv": "c144d7d51f4c289a086bb71338f791c5edf919f82039f987bc31eb1cb47fdd7c",
+-  "VERSION": "acb57a7135b2d7d6e665f67f056e21353023b93835f54def1ae523bf76f1bfb3",
++  "VERSION": "dfe7d71b3f428eb73ed853f8fded65e2986896e21d69f45ebf06bb623b450e14",
++  "benchmarks/model_equilibrium.py": "f350311ae1ac25068c36c7083d0c3f23c422000bb26379c86d9beeb02b634a8b",
+   "build_visuals.py": "97b5bd3655867275dad36fa590b9c98656334b4c9aedcbc813d1b86db094198a",
+   "data_provenance.json": "475df3c8d86feb991b91235aef775bbcf0a5bcd65df54b63bdc85851b766c527",
++  "docs/benchmark.py": "64137220d4f51e9435491a0a3b6f591fb2dea3ae4689f390ff8c084b3cac57dc",
++  "docs/benchmark.svg": "6d7b42e85b810bb9e0976670de14a7211524b391d50ca0a6af5d0bed8b6f3271",
+   "figures/benchmark_access_support_tradeoff.pdf": "f88ab20aaaaa04e30bb4074188ba9f64df917437c8d6893127de6b17dd441d50",
+   "figures/capacity_regimes.pdf": "453fe45895a70729ecc1f5ef43526c3b9e24750af5d3b43d2a0b4ad575f67547",
+   "figures/causal_evidence_map.pdf": "480292e1519651779ddac90d208eb40b587acea43f282c298e8451acf1d11010",
+@@ -29,6 +36,8 @@
+   "nhanes_raw/P_AUX.xpt": "0b7263c229d558e651de2a22207634266b8abf6e97827ba21c4568a0e1f6c4ea",
+   "nhanes_raw/P_DEMO.xpt": "2e46c6c26bf77cd8989f64011ace12cbf42c0f3e03414eb59acc5328c8f87913",
+   "nhanes_reproduction_results.json": "035e3501734e77feeaf1ae98347dfbd28dd4f297ec6ad8a307799e4a6940857d",
++  "paper/access-is-not-use.pdf": "cf16ad8f1f0743357df8c125d5dfbf8cc075bfa6c1ef1ee6dd3880009645e023",
++  "paper/access-is-not-use.tex": "463faf3a85d80473ae152c3a62ff0b2bd69cd1415efc16d23409d895fbe79eb7",
+   "publication_diagrams.py": "52adb10b7070686a813b9db42de3b483a10cd1d7e01735595b9dbf9684167f15",
+   "replication/audit_nhs_aqp_pretrends.py": "172103f734a7db8331752d12e270b1c444141663aee420d8b621b443d3069cbd",
+   "replication/booking_release/README.md": "c6b55df0bda5084db94b69aabb6a73611ac923b00b889f635c4e466b229c3d38",
+@@ -236,7 +245,7 @@
+   "replication/uk_queues/results/matching_audit.json": "a202c29fb51e0dadb1f4633db029adda7ca2971790b35033318930b28097cb1c",
+   "replication/uk_queues/results/paired_summaries.csv": "36fa28f1d015cd50960e544d8d7fe4402c3bdde84c16432d04f92e0571ab0750",
+   "replication/uk_queues/results/provider_waits.csv": "4c9ee87de5653cd3cd09dba490a4ed4a7da8f4f25c160952e73a923519e2a3ce",
+-  "reproduce_all.py": "6ad7e655f12657829840cbe67a43d944f3a08288d884b00e86f1141b273ce163",
++  "reproduce_all.py": "057b682fd8e584f42660a8aee434de206e77471d3438bc1402eda511aae65093",
+   "reproduce_nhanes_access_use.py": "2291652f14a69ccd9b10740d7e7af0ac998f57c33aee0f5c9e520df280268d7a",
+   "requirements-finals.txt": "9b654091a3503b3c29c573141eb4e40fecc69b03eac7b2cd1cbef0086492f312",
+   "requirements-tested.txt": "c866adb2c59bab0387a6fdfdc6531b721988f9197de3008c85fbac768af78b52",
+@@ -263,12 +272,13 @@
+   "research_audit_20261124/supply_response_results.json": "d5d171f65ed14947f2e94e81ed3a18c122d4ef5d8e380c11b827e0e1228c1bae",
+   "research_audit_20261124/supply_response_table.tex": "922a375b826ad1f042098c42c480281943a2458ef1c412b786a4c21bbfdaad99",
+   "run_finals_replication.py": "92eede2d1611be402a9b3ccc40489d78418d0eb28e38ac59b6bd9c24795d0fde",
++  "tests/test_model_equilibrium.py": "efebc6ef84aabdbddc6675da1ceace656afea56871735c34d03559ed0411b137",
+   "tikz/causal_evidence_map.tex": "e4142dec057d037b250c3668ff489228d03280227f394a811fb80af78b3bb7ec",
+   "tikz/model_mechanism_illustrated.tex": "da49c30506ddfcfd543587e3bd5535aa402d7bd726b5b39357ac325ae75a74c4",
+   "validation/README.md": "22206f1bebea2489507f4e692875d89443d0faca9f6deb07aadadbb2a45470b1",
+   "validation/analysis_report.json": "4e3428d38269e67c384fe29c61e8c11b8850362e5ccad37a51cd4187dc73d52f",
+   "verification_results.json": "ebcd134e507dea63ceba73af8112832f79455c9997b40330ec9fd32f1d74c6d1",
+-  "verify_models.py": "ec10b55c799e8d418828ca92b578b4dea4b8fe36ae646e3cb322813f00fdab7b",
+-  "verify_models_round28.py": "ec10b55c799e8d418828ca92b578b4dea4b8fe36ae646e3cb322813f00fdab7b",
++  "verify_models.py": "452186650ee542fd06758da1ea112253cc99216efb8bf5be9677b5b52b3097b1",
++  "verify_models_round28.py": "c9baa8bcec7f1e544c380286177480186e9f863122e79f5c11b847521e6c43af",
+   "visual_audit_additions.py": "43a76beab0d776c2aed0011c4dc475609dc7857424fb188aa20b7a80bbef4d43"
+ }
+diff --git a/README.md b/README.md
+index 36fc9a8..f4cf553 100644
+--- a/README.md
++++ b/README.md
+@@ -1,144 +1,67 @@
+-# Access Is Not Use — finals replication
++<div align="center">
+ 
+-Version v1.5.0 contains the numerical results, data, code and figure sources for the finals manuscript. RESULTS_MAP.csv identifies the inputs, outputs and rebuilding commands for the figures and tables. Download the release archive or clone the matching tag:
++# Access Is Not Use
+ 
+-    git clone --branch v1.5.0 --depth 1 https://github.com/EcstaticMurdockal/access-is-not-use-codes.git
+-    cd access-is-not-use-codes
++### Device Subsidies and Aftercare Capacity in Hearing-Aid Provision
+ 
+-## Purchase and aftercare evidence
++**Rhibull Tang** · Shenzhen Middle School  
++Research paper · November 2026
+ 
+-From the repository root, run the four analyses reported in the revised manuscript:
++[**Read the paper**](paper/access-is-not-use.pdf) &nbsp; · &nbsp; [Model](verify_models.py) &nbsp; · &nbsp; [Public evidence](replication/public_hearing_evidence) &nbsp; · &nbsp; [Results index](RESULTS_MAP.csv) &nbsp; · &nbsp; [Replication guide](REPLICATION.md)
+ 
+-    python replication/public_hearing_evidence/replicate.py
++</div>
+ 
+-This offline command uses only the Python standard library. It reconstructs the Tokyo subsidy-recipient consultation bounds, the French eight-year purchase-history decomposition, clinic visit contrasts from the US screening trial and questionnaire contrasts for established Swedish users. Source tables, calculations and limits of interpretation are listed in the [evidence package](replication/public_hearing_evidence/README.md). With the finals requirements installed, append `--extended` to include the Korean survey and the English pathway checks. The full numerical command below includes all six.
++## Who gets the next appointment?
+ 
+-## Reproduce the numerical results
++A public hearing program can pay for another hearing aid or for another hour of an audiologist’s time. A new user may need several adjustments. If the clinic is fully booked, whose appointment moves, and how much does that lost visit matter?
+ 
+-Create and activate a Python 3.12 virtual environment. From the extracted archive root, run:
++The paper models the decision to buy a hearing aid and the allocation of follow-up care together. **Two clinics can deliver the same care today and distribute the cost of an extra fitting differently tomorrow.** If a clinic reserves appointments by group, the new user draws time from that group. With a common appointment pool, even patients who receive no subsidy can lose time.
+ 
+-```sh
+-python -m pip install -r requirements-finals.txt
+-python run_finals_replication.py
+-```
+-
+-The full command uses public downloads for the CMS, Census, PRICE and Jiang inputs (about 200 MB). SHA-256 checks identify exact releases. The PRICE workbook stays in memory and only aggregate results are written. The CMS and Census raw files are cached under their module. The code stops if any stage fails. `RESULTS_MAP.csv` links the figures and tables to their inputs, scripts and outputs. Each empirical module has its own README. For baseline computations using the included data, run `python reproduce_all.py --analysis-only`. To regenerate the eyeglass and Medicare plots, use the plot commands in their READMEs with an installed copy of Arial.
+-
+-The v1.4.0 numerical pipeline was rerun from its extracted release. See `replication/clean_reproduction/2026-11-25-validation.json` for input treatment, checks, and new result hashes. The waiting-list and registration analyses and the booking checks run offline. From the archive root, run the scripts below with Python 3. The Lewisham PDF check requires Poppler's pdftotext. The parliamentary return is archived as HTML and requires only the Python standard library. Each module README identifies its source, population and unit. To regenerate the signed wait-gap figure, run the plot command in replication/uk_queues/README.md.
+-
+-    python replication/uk_queues/reproduce.py
+-    python replication/london_queues/verify_lewisham_queues.py
+-    python replication/ni_audiology/reproduce.py
+-    python replication/korea_registration/standardize.py
+-    python replication/booking_release/check_appointment_release.py
+-
+-The proof checks cover the constrained optimum, cross-group adoption, buyer surplus, one-sided capacity responses, individual use and benefit, and the open-ended device-age stock. The `targeted_buyer_surplus` result re-solves the market after small subsidy increases. In the three Appendix A.3 examples the adoption derivative is 5/12 throughout and the target group's surplus derivatives are -1/16, 0 and 1/16, per unit increase in the subsidy rate. Run the checks independently with the Python standard library. The baseline model runner also compares its actual age projections to the cohort ledger.
+-
+-    python replication/model_checks/check_revision.py
+-
+-The policy ranking bounds use the same two-group reference equilibrium. Run `python replication/model_checks/ranking_bounds.py` to rebuild `ranking_bounds.json` and `ranking_bounds_table.tex` in that directory. The script checks a ranking reversal by solving policy changes under two valuation distributions. The midpoint bid is a sensitivity assumption. At fixed cost and policy responses, changing the external-benefit weight from 0.50 to 0.40 changes the H lower bound from +0.048864 to −0.003505. The break-even value is stored under gaps.H.lower_bound_zero_eta in ranking_bounds.json. To reproduce the linked clinical-pool example, run `python replication/pool_response/verify_pool_response.py`. It prints the exact and numerical responses for additive and complementary care. The full runner saves them in `pool_results.json`.
+-
+-To reproduce the equal-outlay comparison in the paper, run the following command from the archive root after installing the listed dependencies:
+-
+-    python replication/model_checks/policy_incidence.py
+-
+-This writes `policy_incidence.json`, `incumbent_valuation_table.tex` (panel A) and `policy_incidence_table.tex` (panel B) next to the script. The JSON field `lost_follow_up` reports displaced minutes by incumbent group, private values in model money per minute, and the components of net welfare per marginal dollar of the group-H subsidy. One effective unit is displayed as ten minutes for illustration. It compares two group subsidies, a purchase of clinical capacity, and a subsidy coupled with enough capacity to preserve support. The JSON also gives the distribution of losses under pooling and reservation, the break-even cost of capacity and the break-even welfare weight. All values are illustrative. The checks independently re-solve each policy for the same small positive budgets.
++[![Illustrative model at fixed capacity. Raising the subsidy from 0 to 0.49 increases adoption by 52.02 percent and reduces support per adopter by 34.22 percent.](docs/benchmark.svg)](figures/benchmark_access_support_tradeoff.pdf)
+ 
++*Figure 1 in this overview · [Paper §8.1, Figure 5](paper/access-is-not-use.pdf) · [Rebuild the chart](docs/benchmark.py).* The curves follow a model economy with a fixed amount of clinic time. They describe adoption and support per adopter. Actual hours of hearing-aid use remain unmeasured in this exercise.
+ 
+-The clean-run record and verification scripts are in `replication/clean_reproduction/`. Its dated validation record documents the audited baseline and Medicare outputs and the source download checks. The additional trial analyses use the external studies' randomized assignments. The Norwegian analysis uses published coefficients. HSP series are transcribed.
++## What can the data tell us?
+ 
+-## Match paper notation to output fields
++| Question | Evidence | What remains unknown |
++|:--|:--|:--|
++| Who bought a device? | In [France](replication/public_hearing_evidence/france), buyers with no claim in the previous eight years accounted for about **87%** of the 2018–21 increase in purchasers outside the low-income CSS scheme. | An eight-year gap can also precede a replacement. |
++| Did new users seek help? | In [Minato City, Tokyo](replication/public_hearing_evidence/minato), at least **292 of 419** survey respondents reporting no prior use also reported professional consultation after a subsidized purchase in FY2022–23. | The published totals bound the overlap. They omit appointment length. |
++| How much did visits increase? | In a [US randomized screening trial](replication/public_hearing_evidence/peer), combined screening yielded **21 more audiology visits per 100 survivors** over a year than usual care. | The study varied screening and did not track care lost by existing users. |
+ 
+-In `verification_results.json`, the row of `group_results` with `w_L = 0.2` is the worked two-group example. The eligible population is normalized to one, `w_H = 1`, and `K = 0.3`. Add `n_L` and `n_H` to recover total adoption (0.421). Weight them by `w_L` and `w_H` before adding to obtain load (0.259). The output `h` is service per load unit (1.160). Multiplying it by the corresponding group weight gives service per adopter (0.232 and 1.160). These are rounded illustrative model outputs.
++The missing comparison is the care an existing user would have received if a new fitting had not taken place. Estimating that effect requires patient histories linked to the same clinic’s appointment records. The paper therefore reports how policy rankings change with the assumed value of displaced care.
+ 
+-| Output fields | Interpretation |
+-| --- | --- |
+-| `C_L` and `C_H` in each `group_results` row | Loss of gross benefit across existing users per additional entrant from the indicated group, holding capacity and the other group mass fixed. |
+-| `W_sL` and `W_sH` in each `group_results` row | Marginal welfare per unit increase in the specified group subsidy rate. A per-budget-dollar comparison also requires the marginal change in public outlay. |
+-| `device_policy_episode_check.levels.refit_hazards` | Age-specific refitting probabilities, written as σ in the paper. |
+-| `illustrative_units` in `replication/booking_release/checks.json` | `rostered` and `booked` are available time and time reserved for new users. `new_users` and `incumbents` are time delivered to the two cohorts. |
++## From the model to the paper
+ 
+-In this archive the final entry of `device_age_aggregation_checks` → `next_stock_by_age` includes survivors already in the open-ended class. In both four-bin examples, 0.1392 enter that class and 0.0684 remain there, for a total of 0.2076. The earlier v1.3.1 calculation recorded only the 0.1392 entering. This changes those two projected terminal values in `verification_results.json`. The current-period allocation and empirical results are the same.
++| Manuscript | Computation | Inspect the result |
++|:--|:--|:--|
++| §§3–5 · Adoption and shared capacity | [Equilibrium solver](verify_models.py) | [Baseline and two-group results](verification_results.json) |
++| §6 · Who gives up care? | [Pooled and reserved appointments](research_audit_20261124/reserved_capacity.py) | [Allocation responses](research_audit_20261124/reserved_capacity_results.json) |
++| §8 · What does an extra public dollar buy? | [Equal-budget policy comparison](replication/model_checks/policy_incidence.py) | [Benefits, displaced time and costs](replication/model_checks/policy_incidence.json) |
++| §8 · When does the ranking change? | [Valuation bounds](replication/model_checks/ranking_bounds.py) | [Sensitivity results](replication/model_checks/ranking_bounds.json) |
++| Appendix L · Numerical validation | [Equilibrium tests](tests/test_model_equilibrium.py) | [Stress checks](research_audit_20261124/distribution_stress_results.json) |
+ 
+-After a run from the extracted archive, the following command compares the current numerical files to their expected hashes. The default comparison without the last flag remains available for the published base tag.
++## Reproduce a result
+ 
+-    python replication/clean_reproduction/verify_outputs.py --base . --cms replication/medicare_spillover_pilot --current-supplement
+-
+-## Run only the offline baseline
+-
+-The historical baseline can be inspected at tag v1.3.1. The following commands run this subset from this checkout. MANIFEST_SHA256.json records the pre-run release files.
+-
+-Use Python **3.12** (tested patch version 3.12.14). Create an isolated environment:
++From the repository root, run the following command with Python 3.9 or later. It rebuilds four public-data analyses offline using only the standard library.
+ 
+ ```sh
+-python -m venv .venv
++python replication/public_hearing_evidence/replicate.py
+ ```
+ 
+-Activate on macOS/Linux with `source .venv/bin/activate`, or on Windows PowerShell with `.venv\Scripts\Activate.ps1`. Then:
++Open the [Minato results](replication/public_hearing_evidence/minato/results.csv) and find the 2022–23 row. The separate annual totals imply a minimum overlap of 142 + 150 = 292 respondents. Dividing by 419 gives the **69.69% lower bound** above.
++
++For the model and the full offline baseline, use a fresh Python 3.12 environment.
+ 
+ ```sh
+ python -m pip install -r requirements-tested.txt
++python -m unittest discover -s tests -v
+ python reproduce_all.py --analysis-only
+ ```
+ 
+-Dependency installation requires internet access. The supplied-data analyses run offline. The runner first verifies source-data hashes, reconstructs the AQP panel from 32 XLS workbooks, and executes the model, NHANES, sensitivity, and AQP diagnostic scripts. Failures stop execution with a nonzero exit code. Inspect `reproduction_run/report.json` and the numbered logs. Generated results are overwritten when rerun; source inputs are not.
+-
+-### What counts as success
+-
+-- `reproduction_run/report.json`: `status` is `passed`.
+-- NHANES final primary sample: **197**; adjusted odds ratio **2.816264656159935**, absolute tolerance **1e-8**.
+-- Generalized model audit: **1,495 accepted** configurations out of 1,500, **zero sign failures**; seed **20261124**. Skipped cases are reported, not counted as successful tests.
+-- `replication/nhs_aqp_data/ccg_month_panel.csv`: **6,754 rows, 76 columns**, reconstructed from all 32 supplied workbooks.
+-- Individual scripts write their detailed results listed in `RESULTS_MAP.csv`.
+-
+-The output report contains actual elapsed times and environment versions. Numerical agreement is the test target; timestamps, operating systems and fonts may change PDF bytes.
+-
+-## Optional figure regeneration
+-
+-`python reproduce_all.py` and `python reproduce_all.py --analysis-only` both run the baseline numerical analyses. To also regenerate programmatic figures, use:
+-
+-```sh
+-python reproduce_all.py --figures
+-```
+-
+-Figure regeneration requires licensed Arial, XeLaTeX, TikZ, standalone and fontspec. Arial must be discoverable by both Matplotlib and XeLaTeX; font files are not redistributed. The builder checks fonts before overwriting supplied plots. The mechanism diagram is rebuilt from tikz/model_mechanism_illustrated.tex. Its typeset PDF and a PNG preview are included.
+-
+-A fresh-directory numerical run is recorded under `validation/`. Dependency installation has not been independently tested in a new virtual environment on every operating system. For the subsequent same-host validation of the 11 programmatic baseline figures, see the records under `replication/clean_reproduction/`.
+-
+-The manuscript, its LaTeX text, and its cover are not distributed in this code repository. Paper compilation is outside this package's scope.
+-
+-## Navigate the results
+-
+-`RESULTS_MAP.csv` covers the 12 baseline figures and three additional figures in the finals manuscript (Medicare event study, school voucher trial and English wait distributions). It gives the source, output path and applicable command for each figure and computational result family. Static conceptual/evidence tables and proofs are authored in the manuscript with citations; they are not estimated outputs. The paper appendices contain proofs, empirical sensitivity, algorithms and replication instructions; consult the current paper for appendix numbering.
+-
+-## Source data and limitations
+-NHANES P_DEMO, P_AUQ and P_AUX are public CDC 2017–March 2020 pre-pandemic data. Source URLs and SHA-256 hashes are in data_provenance.json. AUQ144=1 is less than ONE year since specialist testing; AUQ153=3 or4 means at least four hours/day. The five-year alternative uses AUQ144=1 or2. The primary OR is a selected-user cross-sectional association, not a service or congestion effect.
+-
+-HSP CSVs are manual transcriptions of cited official statistics. The HSP plot reads the transcribed CSV directly; it is not an automated download from the official source. The package includes all 32 original NHS workbooks and their source-URL/hash manifest. replication/build_nhs_aqp_panel.py --offline reconstructs ccg_month_panel.csv before the diagnostic script runs. The reconstructed 6,754-row, 76-column CSV matched the earlier panel byte for byte. Provisional Monitor treatment dates remain disputed; reproducible outcomes do not validate treatment timing.
+-
+-MANIFEST_SHA256.json records all distributed files except itself; data_provenance.json identifies immutable inputs. Outputs may be overwritten by reproduction. PDF bytes can differ because of timestamps/font/rendering versions; numerical validation uses tolerances. The baseline calculations run offline with the supplied public inputs once dependencies are installed. The full numerical run uses the additional public inputs listed above. External articles cited in the paper are not all archived here.
+-
+-
+-## Scientific scope and reuse
+-
+-The core model concerns a selected locally substitutable post-fitting support pool, `K = K^A`, not total health-system capacity. Institutional roles and separate task pools are described in the manuscript. Broader applications require the stated complementarity, congestion, allocation and valuation assumptions; they do not inherit hearing-aid estimates. NHANES associations, HSP administrative counts, and AQP diagnostics do not identify the complete congestion mechanism.
+-
+-Third-party data retain their source terms; source URLs and hashes do not confer a new license. No blanket license for third-party data, fonts, or artwork is granted by this release. Code is made available for inspection and replication; a separate open-source license has not been designated.
+-
+-For errors, open a GitHub issue with the release tag, command, Python/package versions, and the relevant non-sensitive error log. Do not upload credentials or private records.
+-
+-## Matched-baseline institutional check (v1.3.1)
+-
+-`research_audit_20261124/reserved_capacity.py` compares pooled support with group-reserved capacity. Group reservation shares are set once from the reference equilibrium and held fixed during subsidy perturbations. All five institutional rules have the same baseline adoption and delivered support. The code verifies the analytical response matrix, the resource identity, the pooled limit and the fully reserved limit. It writes CSV/JSON results and the generated table. Within-group congestion persists at full reservation. These are illustrative local comparative statics, not an estimated institutional effect.
+-
+-## Local supply-response boundary
+-
+-`research_audit_20261124/supply_response.py` holds the reference equilibrium fixed and varies the local response of capacity to a group subsidy. Contraction, partial expansion, exact offset and stronger expansion are checked using analytic, centered-difference and feasible right derivatives. This is a conditional comparative-static check, not an estimated supply function or welfare ranking.
+-
+-## Influence diagnostics
+-
+-`research_audit_20261124/nhanes_influence.py` refits the primary model after each participant deletion and each contributing masked-PSU exclusion (240 fits). Outputs include every deletion and survey-weight concentration. Deletion ranges are not confidence intervals; weights are not recalibrated. This check does not address unmeasured confounding or selection into current use.
++See the [replication guide](REPLICATION.md) for expected values, optional downloads, figure generation and the paper build. The [input ledger](data_provenance.json) records data checksums. [Version 1.5.0](https://github.com/EcstaticMurdockal/access-is-not-use-codes/tree/6e1b7185721ce3d5dcc38c899fa3d1ede6ec9064) preserves the original computations cited in the paper.
+ 
+-## Exploratory policy-spillover extension
++---
+ 
+-The [Medicare spillover pilot](replication/medicare_spillover_pilot/README.md) contains a separate public-data state-level DiD analysis and a Census insurance-coverage check. The full runner includes this module. The offline baseline command omits it. The primary utilization estimate is imprecise and indistinguishable from zero; this is not a validated hearing-aid congestion estimate. Source downloads, hashes, commands, all outcomes and diagnostics are provided.
++**Citation**  
++Tang, Rhibull. 2026. *Access Is Not Use: Device Subsidies and Aftercare Capacity in Hearing-Aid Provision.* Research manuscript, Shenzhen Middle School. [PDF](paper/access-is-not-use.pdf) · [LaTeX](paper/access-is-not-use.tex) · [Citation file](CITATION.cff)
+diff --git a/REPLICATION.md b/REPLICATION.md
+new file mode 100644
+index 0000000..55424a6
+--- /dev/null
++++ b/REPLICATION.md
+@@ -0,0 +1,142 @@
++# Replication guide
++
++[Paper](paper/access-is-not-use.pdf) · [Overview](README.md) · [Results index](RESULTS_MAP.csv) · [Input ledger](data_provenance.json)
++
++The working tree includes the published inputs for the offline analyses and the reference outputs. Run from the repository root. Reruns rewrite derived files. Keep a clean checkout for comparison. Use Python 3.12 without optimization flags so that numerical assertions run.
++
++## Choose a run
++
++| Scope | Command | Requirements |
++|---|---|---|
++| Four studies of purchase and aftercare | `python replication/public_hearing_evidence/replicate.py` | Python 3.9+, offline |
++| Six studies including Korea and England | `python replication/public_hearing_evidence/replicate.py --extended` | Above plus xlrd |
++| Core model only | `python verify_models.py` | NumPy and SciPy |
++| Offline baseline, including NHANES and NHS | `python reproduce_all.py --analysis-only` | [Tested versions](requirements-tested.txt) |
++| Extended numerical pipeline | `python run_finals_replication.py` | [Full requirements](requirements-finals.txt), network, Poppler pdftotext |
++| README benchmark | `python docs/benchmark.py` | NumPy and SciPy |
++
++For local setup, create a virtual environment with `python -m venv .venv`. Activate with `source .venv/bin/activate` on macOS or Linux, or `.venv\Scripts\Activate.ps1` in PowerShell. Install the dependencies for the chosen run with `python -m pip install -r requirements-tested.txt` or `python -m pip install -r requirements-finals.txt`. The [development container](.devcontainer/devcontainer.json) sets up the baseline dependencies and runs the unit tests.
++
++## How the model is checked
++
++In a binding shared pool, each group contributes its allocation weight times its number of adopters to caseload. The solver finds the service intensity that exhausts capacity. Trial evaluations use scalar demand for the two groups, then compute the response matrix at the solution. A residual check catches extremely small capacities. Cases with no feasible positive load produce an explicit error.
++
++```sh
++python -m unittest discover -s tests -v
++python benchmarks/model_equilibrium.py
++```
++
++The tests compare the optimized code with an independent vector implementation across 68 parameter choices, check archived derivatives, and exercise small capacities, corner solutions and invalid inputs. To compare timings with a trusted checkout of [v1.5.0](https://github.com/EcstaticMurdockal/access-is-not-use-codes/tree/6e1b7185721ce3d5dcc38c899fa3d1ede6ec9064), pass `--reference ../access-is-not-use-codes/verify_models.py --repeat 5`. The benchmark times only the 1,000-case two-group derivative check. It alternates run order and verifies that the numerical summaries agree. The broader distribution check below uses a different seed and sample.
++
++## Expected offline results
++
++| Check | Expected result |
++|---|---|
++| Input verification | All 86 ledger entries match their SHA-256 digests |
++| Runner | 11 successful stages, recorded in `reproduction_run/report.json` |
++| NHANES | Primary sample 197, adjusted odds ratio 2.8162646562 within 1e−8 |
++| NHS | 32 original workbooks yield a panel of 6,754 rows and 76 columns |
++| Distribution stress test | 1,495 eligible cases among 1,500 draws, zero sign failures, seed 20261124 |
++| Influence diagnostics | 197 participant deletions and 43 masked primary sampling unit exclusions |
++
++The full command uses about 200 MB of additional public downloads from CMS, Census, PRICE and Jiang. The PRICE workbook stays in memory. The CMS and Census modules cache their raw inputs locally. The historical byte comparison expects the original Linux numerical environment. Differences in BLAS, operating system, serialization and fonts can affect exact bytes. Inspect a failure before interpreting a difference. The [clean reproduction notes](replication/clean_reproduction/README.md) describe historical checks, including the earlier duplicate solver invocation.
++
++## Build the paper
++
++The [94-page manuscript](paper/access-is-not-use.pdf) omits the competition cover. Its section and printed page numbers match the original. The editable [source](paper/access-is-not-use.tex) reads the PDF figures and table fragments in this repository. With a full TeX Live installation, run the following command three times from the root to settle references and the contents page.
++
++```sh
++pdflatex -no-shell-escape -halt-on-error -output-directory=paper paper/access-is-not-use.tex
++```
++
++## Supplementary analyses
++
++The waiting-list and registration analyses and the booking checks run offline. From the archive root, run the scripts below with Python 3. The Lewisham PDF check requires Poppler's pdftotext. The parliamentary return is archived as HTML and requires only the Python standard library. Each module README identifies its source, population and unit. To regenerate the signed wait-gap figure, run the plot command in replication/uk_queues/README.md.
++
++    python replication/uk_queues/reproduce.py
++    python replication/london_queues/verify_lewisham_queues.py
++    python replication/ni_audiology/reproduce.py
++    python replication/korea_registration/standardize.py
++    python replication/booking_release/check_appointment_release.py
++
++The proof checks cover the constrained optimum, cross-group adoption, buyer surplus, one-sided capacity responses, individual use and benefit, and the open-ended device-age stock. The `targeted_buyer_surplus` result re-solves the market after small subsidy increases. In the three Appendix A.3 examples the adoption derivative is 5/12 throughout and the target group's surplus derivatives are -1/16, 0 and 1/16, per unit increase in the subsidy rate. Run the checks independently with the Python standard library. The baseline model runner also compares its actual age projections to the cohort ledger.
++
++    python replication/model_checks/check_revision.py
++
++The policy ranking bounds use the same two-group reference equilibrium. Run `python replication/model_checks/ranking_bounds.py` to rebuild `ranking_bounds.json` and `ranking_bounds_table.tex` in that directory. The script checks a ranking reversal by solving policy changes under two valuation distributions. The midpoint bid is a sensitivity assumption. At fixed cost and policy responses, changing the external-benefit weight from 0.50 to 0.40 changes the H lower bound from +0.048864 to −0.003505. The break-even value is stored under gaps.H.lower_bound_zero_eta in ranking_bounds.json. To reproduce the linked clinical-pool example, run `python replication/pool_response/verify_pool_response.py`. It prints the exact and numerical responses for additive and complementary care. The full runner saves them in `pool_results.json`.
++
++To reproduce the equal-outlay comparison in the paper, run the following command from the archive root after installing the listed dependencies:
++
++    python replication/model_checks/policy_incidence.py
++
++This writes `policy_incidence.json`, `incumbent_valuation_table.tex` (panel A) and `policy_incidence_table.tex` (panel B) next to the script. The JSON field `lost_follow_up` reports displaced minutes by incumbent group, private values in model money per minute, and the components of net welfare per marginal dollar of the group-H subsidy. One effective unit is displayed as ten minutes for illustration. It compares two group subsidies, a purchase of clinical capacity, and a subsidy coupled with enough capacity to preserve support. The JSON also gives the distribution of losses under pooling and reservation, the break-even cost of capacity and the break-even welfare weight. All values are illustrative. The checks independently re-solve each policy for the same small positive budgets.
++
++
++The clean-run record and verification scripts are in `replication/clean_reproduction/`. Its dated validation record documents the audited baseline and Medicare outputs and the source download checks. The additional trial analyses use the external studies' randomized assignments. The Norwegian analysis uses published coefficients. HSP series are transcribed.
++
++## Match paper notation to output fields
++
++In `verification_results.json`, the row of `group_results` with `w_L = 0.2` is the worked two-group example. The eligible population is normalized to one, `w_H = 1`, and `K = 0.3`. Add `n_L` and `n_H` to recover total adoption (0.421). Weight them by `w_L` and `w_H` before adding to obtain load (0.259). The output `h` is service per load unit (1.160). Multiplying it by the corresponding group weight gives service per adopter (0.232 and 1.160). These are rounded illustrative model outputs.
++
++| Output fields | Interpretation |
++| --- | --- |
++| `C_L` and `C_H` in each `group_results` row | Loss of gross benefit across existing users per additional entrant from the indicated group, holding capacity and the other group mass fixed. |
++| `W_sL` and `W_sH` in each `group_results` row | Marginal welfare per unit increase in the specified group subsidy rate. A per-budget-dollar comparison also requires the marginal change in public outlay. |
++| `device_policy_episode_check.levels.refit_hazards` | Age-specific refitting probabilities, written as σ in the paper. |
++| `illustrative_units` in `replication/booking_release/checks.json` | `rostered` and `booked` are available time and time reserved for new users. `new_users` and `incumbents` are time delivered to the two cohorts. |
++
++In this archive the final entry of `device_age_aggregation_checks` → `next_stock_by_age` includes survivors already in the open-ended class. In both four-bin examples, 0.1392 enter that class and 0.0684 remain there, for a total of 0.2076. The earlier v1.3.1 calculation recorded only the 0.1392 entering. This changes those two projected terminal values in `verification_results.json`. The current-period allocation and empirical results are the same.
++
++After a run from the extracted archive, the following command compares the current numerical files to their expected hashes. The default comparison without the last flag remains available for the published base tag.
++
++    python replication/clean_reproduction/verify_outputs.py --base . --cms replication/medicare_spillover_pilot --current-supplement
++
++## Optional figure regeneration
++
++`python reproduce_all.py` and `python reproduce_all.py --analysis-only` both run the baseline numerical analyses. To also regenerate programmatic figures, use:
++
++```sh
++python reproduce_all.py --figures
++```
++
++Figure regeneration requires licensed Arial, XeLaTeX, TikZ, standalone and fontspec. Arial must be discoverable by both Matplotlib and XeLaTeX; font files are not redistributed. The builder checks fonts before overwriting supplied plots. The mechanism diagram is rebuilt from tikz/model_mechanism_illustrated.tex. Its typeset PDF and a PNG preview are included.
++
++A fresh-directory numerical run is recorded under `validation/`. Dependency installation has not been independently tested in a new virtual environment on every operating system. For the subsequent same-host validation of the 11 programmatic baseline figures, see the records under `replication/clean_reproduction/`.
++
++
++
++## Navigate the results
++
++`RESULTS_MAP.csv` covers the 12 baseline figures and three additional figures in the finals manuscript (Medicare event study, school voucher trial and English wait distributions). It gives the source, output path and applicable command for each figure and computational result family. Static conceptual/evidence tables and proofs are authored in the manuscript with citations; they are not estimated outputs. The paper appendices contain proofs, empirical sensitivity, algorithms and replication instructions; consult the current paper for appendix numbering.
++
++## Source data and limitations
++NHANES P_DEMO, P_AUQ and P_AUX are public CDC 2017–March 2020 pre-pandemic data. Source URLs and SHA-256 hashes are in data_provenance.json. AUQ144=1 is less than ONE year since specialist testing; AUQ153=3 or4 means at least four hours/day. The five-year alternative uses AUQ144=1 or2. The primary OR is a selected-user cross-sectional association, not a service or congestion effect.
++
++HSP CSVs are manual transcriptions of cited official statistics. The HSP plot reads the transcribed CSV directly; it is not an automated download from the official source. The package includes all 32 original NHS workbooks and their source-URL/hash manifest. replication/build_nhs_aqp_panel.py --offline reconstructs ccg_month_panel.csv before the diagnostic script runs. The reconstructed 6,754-row, 76-column CSV matched the earlier panel byte for byte. Provisional Monitor treatment dates remain disputed; reproducible outcomes do not validate treatment timing.
++
++MANIFEST_SHA256.json lists the project files at release time, excluding the manifest and hosted workflow configuration; data_provenance.json identifies immutable inputs. Outputs may be overwritten by reproduction. PDF bytes can differ because of timestamps/font/rendering versions; numerical validation uses tolerances. The baseline calculations run offline with the supplied public inputs once dependencies are installed. The full numerical run uses the additional public inputs listed above. External articles cited in the paper are not all archived here.
++
++
++## Scientific scope and reuse
++
++The core model concerns a selected locally substitutable post-fitting support pool, `K = K^A`, not total health-system capacity. Institutional roles and separate task pools are described in the manuscript. Broader applications require the stated complementarity, congestion, allocation and valuation assumptions; they do not inherit hearing-aid estimates. NHANES associations, HSP administrative counts, and AQP diagnostics do not identify the complete congestion mechanism.
++
++Third-party data retain their source terms; source URLs and hashes do not confer a new license. No blanket license for third-party data, fonts, or artwork is granted by this release. Code is made available for inspection and replication; a separate open-source license has not been designated.
++
++For errors, open a GitHub issue with the release tag, command, Python/package versions, and the relevant non-sensitive error log. Do not upload credentials or private records.
++
++## Matched-baseline institutional check (v1.3.1)
++
++`research_audit_20261124/reserved_capacity.py` compares pooled support with group-reserved capacity. Group reservation shares are set once from the reference equilibrium and held fixed during subsidy perturbations. All five institutional rules have the same baseline adoption and delivered support. The code verifies the analytical response matrix, the resource identity, the pooled limit and the fully reserved limit. It writes CSV/JSON results and the generated table. Within-group congestion persists at full reservation. These are illustrative local comparative statics, not an estimated institutional effect.
++
++## Local supply-response boundary
++
++`research_audit_20261124/supply_response.py` holds the reference equilibrium fixed and varies the local response of capacity to a group subsidy. Contraction, partial expansion, exact offset and stronger expansion are checked using analytic, centered-difference and feasible right derivatives. This is a conditional comparative-static check, not an estimated supply function or welfare ranking.
++
++## Influence diagnostics
++
++`research_audit_20261124/nhanes_influence.py` refits the primary model after each participant deletion and each contributing masked-PSU exclusion (240 fits). Outputs include every deletion and survey-weight concentration. Deletion ranges are not confidence intervals; weights are not recalibrated. This check does not address unmeasured confounding or selection into current use.
++
++## Exploratory policy-spillover extension
++
++The [Medicare spillover pilot](replication/medicare_spillover_pilot/README.md) contains a separate public-data state-level DiD analysis and a Census insurance-coverage check. The full runner includes this module. The offline baseline command omits it. The primary utilization estimate is imprecise and indistinguishable from zero; this is not a validated hearing-aid congestion estimate. Source downloads, hashes, commands, all outcomes and diagnostics are provided.
+diff --git a/VERSION b/VERSION
+index bc80560..26ca594 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-1.5.0
++1.5.1
+diff --git a/benchmarks/model_equilibrium.py b/benchmarks/model_equilibrium.py
+new file mode 100644
+index 0000000..8d74ae7
+--- /dev/null
++++ b/benchmarks/model_equilibrium.py
+@@ -0,0 +1,61 @@
++"""Time the seeded two-group derivative audit, optionally against an earlier checkout.
++
++Run from the repository root with Python 3.12 and the numerical dependencies.
++    python benchmarks/model_equilibrium.py
++    python benchmarks/model_equilibrium.py --reference ../v1.5.0/verify_models.py
++
++Use an independently obtained, trusted copy of the old module. Neither module's
++output writer is called. Runs alternate order to reduce timing bias.
++"""
++import argparse
++import importlib.util
++import math
++from pathlib import Path
++from statistics import median
++import time
++
++
++def load_audit(path, name):
++    spec = importlib.util.spec_from_file_location(name, path)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module.group_random_stress_check
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--reference", type=Path, help="Path to the original verify_models.py")
++    parser.add_argument("--repeat", type=int, default=5)
++    args = parser.parse_args()
++    if args.repeat < 1:
++        parser.error("--repeat must be positive")
++    root = Path(__file__).resolve().parents[1]
++    audits = {"current": load_audit(root / "verify_models.py", "current")}
++    if args.reference:
++        audits["reference"] = load_audit(args.reference, "reference")
++    times = {key: [] for key in audits}
++    for audit in audits.values():
++        audit(attempts=20)
++    expected = None
++    for i in range(args.repeat):
++        for key in (reversed(audits) if i % 2 else audits):
++            start = time.perf_counter()
++            result = audits[key](attempts=1000, seed=20261123)
++            times[key].append(time.perf_counter() - start)
++            if expected is None:
++                expected = result
++            if result["failures"] or not all(
++                math.isclose(value, expected[field], rel_tol=0., abs_tol=1e-9)
++                for field, value in result.items()
++            ):
++                raise RuntimeError(f"Audit diverged for {key}: {result}")
++    print(expected)
++    for key, seconds in times.items():
++        print(f"{key}: median {median(seconds):.4f} s over {args.repeat} runs")
++    if args.reference:
++        print(f"Ratio of median times (reference/current): "
++              f"{median(times['reference']) / median(times['current']):.2f}x")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/docs/benchmark.py b/docs/benchmark.py
+new file mode 100644
+index 0000000..fec95d7
+--- /dev/null
++++ b/docs/benchmark.py
+@@ -0,0 +1,56 @@
++"""Draw the normalized §8.1 benchmark with the same solver as the manuscript."""
++from pathlib import Path
++import sys
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++from verify_models import baseline
++
++
++def render():
++    base = baseline()
++    points = [(i / 1000, baseline(i / 1000)) for i in range(0, 491, 5)]
++    navy, teal, clay = '#172f46', '#05665f', '#9e452b'
++
++    def x(subsidy):
++        return 97 + subsidy * 1430
++
++    def y(value):
++        return 276 - (value - 100) * 3.28
++
++    rows = [
++        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 495" width="1110" height="495" role="img" aria-labelledby="title desc">',
++        '<title id="title">Device adoption and support per adopter at fixed capacity</title>',
++        '<desc id="desc">The model indexes both outcomes to 100 without a subsidy. With a subsidy of 0.49 on a price of 0.50, adoption rises to 152.02 and support per adopter falls to 65.78.</desc>',
++        '<rect width="1110" height="495" rx="8" fill="#fbfaf7"/>',
++        f'<g font-family="Arial, Helvetica, sans-serif" fill="{navy}">',
++        '<text x="41" y="45" font-size="18" font-weight="bold" letter-spacing="2.2">FIXED AFTERCARE CAPACITY</text>',
++        '<text x="1066" y="45" font-size="18" text-anchor="end">Model illustration  /  §8.1</text>',
++        '<path stroke="#cdd6d5" d="M41 65H1069"/>',
++        '<text x="97" y="94" font-size="17">Index (no subsidy = 100)</text>',
++    ]
++    for level in [60, 80, 100, 120, 140]:
++        color = '#8a9a9e' if level == 100 else '#dae0df'
++        rows.append(f'<path d="M97 {y(level):.2f}H798" stroke="{color}" stroke-width="1.4"/>')
++        rows.append(f'<text x="77" y="{y(level)+6:.2f}" font-size="18" text-anchor="end">{level}</text>')
++    for s in [0, .1, .2, .3, .4, .49]:
++        rows.append(f'<path d="M{x(s):.2f} 407v7" stroke="#8a9a9e"/>')
++        rows.append(f'<text x="{x(s):.2f}" y="437" font-size="18" text-anchor="middle">{s:.2f}</text>')
++    rows.append('<text x="447" y="473" font-size="19" text-anchor="middle">Device subsidy in model units (price = 0.50)</text>')
++    rows.append('<path d="M798 106V407" stroke="#9eaaaa" stroke-width="1.3" stroke-dasharray="4 6"/>')
++    for key, color, title, dash in [('N', teal, 'Adoption', ''), ('h', clay, 'Support per adopter', 'stroke-dasharray="12 7"')]:
++        ratios = [(x(s), 100 * z[key] / base[key]) for s, z in points]
++        line = ' '.join(f'{u:.2f},{y(v):.2f}' for u, v in ratios)
++        rows.append(f'<polyline points="{line}" stroke="{color}" stroke-width="5" {dash} fill="none"/>')
++        u, v = ratios[-1]
++        rows.append(f'<circle cx="{u:.2f}" cy="{y(v):.2f}" r="6" fill="{color}"/>')
++        shift = 17 if key == 'N' else -16
++        change = f'{v-100:+.2f}%'.replace('-', '−')
++        rows.append(f'<text x="840" y="{y(v)+shift:.2f}" fill="{color}" font-family="Georgia, serif" font-size="40" font-weight="bold">{change}</text>')
++        rows.append(f'<text x="840" y="{y(v)+shift+30:.2f}" font-size="21">{title}</text>')
++    rows.extend([f'<circle cx="97" cy="276" r="6" fill="{navy}"/>', '</g></svg>'])
++    return '\n'.join(rows) + '\n'
++
++
++if __name__ == '__main__':
++    Path(__file__).with_suffix('.svg').write_text(render(), encoding='utf-8')
+diff --git a/docs/benchmark.svg b/docs/benchmark.svg
+new file mode 100644
+index 0000000..511b3d8
+--- /dev/null
++++ b/docs/benchmark.svg
+@@ -0,0 +1,43 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 495" width="1110" height="495" role="img" aria-labelledby="title desc">
++<title id="title">Device adoption and support per adopter at fixed capacity</title>
++<desc id="desc">The model indexes both outcomes to 100 without a subsidy. With a subsidy of 0.49 on a price of 0.50, adoption rises to 152.02 and support per adopter falls to 65.78.</desc>
++<rect width="1110" height="495" rx="8" fill="#fbfaf7"/>
++<g font-family="Arial, Helvetica, sans-serif" fill="#172f46">
++<text x="41" y="45" font-size="18" font-weight="bold" letter-spacing="2.2">FIXED AFTERCARE CAPACITY</text>
++<text x="1066" y="45" font-size="18" text-anchor="end">Model illustration  /  §8.1</text>
++<path stroke="#cdd6d5" d="M41 65H1069"/>
++<text x="97" y="94" font-size="17">Index (no subsidy = 100)</text>
++<path d="M97 407.20H798" stroke="#dae0df" stroke-width="1.4"/>
++<text x="77" y="413.20" font-size="18" text-anchor="end">60</text>
++<path d="M97 341.60H798" stroke="#dae0df" stroke-width="1.4"/>
++<text x="77" y="347.60" font-size="18" text-anchor="end">80</text>
++<path d="M97 276.00H798" stroke="#8a9a9e" stroke-width="1.4"/>
++<text x="77" y="282.00" font-size="18" text-anchor="end">100</text>
++<path d="M97 210.40H798" stroke="#dae0df" stroke-width="1.4"/>
++<text x="77" y="216.40" font-size="18" text-anchor="end">120</text>
++<path d="M97 144.80H798" stroke="#dae0df" stroke-width="1.4"/>
++<text x="77" y="150.80" font-size="18" text-anchor="end">140</text>
++<path d="M97.00 407v7" stroke="#8a9a9e"/>
++<text x="97.00" y="437" font-size="18" text-anchor="middle">0.00</text>
++<path d="M240.00 407v7" stroke="#8a9a9e"/>
++<text x="240.00" y="437" font-size="18" text-anchor="middle">0.10</text>
++<path d="M383.00 407v7" stroke="#8a9a9e"/>
++<text x="383.00" y="437" font-size="18" text-anchor="middle">0.20</text>
++<path d="M526.00 407v7" stroke="#8a9a9e"/>
++<text x="526.00" y="437" font-size="18" text-anchor="middle">0.30</text>
++<path d="M669.00 407v7" stroke="#8a9a9e"/>
++<text x="669.00" y="437" font-size="18" text-anchor="middle">0.40</text>
++<path d="M797.70 407v7" stroke="#8a9a9e"/>
++<text x="797.70" y="437" font-size="18" text-anchor="middle">0.49</text>
++<text x="447" y="473" font-size="19" text-anchor="middle">Device subsidy in model units (price = 0.50)</text>
++<path d="M798 106V407" stroke="#9eaaaa" stroke-width="1.3" stroke-dasharray="4 6"/>
++<polyline points="97.00,276.00 104.15,274.58 111.30,273.14 118.45,271.71 125.60,270.26 132.75,268.81 139.90,267.36 147.05,265.90 154.20,264.43 161.35,262.96 168.50,261.48 175.65,259.99 182.80,258.50 189.95,257.00 197.10,255.49 204.25,253.98 211.40,252.46 218.55,250.94 225.70,249.41 232.85,247.87 240.00,246.33 247.15,244.78 254.30,243.23 261.45,241.67 268.60,240.10 275.75,238.52 282.90,236.94 290.05,235.35 297.20,233.76 304.35,232.16 311.50,230.55 318.65,228.94 325.80,227.32 332.95,225.69 340.10,224.06 347.25,222.42 354.40,220.77 361.55,219.12 368.70,217.46 375.85,215.80 383.00,214.12 390.15,212.44 397.30,210.76 404.45,209.07 411.60,207.37 418.75,205.66 425.90,203.95 433.05,202.23 440.20,200.50 447.35,198.77 454.50,197.03 461.65,195.28 468.80,193.53 475.95,191.77 483.10,190.00 490.25,188.23 497.40,186.45 504.55,184.66 511.70,182.87 518.85,181.07 526.00,179.26 533.15,177.44 540.30,175.62 547.45,173.79 554.60,171.96 561.75,170.12 568.90,168.27 576.05,166.41 583.20,164.55 590.35,162.68 597.50,160.80 604.65,158.92 611.80,157.03 618.95,155.13 626.10,153.22 633.25,151.31 640.40,149.39 647.55,147.46 654.70,145.53 661.85,143.59 669.00,141.64 676.15,139.69 683.30,137.73 690.45,135.76 697.60,133.78 704.75,131.80 711.90,129.81 719.05,127.81 726.20,125.80 733.35,123.79 740.50,121.77 747.65,119.75 754.80,117.71 761.95,115.67 769.10,113.62 776.25,111.57 783.40,109.51 790.55,107.44 797.70,105.36" stroke="#05665f" stroke-width="5"  fill="none"/>
++<circle cx="797.70" cy="105.36" r="6" fill="#05665f"/>
++<text x="840" y="122.36" fill="#05665f" font-family="Georgia, serif" font-size="40" font-weight="bold">+52.02%</text>
++<text x="840" y="152.36" font-size="21">Adoption</text>
++<polyline points="97.00,276.00 104.15,277.42 111.30,278.83 118.45,280.24 125.60,281.64 132.75,283.03 139.90,284.42 147.05,285.80 154.20,287.18 161.35,288.55 168.50,289.91 175.65,291.27 182.80,292.62 189.95,293.96 197.10,295.30 204.25,296.63 211.40,297.96 218.55,299.28 225.70,300.60 232.85,301.90 240.00,303.21 247.15,304.50 254.30,305.80 261.45,307.08 268.60,308.36 275.75,309.63 282.90,310.90 290.05,312.16 297.20,313.42 304.35,314.67 311.50,315.92 318.65,317.16 325.80,318.39 332.95,319.62 340.10,320.84 347.25,322.06 354.40,323.27 361.55,324.47 368.70,325.67 375.85,326.87 383.00,328.06 390.15,329.24 397.30,330.42 404.45,331.59 411.60,332.76 418.75,333.92 425.90,335.08 433.05,336.23 440.20,337.37 447.35,338.51 454.50,339.65 461.65,340.78 468.80,341.90 475.95,343.02 483.10,344.13 490.25,345.24 497.40,346.34 504.55,347.44 511.70,348.54 518.85,349.62 526.00,350.71 533.15,351.78 540.30,352.86 547.45,353.92 554.60,354.99 561.75,356.04 568.90,357.10 576.05,358.14 583.20,359.19 590.35,360.22 597.50,361.26 604.65,362.28 611.80,363.31 618.95,364.32 626.10,365.34 633.25,366.35 640.40,367.35 647.55,368.35 654.70,369.34 661.85,370.33 669.00,371.31 676.15,372.29 683.30,373.27 690.45,374.24 697.60,375.20 704.75,376.17 711.90,377.12 719.05,378.07 726.20,379.02 733.35,379.96 740.50,380.90 747.65,381.84 754.80,382.76 761.95,383.69 769.10,384.61 776.25,385.52 783.40,386.44 790.55,387.34 797.70,388.25" stroke="#9e452b" stroke-width="5" stroke-dasharray="12 7" fill="none"/>
++<circle cx="797.70" cy="388.25" r="6" fill="#9e452b"/>
++<text x="840" y="372.25" fill="#9e452b" font-family="Georgia, serif" font-size="40" font-weight="bold">−34.22%</text>
++<text x="840" y="402.25" font-size="21">Support per adopter</text>
++<circle cx="97" cy="276" r="6" fill="#172f46"/>
++</g></svg>
+diff --git a/reproduce_all.py b/reproduce_all.py
+index cd8c9cb..cbf7f53 100644
+--- a/reproduce_all.py
++++ b/reproduce_all.py
+@@ -11,27 +11,64 @@ def main():
+     args=parser.parse_args()
+     if args.analysis_only and args.figures: parser.error('Choose only one mode')
+     out=ROOT/'reproduction_run';out.mkdir(exist_ok=True)
+-    report={'python':sys.version,'platform':platform.platform(),'dependencies':{k:importlib.metadata.version(k) for k in ['numpy','scipy','pandas','matplotlib','PyMuPDF','xlrd']},'steps':[],'scope':'Offline raw-workbook reconstruction and computational replication; not independent causal identification.'}
++    report = {
++        'python': sys.version,
++        'platform': platform.platform(),
++        'dependencies': {},
++        'steps': [],
++        'scope': 'Offline workbook reconstruction and numerical replication. Causal identification requires separate evidence.',
++    }
+     report['mode']='analysis-and-figures' if args.figures else 'analysis-only'
+-    env=os.environ.copy();env['MPLBACKEND']='Agg'
++    # Preserve non-ASCII source names and log output on Windows and minimal Linux hosts.
++    env = dict(os.environ, MPLBACKEND='Agg', PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
+     base=Path('/usr/share/texlive/texmf-dist')
+     if base.exists():
+         for k,v in {'TEXINPUTS':'tex','TFMFONTS':'fonts/tfm','T1FONTS':'fonts/type1','TEXFONTMAPS':'fonts/map','ENCFONTS':'fonts/enc','VFFONTS':'fonts/vf'}.items():env[k]=str(base/v)+'//:'+env.get(k,'')
+     if (ROOT/'pdflatex.fmt').exists():env['TEXFORMATS']=str(ROOT)+':'+env.get('TEXFORMATS','')
+     def run(cmd):
+-        t=time.monotonic();r=subprocess.run(cmd,cwd=ROOT,env=env,capture_output=True,text=True)
+-        log=out/f'{len(report["steps"])+1:02d}.log';log.write_text(r.stdout+r.stderr)
++        t = time.monotonic()
++        r = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True)
++        log = out / f'{len(report["steps"])+1:02d}.log'
++        log.write_bytes(r.stdout + r.stderr)
+         report['steps'].append({'command':cmd,'exit_code':r.returncode,'seconds':round(time.monotonic()-t,3),'log':str(log.relative_to(ROOT))})
+         print('PASS' if r.returncode==0 else 'FAIL', ' '.join(cmd),flush=True)
+         if r.returncode:raise RuntimeError('Failed command; see '+str(log))
+     try:
+-        # Check only immutable input hashes; generated outputs legitimately change.
+-        provenance=json.loads((ROOT/'data_provenance.json').read_text())
++        # Several research scripts check numerical invariants with assert.
++        if not __debug__:
++            raise RuntimeError('Run without -O or PYTHONOPTIMIZE so that all checks execute.')
++        packages = ['numpy', 'scipy', 'pandas', 'matplotlib', 'xlrd']
++        if args.figures:
++            packages.append('PyMuPDF')
++        for package in packages:
++            try:
++                report['dependencies'][package] = importlib.metadata.version(package)
++            except importlib.metadata.PackageNotFoundError as error:
++                raise RuntimeError(
++                    f'Missing {package}. Run python -m pip install -r requirements-tested.txt'
++                ) from error
++        # Check only immutable input hashes. Generated outputs can change.
++        provenance = json.loads((ROOT / 'data_provenance.json').read_text(encoding='utf-8'))
+         for item in provenance['inputs']:
+-            f=ROOT/item['path'];assert hashlib.sha256(f.read_bytes()).hexdigest()==item['sha256'], 'Input hash mismatch: '+str(f)
++            f = ROOT / item['path']
++            if hashlib.sha256(f.read_bytes()).hexdigest() != item['sha256']:
++                raise ValueError(f'Input hash mismatch: {f}')
++        report['verified_inputs'] = len(provenance['inputs'])
+         run([sys.executable,'replication/build_nhs_aqp_panel.py','--offline'])
+-        scripts=['verify_models.py','verify_models_round28.py','reproduce_nhanes_access_use.py','research_audit_20261124/nhanes_sensitivity.py','research_audit_20261124/nhanes_influence.py','research_audit_20261124/nhanes_tables.py','research_audit_20261124/distribution_stress.py','research_audit_20261124/corner_regression.py','research_audit_20261124/reserved_capacity.py','research_audit_20261124/supply_response.py','replication/audit_nhs_aqp_pretrends.py']
+-        for f in scripts:run([sys.executable,f])
++        scripts = [
++            'verify_models.py',
++            'reproduce_nhanes_access_use.py',
++            'research_audit_20261124/nhanes_sensitivity.py',
++            'research_audit_20261124/nhanes_influence.py',
++            'research_audit_20261124/nhanes_tables.py',
++            'research_audit_20261124/distribution_stress.py',
++            'research_audit_20261124/corner_regression.py',
++            'research_audit_20261124/reserved_capacity.py',
++            'research_audit_20261124/supply_response.py',
++            'replication/audit_nhs_aqp_pretrends.py',
++        ]
++        for script in scripts:
++            run([sys.executable, script])
+         nh=json.loads((ROOT/'nhanes_reproduction_results.json').read_text());assert nh['sample_flow']['primary_known_test_recency']==197
+         # The stored estimate is beta on the log-odds scale.
+         import math
+diff --git a/tests/test_model_equilibrium.py b/tests/test_model_equilibrium.py
+new file mode 100644
+index 0000000..30be404
+--- /dev/null
++++ b/tests/test_model_equilibrium.py
+@@ -0,0 +1,97 @@
++"""Cross-check Appendix L.1 against a vectorized reference and the archived results."""
++import json
++import math
++from pathlib import Path
++import unittest
++
++import numpy as np
++from scipy.optimize import brentq
++
++import verify_models as model
++import verify_models_round28 as legacy
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++def reference(s, K, wL, need):
++    """Original two-group residual, evaluated independently of the scalar solver."""
++    weights = np.array([wL, 1.])
++    net = .5 - np.asarray(s)
++
++    def adoption(h):
++        q = np.array([.8, .2]) - np.array([.2, 1.]) * np.expm1(-weights * h / need)
++        return .5 * (1 - np.clip(net / q, 0., 1.))
++
++    def excess(h):
++        return h * np.dot(weights, adoption(h)) - K
++
++    high = 1.
++    while excess(high) < 0:
++        high *= 2
++        if not math.isfinite(high):
++            raise ArithmeticError("unbracketed reference case")
++    h = brentq(excess, 0., high, xtol=1e-13)
++    return h, adoption(h)
++
++
++class EquilibriumTests(unittest.TestCase):
++    def test_scalar_and_vectorized_solutions(self):
++        rng = np.random.default_rng(20261123)
++        cases = [
++            ((0., 0.), .3, 0., (1., 1.)),
++            ((0., 0.), .001, .2, (1., 1.)),
++            ((.6, .6), .3, 1., (.6, 1.4)),
++            ((.05, .07), 20., .2, (.6, 1.4)),
++        ]
++        for _ in range(64):
++            cases.append((rng.uniform(0, .18, 2), rng.uniform(.08, .7),
++                          rng.uniform(.01, 2.5), rng.uniform(.25, 3., 2)))
++        for s, K, wL, need in cases:
++            with self.subTest(s=s, K=K, wL=wL, need=need):
++                h, n = reference(s, K, wL, need)
++                z = model.group(s=s, K=K, wL=wL, need=need)
++                np.testing.assert_allclose(z["n"], n, rtol=1e-12, atol=1e-13)
++                self.assertAlmostEqual(z["h"], h, delta=1e-12 * max(1., h))
++                self.assertAlmostEqual(z["h"] * z["D"], K, delta=1e-10 * K)
++
++    def test_archived_welfare_and_derivatives(self):
++        saved = json.loads((ROOT / "verification_results.json").read_text())
++        for row in saved["group_results"]:
++            z = model.group(wL=row["w_L"])
++            for key, left, right in (("n", "n_L", "n_H"), ("C", "C_L", "C_H"),
++                                     ("Ws", "W_sL", "W_sH")):
++                np.testing.assert_allclose(z[key], [row[left], row[right]], atol=1e-12, rtol=1e-12)
++            self.assertAlmostEqual(z["Wx"], row["W_x"], places=12)
++            self.assertAlmostEqual(z["dns"][1, 0], row["dnH_dsL"], places=12)
++        self.assertIs(legacy.group, model.group)
++
++    def test_small_capacity_still_allocated(self):
++        for solve in (model.group, model.stock_flow):
++            for K in (1e-15, 1e-21):
++                with self.subTest(solver=solve.__name__, K=K):
++                    z = solve(K=K)
++                    self.assertGreater(z["h"], 0)
++                    self.assertAlmostEqual(z["h"] * z["D"] / K, 1., places=12)
++
++    def test_unsupported_load(self):
++        with self.assertRaisesRegex(ValueError, "positive-load"):
++            model.group(wL=0., s=(0., -.7))
++        for kwargs in ({"incumbent": 0}, {"wL": 0}):
++            with self.assertRaisesRegex(ValueError, "positive-load"):
++                model.stock_flow(p=1., s=0., **kwargs)
++        # The same zero inflow is feasible with a positive incumbent load.
++        z = model.stock_flow(p=1., s=0.)
++        self.assertEqual(z["A"], 0.)
++        self.assertAlmostEqual(z["h"], .3 / (.25 * .3))
++
++    def test_invalid_inputs(self):
++        for kwargs in ({"K": 0.}, {"K": np.inf}, {"need": (1., 0.)},
++                       {"s": (np.nan, 0.)}, {"wL": -1.}):
++            with self.assertRaises(ValueError):
++                model.group(**kwargs)
++        with self.assertRaises(ValueError):
++            model.stock_flow(incumbent=float("nan"))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/verify_models.py b/verify_models.py
+index cc596dd..9148564 100644
+--- a/verify_models.py
++++ b/verify_models.py
+@@ -1,8 +1,12 @@
+ """Reproduce the illustrative calculations; no clinical parameter estimates."""
++import csv
++import json
++import math
+ from pathlib import Path
+-import json,csv
++import sys
++
+ import numpy as np
+-from scipy.optimize import brentq, minimize_scalar
++from scipy.optimize import brentq
+ ROOT=Path(__file__).resolve().parent
+ 
+ def baseline(s=0.,K=1.):
+@@ -13,38 +17,111 @@ def baseline(s=0.,K=1.):
+     return dict(N=n,h=h,rho=rho,delta_F=delta_F,
+                 eta_c=(rho+.1*delta_F)/(1-rho))
+ 
++def _solve_intensity(capacity, load):
++    """Solve h D(h) = K for a nondecreasing load with positive limiting demand.
++
++    Appendix L.1 uses a doubling bracket and Brent's method. Reuse both
++    endpoint residuals because evaluating demand is the costly step.
++    """
++    high = 1.0
++    while True:
++        upper_residual = high * load(high) - capacity
++        if not math.isfinite(upper_residual):
++            raise ArithmeticError("nonfinite load while bracketing the equilibrium")
++        if upper_residual >= 0:
++            break
++        if high == sys.float_info.max:
++            raise ArithmeticError("no finite intensity bracket for the given load")
++        high = min(2 * high, sys.float_info.max)
++
++    def residual(h):
++        if h == 0:
++            return -capacity
++        if h == high:
++            return upper_residual
++        return h * load(h) - capacity
++
++    h = brentq(residual, 0, high, xtol=1e-13)
++    # At very small K an absolute tolerance alone can give h = 0. Retry
++    # with relative precision and reject a numerically unresolved allocation.
++    if h <= 0 or abs(residual(h)) > 1e-10 * capacity:
++        h = brentq(residual, 0, high, xtol=math.ulp(0.0), maxiter=1100)
++        if h <= 0 or abs(residual(h)) > 1e-10 * capacity:
++            raise ArithmeticError("equilibrium does not exhaust capacity")
++    return h
++
++
++def _adoption(net_price, benefit, mass):
++    """Adopter mass for a uniform [0, 1] valuation with clipped cutoffs."""
++    if net_price <= 0:
++        return mass
++    if net_price >= benefit:
++        return 0.0
++    return mass * (1.0 - net_price / benefit)
++
++
+ def group(s=(0.,0.),K=.3,wL=.2,need=(1.,1.),eta=.5,lam=.1,cx=.25):
+-    s=np.array(s); m=np.array([.5,.5]); w=np.array([wL,1.]); rneed=np.array(need,dtype=float)
+-    a=np.array([.8,.2]); b=np.array([.2,1.]); p=np.array([.5,.5])
+-    if not np.isfinite(K) or K <= 0 or not np.all(np.isfinite(w) & (w >= 0)):
++    """Solve the illustrated two-group equilibrium in Section 5.2."""
++    s = np.asarray(s, dtype=float)
++    rneed = np.asarray(need, dtype=float)
++    if s.shape != (2,) or not np.isfinite(s).all():
++        raise ValueError("two finite subsidy rates are required")
++    if rneed.ndim == 0:
++        rneed = np.full(2, rneed.item())
++    if rneed.shape != (2,) or not (np.isfinite(rneed) & (rneed > 0)).all():
++        raise ValueError("two positive finite support requirements are required")
++    if not math.isfinite(K) or K <= 0 or not math.isfinite(wL) or wL < 0:
+         raise ValueError("capacity must be positive and allocation weights nonnegative")
+-    if not np.all(np.isfinite(rneed) & (rneed > 0)):
+-        raise ValueError("support requirements must be positive")
+-    limiting_benefit = np.where(w > 0, a + b, a)
+-    limiting_adoption = m * (1 - np.clip((p - s) / limiting_benefit, 0, 1))
+-    if not (w @ limiting_adoption > 0):
++    m = np.array([.5, .5])
++    w = np.array([wL, 1.])
++    a = np.array([.8, .2])
++    b = np.array([.2, 1.])
++    p = np.array([.5, .5])
++    net = p - s
++    price_L, price_H = net.tolist()
++    need_L, need_H = rneed.tolist()
++    if not ((wL > 0 and price_L < a[0] + b[0]) or price_H < a[1] + b[1]):
+         raise ValueError("no finite positive-load equilibrium at these net prices and weights")
+-    def at(h):
+-        q=a+b*(-np.expm1(-w*h/rneed)); t=np.clip((p-s)/q,0,1); n=m*(1-t)
+-        return q,t,n
+-    hi=1.
+-    while hi*np.dot(w,at(hi)[2])<K:hi*=2
+-    h=brentq(lambda z:z*np.dot(w,at(z)[2])-K,0,hi,xtol=1e-13)
+-    q,t,n=at(h); D=w@n; M=m*(1-t*t)/2; qp=b*(w/rneed)*np.exp(-w*h/rneed); S=M@qp
++
++    # Brent needs just one scalar per trial. Avoid constructing several
++    # two-element arrays per evaluation. Keep expm1 accurate near h = 0.
++    a_L, a_H = a.tolist()
++    b_L, b_H = b.tolist()
++    mass_L, mass_H = m.tolist()
++
++    def load(h):
++        q_L = a_L - b_L * np.expm1(-wL * h / need_L)
++        q_H = a_H - b_H * np.expm1(-h / need_H)
++        return wL * _adoption(price_L, q_L, mass_L) + _adoption(price_H, q_H, mass_H)
++
++    h = _solve_intensity(K, load)
++    q = a + b * (-np.expm1(-w * h / rneed))
++    raw_t = net / q
++    t = np.clip(raw_t, 0, 1)
++    n = m * (1 - t)
++    D = w @ n
++    M = m * (1 - t*t) / 2
++    qp = b * (w / rneed) * np.exp(-w * h / rneed)
++    S = M @ qp
+     # Local derivatives use only active interior groups. At a cutoff exactly
+     # on the support endpoint derivatives are directional, not two-sided.
+-    raw_t=(p-s)/q
+-    active=(raw_t>0)&(raw_t<1)
+-    A=np.where(active,m/q,0.); B=A*t*qp; L=D+h*(w@B)
+-    dhds=-h*w*A/L; dns=np.diag(A)+np.outer(B,dhds); dnK=B/L
+-    C=w*h*S/D; J=(1+eta)*(t*q-C)-p-lam*s
+-    Ws=J@dns-lam*n
+-    Es=n+s@dns
+-    Vs=Ws+lam*Es
+-    Gamma=np.divide(Vs,Es,out=np.full_like(Vs,np.nan),where=Es>0)
+-    Wx=(1+eta)*S/D+J@dnK-(1+lam)*cx
+-    E=s@n+cx*(K-.3); W=(1+eta)*(M@q)-p@n-cx*(K-.3)-lam*E
+-    V=W+lam*E
++    active = (raw_t > 0) & (raw_t < 1)
++    A = np.where(active, m / q, 0.)
++    B = A * t * qp
++    L = D + h * (w @ B)
++    dhds = -h * w * A / L
++    dns = np.diag(A) + np.outer(B, dhds)
++    dnK = B / L
++    C = w * h * S / D
++    J = (1 + eta) * (t * q - C) - p - lam * s
++    Ws = J @ dns - lam * n
++    Es = n + s @ dns
++    Vs = Ws + lam * Es
++    Gamma = np.divide(Vs, Es, out=np.full_like(Vs, np.nan), where=Es > 0)
++    Wx = (1 + eta) * S / D + J @ dnK - (1 + lam) * cx
++    E = s @ n + cx * (K - .3)
++    W = (1 + eta) * (M @ q) - p @ n - cx * (K - .3) - lam * E
++    V = W + lam * E
+     return dict(n=n,h=h,q=q,C=C,dns=dns,Es=Es,Vs=Vs,Gamma=Gamma,
+                 Ws=Ws,Wx=Wx,V=V,W=W,E=E,D=D,
+                 M=M, qp=qp, prices=p, weights=w, dh_ds=dhds, dh_dK=1/L, dn_dK=dnK)
+@@ -52,19 +129,26 @@ def group(s=(0.,0.),K=.3,wL=.2,need=(1.,1.),eta=.5,lam=.1,cx=.25):
+ def stock_flow(s=.05,K=.3,incumbent=.25,wA=1.,wL=.3,m=.5,p=.5,
+                exit_rate=.1,persist=.8,incumbent_mean_value=.7):
+     """One-group quasi-static stock-flow check; all values are illustrative."""
++    if not all(map(math.isfinite, (s, K, incumbent, wA, wL, m, p, exit_rate,
++                                   persist, incumbent_mean_value))):
++        raise ValueError("stock-flow primitives must be finite")
+     if min(K,wA,m,p) <= 0 or min(incumbent,wL,exit_rate,persist) < 0:
+         raise ValueError("stock-flow primitives outside the maintained domain")
+     if exit_rate > 1 or persist > 1:
+         raise ValueError("transition probabilities must not exceed one")
++    # q(h) approaches one. If new users never enter, only the weighted
++    # incumbent stock can support a positive load.
++    if p - s >= 1 and wL * incumbent == 0:
++        raise ValueError("no finite positive-load stock-flow equilibrium")
++
+     def at(h):
+-        q=.4+.6*(-np.expm1(-h))
+-        t=np.clip((p-s)/q,0,1)
+-        adoption=m*(1-t)
+-        return q,t,adoption
+-    hi=1.
+-    while hi*(wA*at(hi)[2]+wL*incumbent)<K: hi*=2
+-    h=brentq(lambda z:z*(wA*at(z)[2]+wL*incumbent)-K,0,hi,xtol=1e-13)
+-    q,t,adoption=at(h); qp=.6*np.exp(-h)
++        q = .4 - .6 * np.expm1(-h)
++        t = min(1., max(0., (p - s) / q))
++        return q, t, m * (1 - t)
++
++    h = _solve_intensity(K, lambda z: wA * at(z)[2] + wL * incumbent)
++    q, t, adoption = at(h)
++    qp = .6 * np.exp(-h)
+     D=wA*adoption+wL*incumbent
+     active=0 < (p-s)/q < 1
+     direct=m/q if active else 0.; response=direct*t*qp
+diff --git a/verify_models_round28.py b/verify_models_round28.py
+index cc596dd..85a1281 100644
+--- a/verify_models_round28.py
++++ b/verify_models_round28.py
+@@ -1,432 +1,19 @@
+-"""Reproduce the illustrative calculations; no clinical parameter estimates."""
+-from pathlib import Path
+-import json,csv
+-import numpy as np
+-from scipy.optimize import brentq, minimize_scalar
+-ROOT=Path(__file__).resolve().parent
+-
+-def baseline(s=0.,K=1.):
+-    q=lambda h:.2+np.sqrt(h)
+-    n=1. if s>=.5 else brentq(lambda n:(1-n)*q(K/n)-(.5-s),1e-12,1.)
+-    h=K/n; qp=.5/np.sqrt(h); H=q(h)+(1-n)*h*qp/n
+-    C=h*qp*(1-n/2); rho=C/.5; delta_F=n*H/.5
+-    return dict(N=n,h=h,rho=rho,delta_F=delta_F,
+-                eta_c=(rho+.1*delta_F)/(1-rho))
+-
+-def group(s=(0.,0.),K=.3,wL=.2,need=(1.,1.),eta=.5,lam=.1,cx=.25):
+-    s=np.array(s); m=np.array([.5,.5]); w=np.array([wL,1.]); rneed=np.array(need,dtype=float)
+-    a=np.array([.8,.2]); b=np.array([.2,1.]); p=np.array([.5,.5])
+-    if not np.isfinite(K) or K <= 0 or not np.all(np.isfinite(w) & (w >= 0)):
+-        raise ValueError("capacity must be positive and allocation weights nonnegative")
+-    if not np.all(np.isfinite(rneed) & (rneed > 0)):
+-        raise ValueError("support requirements must be positive")
+-    limiting_benefit = np.where(w > 0, a + b, a)
+-    limiting_adoption = m * (1 - np.clip((p - s) / limiting_benefit, 0, 1))
+-    if not (w @ limiting_adoption > 0):
+-        raise ValueError("no finite positive-load equilibrium at these net prices and weights")
+-    def at(h):
+-        q=a+b*(-np.expm1(-w*h/rneed)); t=np.clip((p-s)/q,0,1); n=m*(1-t)
+-        return q,t,n
+-    hi=1.
+-    while hi*np.dot(w,at(hi)[2])<K:hi*=2
+-    h=brentq(lambda z:z*np.dot(w,at(z)[2])-K,0,hi,xtol=1e-13)
+-    q,t,n=at(h); D=w@n; M=m*(1-t*t)/2; qp=b*(w/rneed)*np.exp(-w*h/rneed); S=M@qp
+-    # Local derivatives use only active interior groups. At a cutoff exactly
+-    # on the support endpoint derivatives are directional, not two-sided.
+-    raw_t=(p-s)/q
+-    active=(raw_t>0)&(raw_t<1)
+-    A=np.where(active,m/q,0.); B=A*t*qp; L=D+h*(w@B)
+-    dhds=-h*w*A/L; dns=np.diag(A)+np.outer(B,dhds); dnK=B/L
+-    C=w*h*S/D; J=(1+eta)*(t*q-C)-p-lam*s
+-    Ws=J@dns-lam*n
+-    Es=n+s@dns
+-    Vs=Ws+lam*Es
+-    Gamma=np.divide(Vs,Es,out=np.full_like(Vs,np.nan),where=Es>0)
+-    Wx=(1+eta)*S/D+J@dnK-(1+lam)*cx
+-    E=s@n+cx*(K-.3); W=(1+eta)*(M@q)-p@n-cx*(K-.3)-lam*E
+-    V=W+lam*E
+-    return dict(n=n,h=h,q=q,C=C,dns=dns,Es=Es,Vs=Vs,Gamma=Gamma,
+-                Ws=Ws,Wx=Wx,V=V,W=W,E=E,D=D,
+-                M=M, qp=qp, prices=p, weights=w, dh_ds=dhds, dh_dK=1/L, dn_dK=dnK)
+-
+-def stock_flow(s=.05,K=.3,incumbent=.25,wA=1.,wL=.3,m=.5,p=.5,
+-               exit_rate=.1,persist=.8,incumbent_mean_value=.7):
+-    """One-group quasi-static stock-flow check; all values are illustrative."""
+-    if min(K,wA,m,p) <= 0 or min(incumbent,wL,exit_rate,persist) < 0:
+-        raise ValueError("stock-flow primitives outside the maintained domain")
+-    if exit_rate > 1 or persist > 1:
+-        raise ValueError("transition probabilities must not exceed one")
+-    def at(h):
+-        q=.4+.6*(-np.expm1(-h))
+-        t=np.clip((p-s)/q,0,1)
+-        adoption=m*(1-t)
+-        return q,t,adoption
+-    hi=1.
+-    while hi*(wA*at(hi)[2]+wL*incumbent)<K: hi*=2
+-    h=brentq(lambda z:z*(wA*at(z)[2]+wL*incumbent)-K,0,hi,xtol=1e-13)
+-    q,t,adoption=at(h); qp=.6*np.exp(-h)
+-    D=wA*adoption+wL*incumbent
+-    active=0 < (p-s)/q < 1
+-    direct=m/q if active else 0.; response=direct*t*qp
+-    denominator=D+h*wA*response
+-    dhds=-h*wA*direct/denominator
+-    dads=direct+response*dhds
+-    dhdK=1/denominator
+-    M_A=m*(1-t*t)/2
+-    M_L=incumbent*incumbent_mean_value
+-    S=(M_A+M_L)*qp
+-    C_A=h*wA*S/D
+-    next_incumbent=(1-exit_rate)*incumbent+persist*adoption
+-    return dict(A=adoption,L=incumbent,h=h,D=D,dhds=dhds,dAds=dads,
+-                dhdK=dhdK,C_A=C_A,L_next=next_incumbent,
+-                phase_weight_ratio=wA/wL if wL>0 else None)
+-
+-def device_age_aggregation(first_entry=.08,stock=(.24,.20,.16,.12),
+-                           refit=(.01,.03,.08,.35),exit_rate=(.03,.04,.05,.08),
+-                           w_first=1.15,w_refit=1.25,w_maint=(.45,.35,.28,.22),
+-                           retain_first=.85,retain_refit=.90):
+-    """Check exact aggregation of first fitting, refitting, and device-age stock.
+-
+-    Values are illustrative accounting inputs, not estimated transition hazards.
+-    Refitted users are assigned to the refitting flow and are not simultaneously
+-    counted in routine maintenance during the policy period.
+-    """
+-    stock=np.asarray(stock,dtype=float); refit=np.asarray(refit,dtype=float)
+-    exit_rate=np.asarray(exit_rate,dtype=float); w_maint=np.asarray(w_maint,dtype=float)
+-    if stock.ndim != 1 or not stock.size or not (stock.shape == refit.shape == exit_rate.shape == w_maint.shape):
+-        raise ValueError("device-age inputs must be nonempty one-dimensional vectors of equal length")
+-    if first_entry<0 or min(w_first,w_refit,retain_first,retain_refit)<0:
+-        raise ValueError("device-age primitives must be nonnegative")
+-    if np.any(stock<0) or np.any(refit<0) or np.any(exit_rate<0) or np.any(w_maint<0):
+-        raise ValueError("device-age vectors must be nonnegative")
+-    if np.any(refit+exit_rate>1) or retain_first>1 or retain_refit>1:
+-        raise ValueError("transition probabilities lie outside the maintained domain")
+-    replacement=float(refit@stock)
+-    maintenance_stock=(1-refit)*stock
+-    direct_load=(w_first*first_entry+w_refit*replacement+
+-                 float(w_maint@maintenance_stock))
+-    current_fittings=first_entry+replacement
+-    active_maintenance=float(maintenance_stock.sum())
+-    wA=(w_first*first_entry+w_refit*replacement)/current_fittings if current_fittings else None
+-    wL=float(w_maint@maintenance_stock)/active_maintenance if active_maintenance else None
+-    aggregate_load=((wA*current_fittings if wA is not None else 0.)+
+-                    (wL*active_maintenance if wL is not None else 0.))
+-    survivors = (1 - exit_rate - refit) * stock
+-    next_by_age = np.zeros_like(stock)
+-    next_by_age[0] = retain_first * first_entry + retain_refit * replacement
+-    next_by_age[1:] = survivors[:-1]
+-    # The oldest class is open-ended. With one class, entrants and survivors share it.
+-    next_by_age[-1] += survivors[-1]
+-    identity_error=abs(direct_load-aggregate_load)
+-    return dict(first_entry=first_entry,replacement_flow=replacement,
+-                maintenance_stock=active_maintenance,w_first=w_first,w_refit=w_refit,
+-                aggregate_wA=wA,aggregate_wL=wL,direct_load=direct_load,
+-                aggregate_load=aggregate_load,aggregation_identity_error=identity_error,
+-                next_stock_by_age=next_by_age)
+-
+-def policy_tools(sR=.2,IR=0.,capacity0=.30,n=(.30,.25),
+-                 request0=(1.0,.50),elasticity=(.60,.60)):
+-    """Requested versus delivered support under proportional fulfilment.
+-
+-    All primitives are illustrative.  sR lowers a normalized service price;
+-    exp(elasticity*sR) is used only to obtain a smooth positive request curve.
+-    """
+-    n=np.asarray(n,dtype=float); request0=np.asarray(request0,dtype=float)
+-    elasticity=np.asarray(elasticity,dtype=float)
+-    if np.any(n<0) or np.any(request0<0) or np.any(elasticity<0):
+-        raise ValueError("policy-tool primitives must be nonnegative")
+-    d=request0*np.exp(elasticity*sR)
+-    R=float(n@d); K=capacity0+IR  # linear normalization x_R=Phi(I_R)=I_R
+-    mu=min(1.,K/R) if R>0 else 1.
+-    y=mu*d; Y=float(n@y)
+-    return dict(d=d,R=R,K=K,mu=mu,y=y,Y=Y,unmet=R-Y,
+-                service_subsidy_spending=sR*Y)
+-
+-def device_policy_episode_flows(s_first=.10,s_replace=.12,capacity=.30,
+-                                first_mass=.24,first_index=-.8,first_slope=2.0,
+-                                stock=(.24,.20,.16,.12),
+-                                base_refit=(.01,.03,.08,.35),refit_slope=1.4,
+-                                request_first=1.15,request_refit=1.25,
+-                                request_maint=(.45,.35,.28,.22)):
+-    """First-entry and replacement subsidy accounting.
+-
+-    Smooth response curves are illustrative only.  The check verifies that a
+-    refitting subsidy moves an incumbent from maintenance into refitting, so
+-    the incremental requested load is d_R-d_L rather than the full d_R.
+-    """
+-    stock=np.asarray(stock,dtype=float)
+-    base_refit=np.asarray(base_refit,dtype=float)
+-    request_maint=np.asarray(request_maint,dtype=float)
+-    if not (stock.shape==base_refit.shape==request_maint.shape):
+-        raise ValueError("episode vectors must have the same shape")
+-    if np.any(stock<0) or np.any(base_refit<=0) or np.any(base_refit>=1):
+-        raise ValueError("stock must be nonnegative and baseline hazards interior")
+-    logistic=lambda z:1/(1+np.exp(-z))
+-    first_rate=logistic(first_index+first_slope*s_first)
+-    first_entry=first_mass*first_rate
+-    dfirst=first_mass*first_slope*first_rate*(1-first_rate)
+-    refit_logit=np.log(base_refit/(1-base_refit))+refit_slope*s_replace
+-    rho=logistic(refit_logit)
+-    drho=refit_slope*rho*(1-rho)
+-    replacement=float(stock@rho)
+-    maintenance=(1-rho)*stock
+-    requested=(request_first*first_entry+request_refit*replacement+
+-               float(request_maint@maintenance))
+-    drequested_first=request_first*dfirst
+-    drequested_replace=float(((request_refit-request_maint)*stock)@drho)
+-    delivered=min(requested,capacity)
+-    spending=s_first*first_entry+s_replace*replacement
+-    dspending_first=first_entry+s_first*dfirst
+-    dspending_replace=replacement+s_replace*float(stock@drho)
+-    return dict(first_entry=first_entry,replacement_flow=replacement,
+-                maintenance_stock=float(maintenance.sum()),requested=requested,
+-                delivered=delivered,device_spending=spending,
+-                drequested_first=drequested_first,
+-                drequested_replace=drequested_replace,
+-                dspending_first=dspending_first,
+-                dspending_replace=dspending_replace,
+-                refit_hazards=rho)
+-
+-def use_benefit(upsilon=.8):
+-    """Illustrative decomposition q=chi*nu; not a clinical calibration."""
+-    chi=lambda z:.35+.55*(-np.expm1(-.8*z))
+-    nu=lambda z:.45+.75*(-np.expm1(-.6*z))
+-    chip=lambda z:.44*np.exp(-.8*z)
+-    nup=lambda z:.45*np.exp(-.6*z)
+-    use_component=chip(upsilon)*nu(upsilon)
+-    benefit_component=chi(upsilon)*nup(upsilon)
+-    return dict(upsilon=upsilon,chi=chi(upsilon),nu=nu(upsilon),q=chi(upsilon)*nu(upsilon),
+-                use_component=use_component,
+-                conditional_benefit_component=benefit_component,
+-                analytical_derivative=use_component+benefit_component)
+-
+-def use_benefit_externality(h=.8,entrant_weight=.6,D=.5):
+-    """Two-group channel identity for C_j; illustrative, not calibrated."""
+-    M=np.array([.28,.19])
+-    c0=np.array([.35,.28]); c1=np.array([.55,.62]); a=np.array([.8,.55])
+-    v0=np.array([.45,.38]); v1=np.array([.75,.82]); b=np.array([.6,.72])
+-    chi=lambda z:c0+c1*(-np.expm1(-a*z))
+-    nu=lambda z:v0+v1*(-np.expm1(-b*z))
+-    chip=lambda z:c1*a*np.exp(-a*z)
+-    nup=lambda z:v1*b*np.exp(-b*z)
+-    scale=h*entrant_weight/D
+-    use_channel=scale*float(M@(chip(h)*nu(h)))
+-    benefit_channel=scale*float(M@(chi(h)*nup(h)))
+-    return dict(h=h,entrant_weight=entrant_weight,D=D,
+-                use_channel=use_channel,
+-                conditional_benefit_channel=benefit_channel,
+-                total_externality=use_channel+benefit_channel,
+-                aggregate_value=float(M@(chi(h)*nu(h))))
+-
+-def capped_benchmark(s=0.,K=.8,hbar=1.,p=.5):
+-    """Homogeneous slack/binding bridge; all values are illustrative."""
+-    q=lambda h:.2+np.sqrt(h)
+-    def at(n):
+-        h=min(hbar,K/n)
+-        return h,q(h)
+-    if s>=p:
+-        n=1.
+-    else:
+-        n=brentq(lambda z:(1-z)*at(z)[1]-(p-s),1e-12,1.,xtol=1e-14)
+-    h,qv=at(n); requested=n*hbar; delivered=min(requested,K)
+-    regime='slack' if requested<K-1e-10 else ('binding' if requested>K+1e-10 else 'boundary')
+-    return dict(N=n,K=K,hbar=hbar,h=h,q=qv,R=requested,Y=delivered,
+-                utilization=delivered/K,regime=regime)
+-
+-def group_random_stress_check(attempts=1000,seed=20261123,eps=1e-6):
+-    """Stress-test Proposition 3 only where both group cutoffs are interior.
+-
+-    Corner solutions are intentionally skipped because the displayed analytical
+-    derivatives are interior comparative statics.  The seed makes the audit
+-    exactly reproducible.
+-    """
+-    rng=np.random.default_rng(seed); tested=0; skipped=0; failures=0; worst=0.
+-    for _ in range(attempts):
+-        wL=float(rng.uniform(.01,2.5))
+-        need=tuple(rng.uniform(.25,3.,2))
+-        K=float(rng.uniform(.08,.7))
+-        s=np.asarray(rng.uniform(0,.18,2))
+-        try:
+-            z=group(s=s,K=K,wL=wL,need=need)
+-            if np.any(z['n']<1e-5) or np.any(z['n']>.5-1e-5):
+-                skipped+=1; continue
+-            tested+=1
+-            for j in range(2):
+-                plus=s.copy(); minus=s.copy(); plus[j]+=eps; minus[j]-=eps
+-                gp=group(s=plus,K=K,wL=wL,need=need)
+-                gm=group(s=minus,K=K,wL=wL,need=need)
+-                fd=(gp['n']-gm['n'])/(2*eps)
+-                err=float(np.max(np.abs(fd-z['dns'][:,j])))
+-                worst=max(worst,err)
+-                failures+=int(err>2e-6)
+-        except ValueError:
+-            skipped+=1
+-    assert failures==0
+-    return dict(seed=seed,attempts=attempts,interior_cases=tested,
+-                skipped_corner_or_infeasible=skipped,failures=failures,
+-                worst_absolute_error=worst)
+-
+-def main():
+-    b=baseline(); end=baseline(.49)
+-    rows=[]; maxerr=0.
+-    for w in [0.,.2,1.]:
+-        r=group(wL=w)
+-        for j in range(2):
+-            s=np.array([.05,.07]); eps=1e-6
+-            z=group(s=s,wL=w)
+-            plus=s.copy();minus=s.copy();plus[j]+=eps;minus[j]-=eps
+-            rp=group(plus,wL=w);rm=group(minus,wL=w)
+-            maxerr=max(maxerr,abs((rp['W']-rm['W'])/(2*eps)-z['Ws'][j]),np.max(abs((rp['n']-rm['n'])/(2*eps)-z['dns'][:,j])))
+-        z=group(s=[.05,.07],wL=w)
+-        maxerr=max(maxerr,abs((group([.05,.07],K=.300001,wL=w)['W']-group([.05,.07],K=.299999,wL=w)['W'])/.000002-z['Wx']))
+-        rows.append(dict(w_L=w,n_L=r['n'][0],n_H=r['n'][1],h=r['h'],C_L=r['C'][0],C_H=r['C'][1],W_sL=r['Ws'][0],W_sH=r['Ws'][1],W_x=r['Wx'],dnH_dsL=r['dns'][1,0]))
+-    # The same analytical derivatives must remain valid when requirement and
+-    # allocation weights are not proportional. These values are illustrative.
+-    unequal_need=(.6,1.4)
+-    need_allocation_ratio_checks=[]
+-    for w in [.2,1.]:
+-        s=np.array([.05,.07]); eps=1e-6; z=group(s=s,wL=w,need=unequal_need)
+-        for j in range(2):
+-            plus=s.copy();minus=s.copy();plus[j]+=eps;minus[j]-=eps
+-            rp=group(plus,wL=w,need=unequal_need);rm=group(minus,wL=w,need=unequal_need)
+-            maxerr=max(maxerr,abs((rp['W']-rm['W'])/(2*eps)-z['Ws'][j]),np.max(abs((rp['n']-rm['n'])/(2*eps)-z['dns'][:,j])))
+-        maxerr=max(maxerr,abs((group(s,K=.300001,wL=w,need=unequal_need)['W']-group(s,K=.299999,wL=w,need=unequal_need)['W'])/.000002-z['Wx']))
+-        ratio=z['C'][0]/z['C'][1]
+-        ratio_error=abs(ratio-w)
+-        assert ratio_error<1e-12
+-        need_allocation_ratio_checks.append(dict(w_L=w,C_L_over_C_H=ratio,
+-                                                  absolute_error=ratio_error))
+-    # A predetermined active incumbent stock changes the load denominator but
+-    # preserves the scalar implicit-function derivatives for current adoption.
+-    sf=stock_flow(); eps=1e-6
+-    sfp=stock_flow(s=.05+eps); sfm=stock_flow(s=.05-eps)
+-    sfkp=stock_flow(K=.3+eps); sfkm=stock_flow(K=.3-eps)
+-    stockerr=max(abs((sfp['h']-sfm['h'])/(2*eps)-sf['dhds']),
+-                 abs((sfp['A']-sfm['A'])/(2*eps)-sf['dAds']),
+-                 abs((sfkp['h']-sfkm['h'])/(2*eps)-sf['dhdK']))
+-    maxerr=max(maxerr,stockerr)
+-    # The richer device-age/refitting accounting must collapse exactly to the
+-    # two-phase denominator when phase composition is held fixed.
+-    from replication.model_checks.check_revision import age_bins
+-    age_bins(project=device_age_aggregation)
+-    ageflow=device_age_aggregation()
+-    ageflow_reverse=device_age_aggregation(w_refit=.80)
+-    assert ageflow['aggregation_identity_error']<1e-12
+-    assert ageflow_reverse['aggregation_identity_error']<1e-12
+-    assert ageflow['replacement_flow']>0 and ageflow['maintenance_stock']>0
+-    # Both phase-weight orderings are admissible; neither is hard-coded.
+-    assert ageflow['w_refit']>ageflow['w_first']
+-    assert ageflow_reverse['w_refit']<ageflow_reverse['w_first']
+-    # Three-instrument audit.  With binding capacity and a common proportional
+-    # request response, a higher service subsidy raises requested load but not
+-    # delivered units.  Capacity investment raises delivered units one-for-one.
+-    pt=policy_tools(); ptp=policy_tools(sR=.2+eps); ptm=policy_tools(sR=.2-eps)
+-    ptxp=policy_tools(IR=eps); ptxm=policy_tools(IR=-eps)
+-    dR_dsR=(ptp['R']-ptm['R'])/(2*eps)
+-    dY_dsR=(ptp['Y']-ptm['Y'])/(2*eps)
+-    dy_dsR=(ptp['y']-ptm['y'])/(2*eps)
+-    dY_dIR=(ptxp['Y']-ptxm['Y'])/(2*eps)
+-    assert pt['R']>pt['K'] and dR_dsR>0
+-    assert abs(dY_dsR)<1e-9 and np.max(np.abs(dy_dsR))<1e-9
+-    assert abs(dY_dIR-1.)<1e-9
+-    # With slack capacity, the same price change increases delivered support.
+-    pt_slack=policy_tools(capacity0=1.0)
+-    pt_slack_p=policy_tools(sR=.2+eps,capacity0=1.0)
+-    pt_slack_m=policy_tools(sR=.2-eps,capacity0=1.0)
+-    dY_dsR_slack=(pt_slack_p['Y']-pt_slack_m['Y'])/(2*eps)
+-    assert pt_slack['R']<pt_slack['K'] and dY_dsR_slack>0
+-    # Device subsidies can move two different episode margins.  First-entry
+-    # subsidies add recipients; replacement subsidies move installed-base
+-    # users from maintenance to refitting.  Verify the exact load and fiscal
+-    # derivatives, including inframarginal device payments.
+-    dep=device_policy_episode_flows()
+-    dep_f_p=device_policy_episode_flows(s_first=.10+eps)
+-    dep_f_m=device_policy_episode_flows(s_first=.10-eps)
+-    dep_r_p=device_policy_episode_flows(s_replace=.12+eps)
+-    dep_r_m=device_policy_episode_flows(s_replace=.12-eps)
+-    dep_fd=dict(
+-        drequested_first=(dep_f_p['requested']-dep_f_m['requested'])/(2*eps),
+-        drequested_replace=(dep_r_p['requested']-dep_r_m['requested'])/(2*eps),
+-        dspending_first=(dep_f_p['device_spending']-dep_f_m['device_spending'])/(2*eps),
+-        dspending_replace=(dep_r_p['device_spending']-dep_r_m['device_spending'])/(2*eps),
+-        ddelivered_first=(dep_f_p['delivered']-dep_f_m['delivered'])/(2*eps),
+-        ddelivered_replace=(dep_r_p['delivered']-dep_r_m['delivered'])/(2*eps))
+-    dep_error=max(abs(dep_fd[k]-dep[k]) for k in
+-                  ['drequested_first','drequested_replace',
+-                   'dspending_first','dspending_replace'])
+-    assert dep_error<1e-9
+-    assert dep['requested']>0.30
+-    assert abs(dep_fd['ddelivered_first'])<1e-9
+-    assert abs(dep_fd['ddelivered_replace'])<1e-9
+-    assert dep['dspending_first']>dep['first_entry']
+-    assert dep['dspending_replace']>dep['replacement_flow']
+-    ub=use_benefit(); ubp=use_benefit(ub['upsilon']+eps); ubm=use_benefit(ub['upsilon']-eps)
+-    ub_fd=(ubp['q']-ubm['q'])/(2*eps)
+-    ub_error=abs(ub_fd-ub['analytical_derivative'])
+-    assert ub_error<1e-9 and ub['use_component']>0 and ub['conditional_benefit_component']>0
+-    ubx=use_benefit_externality(); ubxp=use_benefit_externality(h=ubx['h']+eps); ubxm=use_benefit_externality(h=ubx['h']-eps)
+-    aggregate_derivative=(ubxp['aggregate_value']-ubxm['aggregate_value'])/(2*eps)
+-    ubx_fd=ubx['h']*ubx['entrant_weight']/ubx['D']*aggregate_derivative
+-    ubx_error=abs(ubx_fd-ubx['total_externality'])
+-    assert ubx_error<1e-9 and ubx['use_channel']>0 and ubx['conditional_benefit_channel']>0
+-    # Slack, boundary, and binding regimes of h=min(hbar,K/N).
+-    cap_slack=capped_benchmark(); cap_bind=capped_benchmark(K=.3)
+-    cap_sp=capped_benchmark(s=eps); cap_sm=capped_benchmark(s=-eps)
+-    slack_dN_ds=(cap_sp['N']-cap_sm['N'])/(2*eps)
+-    slack_dh_ds=(cap_sp['h']-cap_sm['h'])/(2*eps)
+-    cap_kp=capped_benchmark(K=.8+eps); cap_km=capped_benchmark(K=.8-eps)
+-    slack_dN_dK=(cap_kp['N']-cap_km['N'])/(2*eps)
+-    assert cap_slack['regime']=='slack' and cap_bind['regime']=='binding'
+-    assert abs(slack_dN_ds-1/(.2+np.sqrt(1.)))<1e-8
+-    assert abs(slack_dh_ds)<1e-9 and abs(slack_dN_dK)<1e-9
+-    boundary_K=cap_slack['N']*cap_slack['hbar']
+-    cap_boundary=capped_benchmark(K=boundary_K)
+-    b_sp=capped_benchmark(s=eps,K=boundary_K); b_sm=capped_benchmark(s=-eps,K=boundary_K)
+-    b_kp=capped_benchmark(K=boundary_K+eps); b_km=capped_benchmark(K=boundary_K-eps)
+-    boundary_directional=dict(
+-        dh_ds_left=(cap_boundary['h']-b_sm['h'])/eps,
+-        dh_ds_right=(b_sp['h']-cap_boundary['h'])/eps,
+-        dh_dK_left=(cap_boundary['h']-b_km['h'])/eps,
+-        dh_dK_right=(b_kp['h']-cap_boundary['h'])/eps)
+-    assert abs(boundary_directional['dh_ds_left'])<1e-8
+-    assert boundary_directional['dh_ds_right']<0
+-    assert boundary_directional['dh_dK_left']>0
+-    assert abs(boundary_directional['dh_dK_right'])<1e-8
+-    assert maxerr<1e-7,maxerr
+-    assert abs(group(wL=0.)['dns'][1,0])<1e-12
+-    assert group(wL=.2)['dns'][1,0]<0
+-    assert all(group(wL=w)['dns'][j,j]>0 for w in [0.,.2,1.] for j in range(2))
+-    # Targeted-subsidy fiscal accounting.  The finite-difference expenditure
+-    # derivative must include inframarginal payments and cross-group feedback.
+-    target=group(s=[.05,.07],wL=.2)
+-    target_fd_E=[]; target_fd_V=[]
+-    for j in range(2):
+-        plus=np.array([.05,.07]); minus=plus.copy()
+-        plus[j]+=eps; minus[j]-=eps
+-        gp=group(s=plus,wL=.2); gm=group(s=minus,wL=.2)
+-        target_fd_E.append((gp['E']-gm['E'])/(2*eps))
+-        target_fd_V.append((gp['V']-gm['V'])/(2*eps))
+-    target_fd_E=np.array(target_fd_E); target_fd_V=np.array(target_fd_V)
+-    target_error=max(np.max(np.abs(target_fd_E-target['Es'])),
+-                     np.max(np.abs(target_fd_V-target['Vs'])))
+-    assert target_error<1e-8
+-    assert np.all(target['Es']>0)
+-    # Exact first-order budget-neutral reallocation identity from H to L.
+-    dsL=1.
+-    dsH=-target['Es'][0]/target['Es'][1]
+-    dV_direct=target['Vs'][0]*dsL+target['Vs'][1]*dsH
+-    dV_ratio=target['Es'][0]*(target['Gamma'][0]-target['Gamma'][1])*dsL
+-    reallocation_error=abs(dV_direct-dV_ratio)
+-    assert reallocation_error<1e-12
+-    with (ROOT/'heterogeneity_results.csv').open('w') as f:
+-        wr=csv.DictWriter(f,fieldnames=rows[0]);wr.writeheader();wr.writerows(rows)
+-    clean=lambda z:{k:(v.tolist() if isinstance(v,np.ndarray) else v) for k,v in z.items()}
+-    stress=group_random_stress_check()
+-    result=dict(baseline=b,adoption_change=end['N']/b['N']-1,intensity_change=end['h']/b['h']-1,max_finite_difference_error=maxerr,unequal_requirement_check=list(unequal_need),need_allocation_ratio_checks=need_allocation_ratio_checks,group_random_stress_check=stress,stock_flow_check=sf,stock_flow_finite_difference_error=stockerr,device_age_aggregation_checks=dict(refit_weight_above_first=clean(ageflow),refit_weight_below_first=clean(ageflow_reverse)),policy_tools_check=dict(binding=clean(pt),dR_dsR=dR_dsR,dY_dsR=dY_dsR,dy_dsR=dy_dsR.tolist(),dY_dIR=dY_dIR,slack=clean(pt_slack),dY_dsR_slack=dY_dsR_slack),device_policy_episode_check=dict(levels=clean(dep),finite_difference=dep_fd,finite_difference_error=dep_error),use_benefit_decomposition_check=dict(**ub,finite_difference_derivative=ub_fd,absolute_error=ub_error),use_benefit_externality_check=dict(**ubx,finite_difference_externality=ubx_fd,absolute_error=ubx_error),capacity_regime_check=dict(slack=cap_slack,binding=cap_bind,slack_dN_ds=slack_dN_ds,slack_dh_ds=slack_dh_ds,slack_dN_dK=slack_dN_dK,boundary=cap_boundary,boundary_directional=boundary_directional),targeted_subsidy_check=dict(s=[.05,.07],w_L=.2,n=target['n'].tolist(),Es=target['Es'].tolist(),Vs=target['Vs'].tolist(),Ws=target['Ws'].tolist(),Gamma=target['Gamma'].tolist(),net_ratio=(target['Ws']/target['Es']).tolist(),finite_difference_E=target_fd_E.tolist(),finite_difference_V=target_fd_V.tolist(),finite_difference_error=float(target_error),budget_neutral_direction=[dsL,float(dsH)],reallocation_direct=float(dV_direct),reallocation_ratio=float(dV_ratio),reallocation_identity_error=float(reallocation_error)),group_results=rows)
+-    (ROOT/'verification_results.json').write_text(json.dumps(result,indent=2))
+-    lines=[r'\begin{tabular}{rrrrrrr}',r'\toprule',r'$w_L$ & $n_L$ & $n_H$ & $C_L$ & $C_H$ & $W_{s_L}$ & $W_{s_H}$\\',r'\midrule']
+-    for r in rows:lines.append(' & '.join(f'{r[k]:.4f}' for k in ['w_L','n_L','n_H','C_L','C_H','W_sL','W_sH'])+r'\\')
+-    lines += [r'\bottomrule',r'\end{tabular}']
+-    (ROOT/'heterogeneity_table.tex').write_text('\n'.join(lines))
+-    print(json.dumps(result,indent=2))
+-if __name__=='__main__':main()
++"""Historical entry point for the same model checks as verify_models.py."""
++
++from verify_models import (
++    baseline,
++    capped_benchmark,
++    device_age_aggregation,
++    device_policy_episode_flows,
++    group,
++    group_random_stress_check,
++    main,
++    policy_tools,
++    stock_flow,
++    use_benefit,
++    use_benefit_externality,
++)
++
++
++if __name__ == "__main__":
++    main()
