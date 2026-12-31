@@ -1,0 +1,70 @@
+name: Assemble the replication package
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/replication.yml']
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'EcstaticMurdockal/access-is-not-use' && github.actor == 'EcstaticMurdockal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Check the source, patch and intended starting tree
+        run: |
+          set -eu
+          test "$(git ls-files | wc -l)" -eq 3
+          echo '463faf3a85d80473ae152c3a62ff0b2bd69cd1415efc16d23409d895fbe79eb7  paper/access-is-not-use.tex' | sha256sum -c
+          echo '8ffde4847703e50b839aaae776c3e5dc02a65443f2e609c23ab7cbfd24db5b2c  replication-v1.5.1.patch' | sha256sum -c
+      - name: Rejoin the original nine-commit replication history
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          base=6e1b7185721ce3d5dcc38c899fa3d1ede6ec9064
+          git fetch --no-tags https://github.com/EcstaticMurdockal/access-is-not-use-codes.git "$base"
+          test "$(git rev-parse FETCH_HEAD)" = "$base"
+          git merge --no-commit --no-ff --allow-unrelated-histories "$base"
+          git apply --whitespace=nowarn replication-v1.5.1.patch
+          git rm replication-v1.5.1.patch
+          echo '797a0d5ec4d4567142765366d3f8d00715a7b2380379cbe93c7f6971e231341a  MANIFEST_SHA256.json' | sha256sum -c
+      - name: Compile the paper from the checked sources
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends texlive-latex-extra texlive-fonts-recommended poppler-utils
+          for pass in 1 2 3; do
+            pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=paper paper/access-is-not-use.tex > "$RUNNER_TEMP/tex-$pass.log" || { tail -50 "$RUNNER_TEMP/tex-$pass.log"; exit 1; }
+          done
+          if grep -E 'undefined references|undefined citations|multiply defined' paper/access-is-not-use.log; then exit 1; fi
+          pdfinfo paper/access-is-not-use.pdf
+          pdftotext -f 1 -l 1 paper/access-is-not-use.pdf - | grep -F 'Rhibull Tang'
+      - name: Check every published file against the local build
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          manifest = pathlib.Path('MANIFEST_SHA256.json')
+          hashes = json.loads(manifest.read_text())
+          pdf = 'paper/access-is-not-use.pdf'
+          for name, expected in hashes.items():
+              actual = hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()
+              if name == pdf:
+                  hashes[pdf] = actual
+              elif actual != expected:
+                  raise SystemExit('Content mismatch in ' + name)
+          print('Verified', len(hashes) - 1, 'files and recorded the rebuilt PDF digest.')
+          manifest.write_text(json.dumps(hashes, indent=2, ensure_ascii=False, sort_keys=True) + '\n')
+          PY
+      - name: Publish the paper, data, numerical checks and reader guide
+        run: |
+          set -eu
+          git add --all
+          test "$(git ls-files | wc -l)" -eq 284
+          git diff --cached --stat | tail -10
+          git commit -m "Integrate v1.5.0 history, optimized equilibrium solver and reproducible paper"
+          git push origin HEAD:main
