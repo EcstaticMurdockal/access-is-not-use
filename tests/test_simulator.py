@@ -53,6 +53,52 @@ class SimulatorTests(unittest.TestCase):
                         params["K"], delta=1e-12,
                     )
 
+    def test_matched_policies_against_python(self):
+        """Audit every budget on the slider, including zero and the capacity limit."""
+        budgets = [i / 1000 for i in range(76)]
+        policies = json.loads(self.run_model(
+            f"console.log(JSON.stringify({json.dumps(budgets)}.map(compareBudget)))"
+        ))
+        self.assertEqual(len(policies), len(budgets))
+        previous = [-1., -1.]
+        for budget, rows in zip(budgets, policies):
+            self.assertEqual(len(rows), 3)
+            for i, row in enumerate(rows):
+                with self.subTest(budget=budget, policy=i):
+                    self.assertEqual(row["wL"], .20)
+                    self.assertAlmostEqual(row["K"], .30 + (budget / .25 if i == 2 else 0))
+                    self.assertAlmostEqual(row["E"], budget, delta=1e-12)
+                    if i < 2:
+                        active, other = ("sH", "sL") if i == 0 else ("sL", "sH")
+                        self.assertEqual(row[other], 0.)
+                        self.assertGreater(row[active], previous[i])
+                        previous[i] = row[active]
+                        self.assertEqual(row[active] == 0, budget == 0)
+                    else:
+                        self.assertEqual((row["sL"], row["sH"]), (0., 0.))
+                    z = group(s=(row["sL"], row["sH"]), K=row["K"], wL=row["wL"])
+                    self.assertAlmostEqual(z["E"], budget, delta=1e-12)
+                    self.assertAlmostEqual(row["N"], sum(z["n"]), delta=1e-12)
+                    self.assertAlmostEqual(row["mean"], row["K"] / sum(z["n"]), delta=1e-12)
+                    self.assertAlmostEqual(row["W"], z["W"], delta=1e-12)
+            if budget:
+                self.assertGreater(rows[2]["mean"], rows[0]["mean"])
+            else:
+                self.assertEqual(rows[0], rows[1])
+                self.assertEqual(rows[1], rows[2])
+
+    def test_invalid_budget(self):
+        self.run_model("""
+            for (const bad of [NaN, Infinity, -.001, .07501, "0.025", null]) {
+                try {
+                    compareBudget(bad);
+                    throw new Error("invalid budget accepted");
+                } catch (error) {
+                    if (!(error instanceof RangeError)) throw error;
+                }
+            }
+        """)
+
     def test_invalid_input(self):
         self.run_model("""
             const start = {sH: 0, sL: 0, K: .3, wL: .2};

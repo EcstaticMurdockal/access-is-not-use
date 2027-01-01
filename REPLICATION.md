@@ -16,7 +16,8 @@ The working tree includes the published inputs for the offline analyses and the 
 | Offline baseline, including NHANES and NHS | `python reproduce_all.py --analysis-only` | [Tested versions](requirements-tested.txt) |
 | Extended numerical pipeline | `python run_finals_replication.py` | [Full requirements](requirements-finals.txt), network, Poppler pdftotext |
 | README welfare and claims graphs | `python docs/graphs.py` | Python 3.12 standard library, archived results |
-| Browser simulator | Open [simulator.html](docs/simulator.html) locally in a browser | Standalone file. Install Node.js to include its numerical tests. |
+| Browser simulator | [Run online](https://ecstaticmurdockal.github.io/access-is-not-use/) or open [simulator.html](docs/simulator.html) locally | Standalone file. Install Node.js to include its numerical tests. |
+| Equal budgets | [Compare three policies](https://ecstaticmurdockal.github.io/access-is-not-use/#compare) | 76 budgets, 228 scenarios. See the [method](docs/guide.md#compare-equal-budgets). |
 | README booking comparison | `python docs/aftercare.py` | Python 3.9+, supplied [policy results](replication/model_checks/policy_incidence.json) |
 | README benchmark | `python docs/benchmark.py` | NumPy and SciPy |
 
@@ -25,6 +26,10 @@ For local setup, create a virtual environment with `python -m venv .venv`. Activ
 ## Check the release
 
 Run `python scripts/check_archive.py` before regenerating any tracked files. This checks the SHA-256 manifest, Markdown paths, SVG references, manuscript inputs and its historical snapshot and source-note links. It requires Poppler. The [overview](README.md) uses original vector illustrations and [data-driven SVG charts](docs/graphs.py). The printed manuscript retains its original figures. The [project guide](docs/guide.md) includes a typed Python example.
+
+## Interface checks
+
+For the optional browser test install `playwright==1.56.0` in your virtual environment. Use an installed Chrome or Chromium, or run `python -m playwright install chromium`. Run `python scripts/check_interface.py` to exercise both CSV exports, resets and the budget slider at four viewport widths. This check needs no external data. The [model guide](docs/guide.md#read-a-boundary-response) documents how to read one-sided responses at full coverage and entry.
 
 ## How the model is checked
 
@@ -132,7 +137,7 @@ MANIFEST_SHA256.json lists the project files at release time, excluding the mani
 
 The core model concerns a selected locally substitutable post-fitting support pool, `K = K^A`, not total health-system capacity. Institutional roles and separate task pools are described in the manuscript. Broader applications require the stated complementarity, congestion, allocation and valuation assumptions; they do not inherit hearing-aid estimates. NHANES associations, HSP administrative counts, and AQP diagnostics do not identify the complete congestion mechanism.
 
-Third-party data retain their source terms; source URLs and hashes do not confer a new license. No blanket license for third-party data, fonts, or artwork is granted by this release. Code is made available for inspection and replication; a separate open-source license has not been designated.
+See [reuse terms](LICENSE.md) for project code, manuscript, figures and third-party materials. The input ledger records provenance and checksums. Third-party data retain their source terms.
 
 For errors, open a GitHub issue with the release tag, command, Python/package versions, and the relevant non-sensitive error log. Do not upload credentials or private records.
 

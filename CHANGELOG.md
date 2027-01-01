@@ -1,5 +1,13 @@
 # Release history
 
+## v1.7.0
+
+- Return the feasible left subsidy derivative at full coverage and the right response at entry. Test purchase, spending, capacity and welfare responses, including cross-group effects.
+- Compare device subsidies for L and H with capacity expansion under one budget. Check all 76 spending levels against Python and export the comparison as CSV.
+- Add a mobile reader for the original model diagram. Explain the matched schedules, device replacements, shared-pool test and cost sensitivity on the project page.
+- Test the installed package on Python 3.10 and 3.13 alongside the Python 3.12 replication run. Exercise the simulator controls, responsive tables and downloads in Chrome.
+- Keep the v1.6.0 paper, original figures and historical data snapshot intact. Clarify [reuse terms](LICENSE.md).
+
 ## v1.6.0
 
 - Separate the equilibrium, adoption, allocation, policy, welfare and validation code into a typed Python package. Preserve the original model and runner entry points.

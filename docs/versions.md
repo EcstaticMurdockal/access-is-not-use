@@ -2,6 +2,8 @@
 
 [Project overview](../README.md) · [Replication guide](../REPLICATION.md) · [Published releases](https://github.com/EcstaticMurdockal/access-is-not-use/releases)
 
+The [v1.7.0 release](https://github.com/EcstaticMurdockal/access-is-not-use/releases/tag/v1.7.0) adds the [equal-budget comparison](https://ecstaticmurdockal.github.io/access-is-not-use/#compare), a mobile figure reader and one-sided marginal responses at the boundaries. The paper and the reported interior benchmark remain unchanged.
+
 The [v1.6.0 release](https://github.com/EcstaticMurdockal/access-is-not-use/releases/tag/v1.6.0) includes the paper, isolated replication runner, illustrated overview and simulator. The earlier v1.5.1 edition added the paper to the working tree. See [changes by version](../CHANGELOG.md).
 
 The manuscript cites **v1.5.0**, the final code and data snapshot before the paper was added. Each tag points to the original Git commit. The dates and authors below refer to the original publications. GitHub displays the date of republication on the release pages.

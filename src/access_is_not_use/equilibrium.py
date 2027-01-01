@@ -41,10 +41,16 @@ class ModelParameters:
 
 
 Vector = NDArray[np.float64]
+_ROOT_XTOL = 1e-13
+_BALANCE_RTOL = 1e-10
 
 
 class EquilibriumResult(TypedDict):
     """Group vectors use L,H order. dns[i,j] differentiates n[i] by subsidy j.
+
+    At full coverage the subsidy column is the left slope with respect to s[j].
+    All other columns, including capacity, use right slopes. At a kink each
+    column describes a separate perturbation. They need not add for joint moves.
 
     W is welfare net of the excess financing cost, V adds it back, and E is
     public spending. Gamma is undefined (NaN) for nonpositive marginal outlay.
@@ -97,14 +103,24 @@ def _solve_intensity(capacity: float, load: Callable[[float], float]) -> float:
             return upper_residual
         return h * load(h) - capacity
 
-    h = brentq(residual, 0, high, xtol=1e-13)
+    h = brentq(residual, 0, high, xtol=_ROOT_XTOL)
     # At very small K an absolute tolerance alone can give h = 0. Retry
     # with relative precision and reject a numerically unresolved allocation.
-    if h <= 0 or abs(residual(h)) > 1e-10 * capacity:
+    if h <= 0 or abs(residual(h)) > _BALANCE_RTOL * capacity:
         h = brentq(residual, 0, high, xtol=math.ulp(0.0), maxiter=1100)
-        if h <= 0 or abs(residual(h)) > 1e-10 * capacity:
+        if h <= 0 or abs(residual(h)) > _BALANCE_RTOL * capacity:
             raise ArithmeticError("equilibrium does not exhaust capacity")
     return h
+
+
+def _at_entry(net: float, q: float, qp: float, h: float, limit: float) -> bool:
+    """Recognize a zero-adoption tie up to root and benefit roundoff.
+
+    An asymptote rounded to its limit cannot create a finite entry point.
+    The relative capacity check also bounds the error in h by monotonicity.
+    """
+    h_error = min(_ROOT_XTOL, _BALANCE_RTOL * h) + 8 * math.ulp(h)
+    return 0 < net < limit and abs(net - q) <= qp * h_error + 8 * math.ulp(q)
 
 
 def group(
@@ -124,7 +140,11 @@ def group(
 def solve_equilibrium(
     params: ModelParameters, subsidies: ArrayLike = (0., 0.),
 ) -> EquilibriumResult:
-    """Compute adoption, welfare and their local responses to subsidies and capacity."""
+    """Compute adoption, welfare and one-sided responses as in Appendix L.1.
+
+    Subsidy slopes at s = price come from below. At entry we increase the
+    policy variable in question, holding the other instruments fixed.
+    """
     K, wL = params.capacity, params.weight_L
     eta, lam, cx = params.external_benefit, params.financing_cost, params.capacity_cost
     rneed = np.asarray(params.requirements, dtype=float)
@@ -155,22 +175,40 @@ def solve_equilibrium(
 
     h = _solve_intensity(K, load)
     q = a + b * (-np.expm1(-w * h / rneed))
-    raw_t = net / q
-    t = np.clip(raw_t, 0, 1)
+    t = np.clip(net / q, 0, 1)
     n = m * (1 - t)
+    qp = b * (w / rneed) * np.exp(-w * h / rneed)
+    entry = np.array([
+        _at_entry(net[i], q[i], qp[i], h, a[i] + b[i]) for i in range(len(net))
+    ])
+    if entry.any():
+        # A rounding-sized adopter mass can turn zero outlay into a spurious
+        # finite return per dollar. Snap only if the other group fills the pool.
+        other_load = w @ np.where(entry, 0., n)
+        if abs(h * other_load - K) <= _BALANCE_RTOL * K:
+            t[entry], n[entry] = 1., 0.
+        else:
+            entry[:] = False
     D = w @ n
     M = m * (1 - t * t) / 2
-    qp = b * (w / rneed) * np.exp(-w * h / rneed)
     S = M @ qp
-    # Local derivatives use only active interior groups. At a cutoff exactly
-    # on the support endpoint derivatives are directional, not two-sided.
-    active = (raw_t > 0) & (raw_t < 1)
+    # At s = price, the feasible left slope of adoption is m/q. Only
+    # strictly higher subsidies give a locally flat full-adoption response.
+    active = (net >= 0) & ((net < q) | entry)
     A = np.where(active, m / q, 0.)
     B = A * t * qp
     L = D + h * (w @ B)
     dhds = -h * w * A / L
     dns = np.diag(A) + np.outer(B, dhds)
     dnK = B / L
+    # More capacity or a reduction in a full subsidy raises h, so a group
+    # on the entry threshold can join. Raising another group's subsidy
+    # lowers h instead. Exclude that entry response only in the latter column.
+    if entry.any():
+        falling_h = (net > 0) & ~entry
+        B_down = np.where(entry, 0., B)
+        dhds[falling_h] = (-h * w * A)[falling_h] / (D + h * (w @ B_down))
+        dns[:, falling_h] = np.diag(A)[:, falling_h] + np.outer(B_down, dhds[falling_h])
     C = w * h * S / D
     J = (1 + eta) * (t * q - C) - p - lam * s
     Ws = J @ dns - lam * n

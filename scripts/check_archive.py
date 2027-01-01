@@ -9,6 +9,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/EcstaticMurdockal/access-is-not-use"
+SITE = "https://ecstaticmurdockal.github.io/access-is-not-use/"
 MANIFEST = "MANIFEST_SHA256.json"
 
 
@@ -44,12 +45,23 @@ def check_docs(files):
                 ref = node.get("{http://www.w3.org/1999/xlink}href", node.get("href", ""))
                 if ref.startswith("#"):
                     check(ref[1:] in ids, f"Missing SVG element in {name} {ref}")
-        if not name.endswith(".md"):
+        if not (name.endswith(".md") or name in ("docs/simulator.html", "docs/model.html", "CITATION.cff")):
             continue
         text = read(name)
         check("access-is-not-use-codes" not in text, f"Stale repository link in {name}")
-        for raw in re.findall(r'\]\(([^)\s]+)|(?:href|src)=["\x27]([^"\x27]+)', text):
-            url = urlsplit(raw[0] or raw[1])
+        # Exclude code spans containing archival filenames and inactive URLs.
+        prose = re.sub(r"`[^`]*`", "", text)
+        pattern = r'\]\(([^)\s]+)|(?:href|src)=["\x27]([^"\x27]+)'
+        refs = [a or b for a, b in re.findall(pattern, text)]
+        visible = re.sub(pattern, "", prose)
+        refs.extend(s.rstrip(".,") for s in re.findall(r'https?://[^\s<>"`]+', visible))
+        for raw in refs:
+            url = urlsplit(raw)
+            if raw.startswith(SITE):
+                target = url.path.removeprefix(urlsplit(SITE).path) or "simulator.html"
+                check("docs/" + target in files, f"Unknown site target {raw}")
+                if url.fragment:
+                    check(f'id="{url.fragment}"' in read("docs/" + target), f"Missing section {raw}")
             if url.scheme or url.netloc:
                 check(url.scheme in ("https", "http") and url.netloc, f"Invalid URL in {name}: {raw}")
                 external.add(url.geturl())
@@ -60,6 +72,8 @@ def check_docs(files):
                 headings = re.findall(r"^#+ (.*)$", path.read_text(encoding="utf-8"), re.M)
                 slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
                 check(unquote(url.fragment) in slugs, f"Missing anchor in {raw}")
+            if url.fragment and path.suffix == ".html":
+                check(f'id="{url.fragment}"' in path.read_text(encoding="utf-8"), f"Missing section {raw}")
             count += 1
     print(f"Verified {count} local links and parsed {len(external)} distinct external targets")
     return external
@@ -101,6 +115,7 @@ def check_version():
     check(f"version: {version}\n" in read("CITATION.cff"), "CFF version mismatch")
     check(f'version = "{version}"' in read("pyproject.toml"), "Package version mismatch")
     check(f"## v{version}\n" in read("CHANGELOG.md"), "Missing release notes")
+    check(SITE + "#compare" in read("README.md"), "Missing online equal-budget comparison")
     check(f"/releases/download/v{version}/simulator.html" in read("README.md"), "Check simulator URL")
 
 

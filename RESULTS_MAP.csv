@@ -49,3 +49,4 @@ North Staffordshire counts of fittings and completed pathways,replication/public
 Welfare bounds chart,docs/graphs.py,replication/model_checks/ranking_bounds.json and policy_incidence.json,docs/policy.svg,python docs/graphs.py,Range over valuations holding policy responses fixed
 France claims chart,docs/graphs.py,replication/public_hearing_evidence/france/receipt_history.csv,docs/evidence.svg,python docs/graphs.py,Purchase history with an eight-year lookback
 Interactive scenarios,docs/simulator.html,User controls and model primitives,Downloaded CSV,Open docs/simulator.html locally,Uniform valuation example with pooled staff time
+Equal public budgets,docs/simulator.html,76 budgets from 0 to 0.075,Comparison CSV,Open docs/simulator.html#compare,Three finite policy changes at the same spending from a shared baseline

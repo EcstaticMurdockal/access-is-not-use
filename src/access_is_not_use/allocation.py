@@ -5,7 +5,7 @@ import math
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
-from .equilibrium import _solve_intensity
+from .equilibrium import _BALANCE_RTOL, _at_entry, _solve_intensity
 
 Vector = NDArray[np.float64]
 
@@ -25,7 +25,11 @@ def stock_flow(
     wA: float = 1., wL: float = .3, m: float = .5, p: float = .5,
     exit_rate: float = .1, persist: float = .8, incumbent_mean_value: float = .7,
 ) -> dict[str, float | None]:
-    """Solve the quasi-static adoption problem with a given stock of users."""
+    """Solve the quasi-static adoption problem with a given stock of users.
+
+    At full coverage (s = p), dAds and dhds are slopes from below. At the
+    zero-adoption entry threshold both subsidy and capacity slopes are from above.
+    """
     if not all(map(math.isfinite, (
         s, K, incumbent, wA, wL, m, p, exit_rate, persist, incumbent_mean_value,
     ))):
@@ -47,8 +51,13 @@ def stock_flow(
     h = _solve_intensity(K, lambda z: wA * at(z)[2] + wL * incumbent)
     q, t, adoption = at(h)
     qp = .6 * np.exp(-h)
+    net = p - s
+    entry = _at_entry(net, q, qp, h, 1.) and abs(h * wL * incumbent - K) <= _BALANCE_RTOL * K
+    if entry:
+        t, adoption = 1., 0.
     D = wA * adoption + wL * incumbent
-    direct = m / q if 0 < (p - s) / q < 1 else 0.
+    active = 0 <= net < q or entry
+    direct = m / q if active else 0.
     response = direct * t * qp
     denominator = D + h * wA * response
     dhds = -h * wA * direct / denominator

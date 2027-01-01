@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How aftercare affects adoption · Access Is Not Use</title>
+<style>
+* { box-sizing: border-box }
+body { margin: auto; padding: 22px clamp(16px,4vw,54px) 44px; max-width: 1280px;
+       color: #172f46; background: #fbfaf7; font: 17px/1.5 Arial, sans-serif }
+nav { display: flex; flex-wrap: wrap; gap: 10px 24px; padding-bottom: 15px; border-bottom: 1px solid #c9d6d6 }
+a { color: #00655e; text-underline-offset: 3px }
+h1,h2 { line-height: 1.12; font-family: Georgia, serif }
+h1 { font-size: clamp(32px,4.4vw,56px); margin: 28px 0 16px }
+h2 { font-size: 23px; margin-bottom: 8px }
+p { max-width: 78ch; margin: 0 0 18px }
+img { display: block; width: 100% }
+.full { display: block; margin: 24px 0 }
+section { display: grid; gap: 24px; grid-template-columns: repeat(3,1fr) }
+article { border-top: 1px solid #c9d6d6; min-width: 0 }
+.panel { display: none }
+footer { margin-top: 16px; font-size: 15px }
+@media (max-width: 870px) {
+  body { max-width: 660px }
+  section { display: block }
+  .full { display: none }
+  .panel { display: block; overflow: hidden; background: white; margin: 16px auto; max-width: 470px }
+  .panel img { width: var(--size); transform: translate(var(--left), -19.18%); max-width: none }
+  .inputs { aspect-ratio: 310/292; --size: 348.3871%; --left: 0% }
+  .loop { aspect-ratio: 438/292; --size: 246.5753%; --left: -29% }
+  .outputs { aspect-ratio: 326/292; --size: 331.2883%; --left: -69.815% }
+}
+</style>
+</head>
+<body>
+<nav><a href="https://github.com/EcstaticMurdockal/access-is-not-use#readme">Access Is Not Use</a>
+<a href="mechanism.svg">Full figure (SVG)</a>
+<a href="https://github.com/EcstaticMurdockal/access-is-not-use/blob/v1.6.0/paper/access-is-not-use.pdf">Paper</a></nav>
+<h1>How aftercare affects adoption</h1>
+<p>A fully booked clinic divides its time among buyers. A patient’s need for follow-up and the time the clinic assigns can differ. In the example, H and L have the same reference need, but an H buyer gets five times as much time.</p>
+<a href="mechanism.svg" class="full"><img src="mechanism.svg" alt="The model links the price and supply of care to adoption, caseload, support per buyer and the value of that support. The three steps below describe the feedback."></a>
+<section>
+<article>
+<h2>1. What can the payer buy?</h2>
+<div class="panel inputs"><img src="mechanism.svg" alt="Net price equals device price less the subsidy. Total capacity is initial capacity plus extra staff time."></div>
+<p>A subsidy lowers the price of each hearing aid. Funding extra clinic hours changes how much care the clinic can deliver.</p>
+</article>
+<article>
+<h2>2. Who decides to buy?</h2>
+<div class="panel loop"><img src="mechanism.svg" alt="From purchase cutoff to adoption, weighted load, service intensity, care per buyer and expected benefit, then back to the cutoff."></div>
+<p>More buyers can leave less time for each patient. Buyers anticipate that change. At equilibrium, the time they expect matches what the clinic can provide.</p>
+</article>
+<article>
+<h2>3. Who benefits?</h2>
+<div class="panel outputs"><img src="mechanism.svg" alt="Compare adoption, time per patient and welfare at equal public cost."></div>
+<p>Count the new buyers and the time existing patients give up. The value of that lost time can change which policy delivers more benefit per dollar.</p>
+</article>
+</section>
+<footer><a href="https://ecstaticmurdockal.github.io/access-is-not-use/#compare">Compare three policies at the same budget →</a></footer>
+</body>
+</html>
