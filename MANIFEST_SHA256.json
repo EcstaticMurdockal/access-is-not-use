@@ -272,13 +272,14 @@
   "research_audit_20261124/supply_response_results.json": "d5d171f65ed14947f2e94e81ed3a18c122d4ef5d8e380c11b827e0e1228c1bae",
   "research_audit_20261124/supply_response_table.tex": "922a375b826ad1f042098c42c480281943a2458ef1c412b786a4c21bbfdaad99",
   "run_finals_replication.py": "92eede2d1611be402a9b3ccc40489d78418d0eb28e38ac59b6bd9c24795d0fde",
+  "tests/test_benchmark.py": "c2dec2fff5284c5cde3a505a8f0c95fd26b1c1a401363cde5dacb49bcfc7e6e5",
   "tests/test_model_equilibrium.py": "efebc6ef84aabdbddc6675da1ceace656afea56871735c34d03559ed0411b137",
   "tikz/causal_evidence_map.tex": "e4142dec057d037b250c3668ff489228d03280227f394a811fb80af78b3bb7ec",
   "tikz/model_mechanism_illustrated.tex": "da49c30506ddfcfd543587e3bd5535aa402d7bd726b5b39357ac325ae75a74c4",
   "validation/README.md": "22206f1bebea2489507f4e692875d89443d0faca9f6deb07aadadbb2a45470b1",
   "validation/analysis_report.json": "4e3428d38269e67c384fe29c61e8c11b8850362e5ccad37a51cd4187dc73d52f",
   "verification_results.json": "ebcd134e507dea63ceba73af8112832f79455c9997b40330ec9fd32f1d74c6d1",
-  "verify_models.py": "452186650ee542fd06758da1ea112253cc99216efb8bf5be9677b5b52b3097b1",
+  "verify_models.py": "3352dfa6ac3f4c3a328398b7df0ad0c76851e5878c5d81cd79007d9a1f7a92a7",
   "verify_models_round28.py": "c9baa8bcec7f1e544c380286177480186e9f863122e79f5c11b847521e6c43af",
   "visual_audit_additions.py": "43a76beab0d776c2aed0011c4dc475609dc7857424fb188aa20b7a80bbef4d43"
 }
