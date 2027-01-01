@@ -1,11 +1,10 @@
-name: Assemble the replication package
+name: Preserve the replication history
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/replication.yml']
 permissions:
   contents: write
-
 jobs:
   publish:
     if: github.repository == 'EcstaticMurdockal/access-is-not-use' && github.actor == 'EcstaticMurdockal'
@@ -15,56 +14,166 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - name: Check the source, patch and intended starting tree
-        run: |
-          set -eu
-          test "$(git ls-files | wc -l)" -eq 3
-          echo '463faf3a85d80473ae152c3a62ff0b2bd69cd1415efc16d23409d895fbe79eb7  paper/access-is-not-use.tex' | sha256sum -c
-          echo '8ffde4847703e50b839aaae776c3e5dc02a65443f2e609c23ab7cbfd24db5b2c  replication-v1.5.1.patch' | sha256sum -c
-      - name: Rejoin the original nine-commit replication history
-        run: |
-          set -eu
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          base=6e1b7185721ce3d5dcc38c899fa3d1ede6ec9064
-          git fetch --no-tags https://github.com/EcstaticMurdockal/access-is-not-use-codes.git "$base"
-          test "$(git rev-parse FETCH_HEAD)" = "$base"
-          git merge --no-commit --no-ff --allow-unrelated-histories "$base"
-          git apply --whitespace=nowarn replication-v1.5.1.patch
-          git rm replication-v1.5.1.patch
-          echo '797a0d5ec4d4567142765366d3f8d00715a7b2380379cbe93c7f6971e231341a  MANIFEST_SHA256.json' | sha256sum -c
-      - name: Compile the paper from the checked sources
-        run: |
-          set -eu
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends texlive-latex-extra texlive-fonts-recommended poppler-utils
-          for pass in 1 2 3; do
-            pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=paper paper/access-is-not-use.tex > "$RUNNER_TEMP/tex-$pass.log" || { tail -50 "$RUNNER_TEMP/tex-$pass.log"; exit 1; }
-          done
-          if grep -E 'undefined references|undefined citations|multiply defined' paper/access-is-not-use.log; then exit 1; fi
-          pdfinfo paper/access-is-not-use.pdf
-          pdftotext -f 1 -l 1 paper/access-is-not-use.pdf - | grep -F 'Rhibull Tang'
-      - name: Check every published file against the local build
+      - name: Verify the original research files
+        shell: bash
         run: |
           python3 - <<'PY'
           import hashlib, json, pathlib
-          manifest = pathlib.Path('MANIFEST_SHA256.json')
-          hashes = json.loads(manifest.read_text())
-          pdf = 'paper/access-is-not-use.pdf'
-          for name, expected in hashes.items():
-              actual = hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()
-              if name == pdf:
-                  hashes[pdf] = actual
-              elif actual != expected:
-                  raise SystemExit('Content mismatch in ' + name)
-          print('Verified', len(hashes) - 1, 'files and recorded the rebuilt PDF digest.')
-          manifest.write_text(json.dumps(hashes, indent=2, ensure_ascii=False, sort_keys=True) + '\n')
+          m = json.load(open("MANIFEST_SHA256.json"))
+          for f, h in m.items():
+              assert hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest() == h, f
+          print("Verified",len(m),"files in the starting tree.")
           PY
-      - name: Publish the paper, data, numerical checks and reader guide
+      - name: Copy the seven tags and six releases and verify the archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          set -eu
-          git add --all
-          test "$(git ls-files | wc -l)" -eq 284
-          git diff --cached --stat | tail -10
-          git commit -m "Integrate v1.5.0 history, optimized equilibrium solver and reproducible paper"
-          git push origin HEAD:main
+          python3 -u - <<'PY'
+          """Copy the seven verified tags, six release records and one original asset."""
+          from pathlib import Path
+          import hashlib, json, os, subprocess, tempfile, time
+
+          dest = "EcstaticMurdockal/access-is-not-use"
+          source = dest + "-codes"
+          assert os.environ['GITHUB_REPOSITORY'] == dest
+          assert os.environ["GITHUB_ACTOR"] == "EcstaticMurdockal"
+          versions = {
+              "v1.0.0": "76c12dd3a77ef3d1b6d448fea0b45bc6d278f59a",
+              "v1.1.0": "a7bb8751be6ffe0d929db7a6bdfc2fda43826055",
+              "v1.2.0": "a16c1f7795bdf6f6942f1586e4226483548d0d1b",
+              "v1.3.0": "3c1bea4fa4b713266ec533362233acaf3011f362",
+              "v1.3.1": "253c09ffb4d542ac1bcd2182b5e1ac86f593258d",
+              "v1.4.0": "36099e256767f7bdedce371d6e200994f6a8923b",
+              "v1.5.0": "6e1b7185721ce3d5dcc38c899fa3d1ede6ec9064",
+          }
+          asset_name = "Access_Is_Not_Use_Replication.zip"
+          digest = "489223f40e0532079fb2c32d6a27036ad22338f2c7145323730c48497e9c8fbd"
+          latest = "v1.4.0"
+
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True).strip()
+
+          def api(repo, path, data=None):
+              if data is not None:
+                  assert repo == dest
+              cmd = ["gh", "api", "repos/" + repo + "/" + path]
+              if data is not None:
+                  cmd += ["--input", "-"]
+              return json.loads(subprocess.check_output(cmd, input=json.dumps(data).encode() if data is not None else None))
+
+          def releases(repo):
+              rows = api(repo, 'releases?per_page=100')
+              mapped = {r["tag_name"]:r for r in rows}
+              assert len(rows) == len(mapped)
+              return mapped
+
+          def downloaded(repo, row):
+              assert row["name"] == asset_name and row["state"] == "uploaded"
+              data = subprocess.check_output(["gh", "api", "-H", "Accept: application/octet-stream",
+                                              f"repos/{repo}/releases/assets/{row['id']}"])
+              assert len(data) == row['size'] and hashlib.sha256(data).hexdigest() == digest
+              return data
+
+          def check_release(orig, copied):
+              for key in ('tag_name', 'name', 'draft', 'prerelease'):
+                  assert orig[key] == copied[key], (orig['tag_name'], key)
+              assert (orig['body'] or '').replace('\r\n','\n') == (copied['body'] or '').replace('\r\n','\n')
+
+          def refs(remote):
+              return {line.split()[1]:line.split()[0] for line in git("ls-remote", "--refs", "--tags", remote).splitlines()}
+
+          remote = f'https://github.com/{source}.git'
+          assert git('ls-remote', '--heads', remote).split() == [versions['v1.5.0'], 'refs/heads/main']
+          assert not api(source, 'issues?state=all&per_page=1'), 'Review existing issues or pull requests'
+          assert not api(source,'pulls?state=all&per_page=1'), 'Review pull requests'
+          assert not api(source,'releases/latest')['draft']
+          old, current = releases(source), releases(dest)
+          assert set(old) == set(versions) - {'v1.5.0'}
+          assert set(current) <= set(old)
+          assert [(v,a['name']) for v,r in old.items() for a in r['assets']] == [(latest,asset_name)]
+          assert api(source,'releases/latest')['tag_name'] == latest
+          for tag, r in old.items():
+              assert not r['draft'] and not r['prerelease'] and source not in r['body']
+              if tag in current:
+                  check_release(r, current[tag])
+          archive = downloaded(source, old[latest]['assets'][0])
+          print('Verified six original releases and ZIP', digest, flush=True)
+
+          origin_tags, original_tags = refs('origin'), refs(remote)
+          assert set(original_tags) == {'refs/tags/'+v for v in versions}
+          assert origin_tags.items() <= original_tags.items()
+          git('fetch', '--no-tags', remote, 'refs/tags/*:refs/transfer/*')
+          for tag, sha in versions.items():
+              assert git('rev-parse', f'refs/transfer/{tag}^{{commit}}') == sha
+              assert git('rev-parse', 'refs/transfer/'+tag) == original_tags['refs/tags/'+tag]
+              git('merge-base','--is-ancestor',sha,'HEAD')
+          assert git('rev-list','--count', versions['v1.5.0']) == '9'
+          git('push','--atomic','origin',*[f'refs/transfer/{v}:refs/tags/{v}' for v in versions])
+          assert refs('origin') == original_tags
+          print('Verified seven original tag objects and nine ancestral commits.', flush=True)
+
+          for tag in versions:
+              if tag not in old:
+                  continue
+              r = old[tag]
+              if tag not in current:
+                  body = {k:r[k] for k in ('name','body','tag_name','draft','prerelease')}
+                  if tag == latest:
+                      body["make_latest"] = 'true'
+                  added = api(dest, "releases", body)
+                  check_release(r, added)
+                  current[tag] = added
+                  time.sleep(1)
+              print('Verified release', tag, flush=True)
+          if not current[latest]["assets"]:
+              with tempfile.TemporaryDirectory() as d:
+                  path = Path(d,asset_name)
+                  path.write_bytes(archive)
+                  subprocess.run(['gh','release','upload',latest,str(path),'--repo',dest], check=True)
+          after = releases(dest)
+          assert set(after) == set(old)
+          for tag, release in after.items():
+              check_release(old[tag],release)
+              assert len(release["assets"]) == len(old[tag]["assets"])
+          assert api(dest,'releases/latest')['tag_name'] == latest
+          assert downloaded(dest,after[latest]['assets'][0]) == archive
+          print('All release texts and downloaded asset bytes match.',flush=True)
+
+          base = 'https://github.com/' + dest
+          lines = ['# Replication history', '', '[Project overview](../README.md) · [Replication guide](../REPLICATION.md) · [Published releases](' + base + '/releases)', '',
+                   'The manuscript cites **v1.5.0**, the final code and data snapshot before the paper was added. Each tag points to the original Git commit. The dates and authors below refer to the original publications. GitHub displays the date of republication on the release pages.', '',
+                   '| Snapshot | Commit | Original publication (UTC) | Author | Release notes |',
+                   '|:--|:--|:--|:--|:--|']
+          for tag, sha in reversed(list(versions.items())):
+              r = old.get(tag)
+              title = 'Code and data snapshot'
+              when = author = '—'
+              if r:
+                  title = f"[{r['name']}]({base}/releases/tag/{tag})"
+                  when = r['published_at'].replace('T',' ').rstrip('Z')
+                  author = r['author']['login']
+              lines.append(f'| [{tag}]({base}/tree/{tag}) | [`{sha[:7]}`]({base}/commit/{sha}) | {when} | {author} | {title} |')
+          lines += ['', '## Numerical archive', '', f'The [original v1.4.0 ZIP]({base}/releases/download/{latest}/{asset_name}) contains the numerical replication package. Its SHA-256 digest is `{digest}`.', '']
+          Path('docs/versions.md').write_text('\n'.join(lines))
+          print('\n'.join(lines))
+          PY
+      - name: Preserve original publication dates and authors
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, hashlib
+          p = pathlib.Path('MANIFEST_SHA256.json')
+          m = json.loads(p.read_text())
+          for name in ['docs/versions.md']:
+              m[name] = hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()
+          p.write_text(json.dumps(m, ensure_ascii=False, sort_keys=True, indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- MANIFEST_SHA256.json docs/versions.md
+          git diff --cached --stat
+          if ! git diff --cached --quiet; then
+              git commit -m 'Document original publication dates, tag targets and archive integrity'
+              git push origin HEAD:main
+          fi
