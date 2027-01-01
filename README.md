@@ -4,7 +4,7 @@
 
 ### Device Subsidies and Aftercare Capacity in Hearing-Aid Provision
 
-**Rhibull Tang** · Shenzhen Middle School  
+**Ryan** · Shenzhen Middle School  
 Research paper · November 2026
 
 [**Read the paper**](paper/access-is-not-use.pdf) &nbsp; · &nbsp; [Model](verify_models.py) &nbsp; · &nbsp; [Public evidence](replication/public_hearing_evidence) &nbsp; · &nbsp; [Results index](RESULTS_MAP.csv) &nbsp; · &nbsp; [Replication guide](REPLICATION.md)
@@ -15,11 +15,19 @@ Research paper · November 2026
 
 A public hearing program can pay for another hearing aid or for another hour of an audiologist’s time. A new user may need several adjustments. If the clinic is fully booked, whose appointment moves, and how much does that lost visit matter?
 
-The paper models the decision to buy a hearing aid and the allocation of follow-up care together. **Two clinics can deliver the same care today and distribute the cost of an extra fitting differently tomorrow.** If a clinic reserves appointments by group, the new user draws time from that group. With a common appointment pool, even patients who receive no subsidy can lose time.
+### How adoption and aftercare interact
+
+[![A subsidy lowers the purchase price. Adoption determines the caseload sharing clinic time. Expected benefit from that care feeds back into the purchase decision. Investment expands the available time.](figures/model_mechanism_illustrated.png)](figures/model_mechanism_illustrated.pdf)
+
+*Figure 1 · [Model of adoption and shared aftercare](figures/model_mechanism_illustrated.pdf).* The return arrow shows how expected aftercare shapes the purchase decision. Someone who expects a long wait for adjustments may be less willing to buy an aid.
+
+**Two clinics can deliver the same care today and distribute the cost of an extra fitting differently tomorrow.** If a clinic reserves appointments by group, the new user draws time from that group. With a common appointment pool, even patients who receive no subsidy can lose time.
+
+### What changes when capacity stays fixed?
 
 [![Illustrative model at fixed capacity. Raising the subsidy from 0 to 0.49 increases adoption by 52.02 percent and reduces support per adopter by 34.22 percent.](docs/benchmark.svg)](figures/benchmark_access_support_tradeoff.pdf)
 
-*Figure 1 in this overview · [Paper §8.1, Figure 5](paper/access-is-not-use.pdf) · [Rebuild the chart](docs/benchmark.py).* The curves follow a model economy with a fixed amount of clinic time. They describe adoption and support per adopter. Actual hours of hearing-aid use remain unmeasured in this exercise.
+*Figure 2 · [Benchmark from §8.1, Figure 5 of the paper](figures/benchmark_access_support_tradeoff.pdf) · [Rebuild the chart](docs/benchmark.py).* As more people adopt hearing aids, each receives a smaller share of the same clinic time. These simulated changes tell us how clinic time is divided. They cannot establish how many hours people wear their devices.
 
 ## What can the data tell us?
 
@@ -63,5 +71,4 @@ See the [replication guide](REPLICATION.md) for expected values, optional downlo
 
 ---
 
-**Citation**  
-Tang, Rhibull. 2026. *Access Is Not Use: Device Subsidies and Aftercare Capacity in Hearing-Aid Provision.* Research manuscript, Shenzhen Middle School. [PDF](paper/access-is-not-use.pdf) · [LaTeX](paper/access-is-not-use.tex) · [Citation file](CITATION.cff)
+**Manuscript** · [PDF](paper/access-is-not-use.pdf) · [LaTeX source](paper/access-is-not-use.tex) · [Formal citation](CITATION.cff)
