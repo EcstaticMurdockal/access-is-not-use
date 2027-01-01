@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="565" viewBox="0 0 760 565" role="img" aria-labelledby="title desc">
+<title id="title">When does more care beat a subsidy?</title>
+<desc id="desc">At a unit cost of 0.25, the shaded range compares expanding care with subsidizing H devices across possible valuations by existing users. The lower bound crosses zero at an external benefit weight of 0.40669. Above the threshold, capacity expansion wins at every valuation considered.</desc>
+<rect width="760" height="565" fill="#fbfaf7"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="28.00" y="44.00" font-size="31" fill="#172f46" text-anchor="start" font-weight="bold">When does more care beat a subsidy?</text>
+<text x="28.00" y="80.00" font-size="22" fill="#405a69" text-anchor="start" font-weight="normal">Welfare per extra public dollar, capacity minus the H subsidy</text>
+<line x1="28.00" y1="102.00" x2="732.00" y2="102.00" stroke="#c9d6d6" stroke-width="1.4"/>
+<polygon points="96.00,273.19 710.00,138.10 710.00,330.75 512.18,351.00 96.00,351.00" fill="#d6ebe5"/>
+<polygon points="96.00,351.00 512.18,351.00 96.00,393.60" fill="#f9dac0"/>
+<text x="81.00" y="408.00" font-size="20" fill="#405a69" text-anchor="end" font-weight="normal">−0.25</text>
+<line x1="96.00" y1="401.00" x2="710.00" y2="401.00" stroke="#c9d6d6" stroke-width="1.2"/>
+<text x="81.00" y="358.00" font-size="20" fill="#405a69" text-anchor="end" font-weight="bold">0</text>
+<line x1="96.00" y1="351.00" x2="710.00" y2="351.00" stroke="#172f46" stroke-width="2"/>
+<text x="81.00" y="308.00" font-size="20" fill="#405a69" text-anchor="end" font-weight="normal">0.25</text>
+<line x1="96.00" y1="301.00" x2="710.00" y2="301.00" stroke="#c9d6d6" stroke-width="1.2"/>
+<text x="81.00" y="258.00" font-size="20" fill="#405a69" text-anchor="end" font-weight="normal">0.50</text>
+<line x1="96.00" y1="251.00" x2="710.00" y2="251.00" stroke="#c9d6d6" stroke-width="1.2"/>
+<text x="81.00" y="208.00" font-size="20" fill="#405a69" text-anchor="end" font-weight="normal">0.75</text>
+<line x1="96.00" y1="201.00" x2="710.00" y2="201.00" stroke="#c9d6d6" stroke-width="1.2"/>
+<text x="81.00" y="158.00" font-size="20" fill="#405a69" text-anchor="end" font-weight="normal">1.00</text>
+<line x1="96.00" y1="151.00" x2="710.00" y2="151.00" stroke="#c9d6d6" stroke-width="1.2"/>
+<line x1="96.00" y1="401.00" x2="96.00" y2="408.00" stroke="#405a69" stroke-width="1.5"/>
+<text x="96.00" y="433.00" font-size="20" fill="#405a69" text-anchor="middle" font-weight="normal">0.0</text>
+<line x1="198.33" y1="401.00" x2="198.33" y2="408.00" stroke="#405a69" stroke-width="1.5"/>
+<text x="198.33" y="433.00" font-size="20" fill="#405a69" text-anchor="middle" font-weight="normal">0.1</text>
+<line x1="300.67" y1="401.00" x2="300.67" y2="408.00" stroke="#405a69" stroke-width="1.5"/>
+<text x="300.67" y="433.00" font-size="20" fill="#405a69" text-anchor="middle" font-weight="normal">0.2</text>
+<line x1="403.00" y1="401.00" x2="403.00" y2="408.00" stroke="#405a69" stroke-width="1.5"/>
+<text x="403.00" y="433.00" font-size="20" fill="#405a69" text-anchor="middle" font-weight="normal">0.3</text>
+<line x1="505.33" y1="401.00" x2="505.33" y2="408.00" stroke="#405a69" stroke-width="1.5"/>
+<text x="505.33" y="433.00" font-size="20" fill="#405a69" text-anchor="middle" font-weight="normal">0.4</text>
+<line x1="607.67" y1="401.00" x2="607.67" y2="408.00" stroke="#405a69" stroke-width="1.5"/>
+<text x="607.67" y="433.00" font-size="20" fill="#405a69" text-anchor="middle" font-weight="normal">0.5</text>
+<line x1="710.00" y1="401.00" x2="710.00" y2="408.00" stroke="#405a69" stroke-width="1.5"/>
+<text x="710.00" y="433.00" font-size="20" fill="#405a69" text-anchor="middle" font-weight="normal">0.6</text>
+<line x1="96.00" y1="273.19" x2="710.00" y2="138.10" stroke="#00655e" stroke-width="3.5"/>
+<line x1="96.00" y1="393.60" x2="512.18" y2="351.00" stroke="#984611" stroke-width="3.5"/>
+<line x1="512.18" y1="351.00" x2="710.00" y2="330.75" stroke="#00655e" stroke-width="3.5"/>
+<line x1="512.18" y1="181.62" x2="512.18" y2="351.00" stroke="#405a69" stroke-width="1.8" stroke-dasharray="6 5"/>
+<circle cx="512.18" cy="351.00" r="6.5" stroke-width="3.5" stroke="#172f46" fill="#fbfaf7"/>
+<polygon points="108.00,116.00 430.00,116.00 430.00,192.00 108.00,192.00" fill="#fbfaf7"/>
+<text x="118.00" y="152.00" font-size="22" fill="#172f46" text-anchor="start" font-weight="bold">Range across valuations</text>
+<text x="118.00" y="182.00" font-size="21" fill="#405a69" text-anchor="start" font-weight="normal">of care for existing patients</text>
+<line x1="212.00" y1="198.00" x2="212.00" y2="242.75" stroke="#405a69" stroke-width="1.8"/>
+<text x="298.00" y="310.00" font-size="22" fill="#172f46" text-anchor="middle" font-weight="bold">Either policy can lead</text>
+<text x="611.00" y="248.00" font-size="23" fill="#00655e" text-anchor="middle" font-weight="bold">Capacity</text>
+<text x="611.00" y="276.00" font-size="23" fill="#00655e" text-anchor="middle" font-weight="bold">always wins</text>
+<text x="524.18" y="381.00" font-size="21" fill="#172f46" text-anchor="start" font-weight="bold">η ≈ 0.407</text>
+<text x="403.00" y="467.00" font-size="23" fill="#172f46" text-anchor="middle" font-weight="bold">External benefit weight (η)</text>
+<line x1="28.00" y1="490.00" x2="732.00" y2="490.00" stroke="#c9d6d6" stroke-width="1.4"/>
+<text x="28.00" y="533.00" font-size="22" fill="#172f46" text-anchor="start" font-weight="bold">Lower bound</text>
+<text x="220.00" y="533.00" font-size="22" fill="#405a69" text-anchor="start" font-weight="normal">η = 0.40</text>
+<text x="325.00" y="533.00" font-size="24" fill="#984611" text-anchor="start" font-weight="bold">−0.0035</text>
+<text x="505.00" y="533.00" font-size="22" fill="#405a69" text-anchor="start" font-weight="normal">η = 0.50</text>
+<text x="610.00" y="533.00" font-size="24" fill="#00655e" text-anchor="start" font-weight="bold">+0.0489</text>
+</g>
+</svg>

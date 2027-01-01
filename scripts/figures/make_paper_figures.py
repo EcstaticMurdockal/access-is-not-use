@@ -14,7 +14,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 import numpy as np
 from scipy.optimize import brentq
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "figures"
 OUT.mkdir(exist_ok=True)
 
@@ -153,7 +153,7 @@ def benchmark_tradeoff():
 def hsp_multiyear():
     """Plot official HSP annual aggregates without treating them as capacity."""
     import pandas as pd
-    data=pd.read_csv(ROOT/'hsp_2021_25_national.csv')
+    data=pd.read_csv(ROOT/'data/raw/hsp_2021_25_national.csv')
     years=data['financial_year'].str.replace('-', '--', regex=False).to_numpy()
     active=data['active_clients'].to_numpy(dtype=float)
     new=data['new_clients'].to_numpy(dtype=float)
@@ -201,7 +201,7 @@ def hsp_multiyear():
 def nhanes_association():
     """Visualize the reproduced association without implying causality."""
     import json
-    record = json.loads((ROOT / "nhanes_reproduction_results.json").read_text())
+    record = json.loads((ROOT / "results/reference/nhanes_reproduction_results.json").read_text())
     rates = np.array([record["weighted_regular_wearing"]["recent_test"], record["weighted_regular_wearing"]["earlier_or_never"]])
     labels = ["Specialist test\n<1 year ago", "$\\geq$1 year ago\nor never"]
     fit = record["primary_adjusted_logit"]
@@ -310,6 +310,7 @@ if __name__ == "__main__":
     from publication_diagrams import generate
     import sys
     generate(sys.modules[__name__])
+    sys.path.insert(0, str(ROOT))
     from visual_audit_additions import generate as additions
     additions(sys.modules[__name__])
     print(f"Wrote figures to {OUT}")

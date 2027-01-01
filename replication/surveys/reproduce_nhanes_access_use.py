@@ -18,9 +18,9 @@ from scipy.special import expit, logit
 from scipy.stats import t
 
 
-ROOT = Path(__file__).resolve().parent
-RAW = ROOT / "nhanes_raw"
-OUT = ROOT / "nhanes_reproduction_results.json"
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "data/raw/nhanes"
+OUT = ROOT / "results/reference/nhanes_reproduction_results.json"
 
 
 def valid_threshold(s: pd.Series) -> pd.Series:

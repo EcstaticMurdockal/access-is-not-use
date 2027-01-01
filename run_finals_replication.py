@@ -11,7 +11,18 @@ def run(script, *args):
     subprocess.run([sys.executable, str(script), *map(str, args)], cwd=script.parent, check=True)
 
 def main():
-    run(ROOT / "reproduce_all.py", "--analysis-only")
+    import argparse
+    from reproduce_all import reproduce
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--supplement-only", action="store_true", help=argparse.SUPPRESS)
+    opts = parser.parse_args()
+    if not opts.supplement_only:
+        return reproduce(extended=True, strict=opts.strict, directory=opts.output_dir)
+    if not ROOT.parent.name.startswith("run-") or ROOT.name != "work":
+        raise RuntimeError("Use the full runner to preserve archived results")
     run(MODULES / "model_checks" / "check_revision.py")
     run(MODULES / "model_checks" / "policy_incidence.py")
     run(MODULES / "model_checks" / "ranking_bounds.py")
@@ -19,8 +30,6 @@ def main():
     run(cms / "download_inputs.py")
     run(cms / "analyze.py")
     run(cms / "coverage_check.py")
-    run(MODULES / "clean_reproduction" / "verify_outputs.py", "--base", ROOT, "--cms", cms,
-        "--current-supplement")
     for script in ("hearing_action_plan/reanalyze.py", "hearing_supported_fitting/extract.py",
                    "hearing_supported_fitting/reanalyze.py", "price_vouchers/analyze.py",
                    "incumbent_time/compare_hours.py", "uk_queues/reproduce.py",

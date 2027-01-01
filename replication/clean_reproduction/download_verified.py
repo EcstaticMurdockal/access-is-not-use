@@ -44,6 +44,8 @@ def main():
     manifest = Path(__file__).with_name('base_source_downloads.json')
     entries = json.loads(manifest.read_text(encoding='utf-8'))
     for entry in entries:
+        if (args.base / 'data/provenance.json').exists():
+            entry['path'] = entry['path'].replace('nhanes_raw/', 'data/raw/nhanes/')
         obtain(entry, args.base, args.offline)
     print(f'{len(entries)} source files match their archived hashes.')
 

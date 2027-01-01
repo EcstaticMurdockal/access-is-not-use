@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Who gets follow-up time? · Access Is Not Use</title>
+<style>
+:root {
+  --ink: #142f43; --quiet: #526775; --rule: #d2dcd9;
+  --green: #006b64; --orange: #b04c19; --paper: #faf9f4;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink);
+       font: 16px/1.5 "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums }
+main { width: min(1136px, 93%); margin: 0 auto; padding-bottom: 32px }
+h1, h2, p, dl, dd, figure { margin: 0 }
+h1, h2 { font: 400 27px/1.12 var(--serif); letter-spacing: -.025em }
+h1 { font-size: clamp(37px, 5.4vw, 70px); letter-spacing: -.047em; margin: 26px 0 12px }
+em { color: var(--green) }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+         border-bottom: 1px solid var(--ink); padding: 20px 0 14px }
+header strong { display: flex; align-items: center; gap: 12px; font: bold 20px var(--serif) }
+.tag { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--green) }
+.intro { color: var(--quiet); font-size: 17px; max-width: 82ch }
+nav { margin: 22px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+nav span { margin-right: 8px }
+button, input, summary { cursor: pointer }
+button { padding: 8px 14px; background: transparent; font-family: inherit;
+         font-weight: 600; font-size: 14px; line-height: 1.4; border-radius: 6px;
+         color: inherit; border: 1px solid #acbebf; min-height: 40px }
+button:hover { background: #e6f0ec; border-color: var(--green) }
+button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: white }
+:focus-visible { outline: 3px solid #d98c49; outline-offset: 3px }
+.grid { display: grid; grid-template-columns: minmax(286px, 30%) minmax(0, 1fr); gap: 18px }
+section, figure, aside { min-width: 0 }
+aside, figure { border-radius: 12px; padding: clamp(20px, 2.4vw, 32px) }
+aside { background: var(--ink); color: white; display: flex; flex-direction: column; justify-content: space-between; gap: 20px }
+aside h2 { font-size: 25px }
+aside small, .endpoints { font-size: 13px; line-height: 1.35; color: #c5d7df }
+.setting, .endpoints, .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 8px }
+.setting { font-size: 15px; font-weight: bold; margin-bottom: 3px }
+output { color: #98e2d1; font: 24px/1.2 var(--serif) }
+input { display: block; width: 100%; margin: 2px 0; height: 28px; accent-color: #87dccc }
+.inner-rule { border-top: 1px solid #486273; padding-top: 16px }
+figure { background: #fff; border: 1px solid var(--rule) }
+.metrics { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 10px;
+           padding-bottom: 19px; margin-bottom: 22px; border-bottom: 1px solid var(--rule) }
+dt { color: var(--quiet); font-size: 14px; font-weight: 600 }
+dd { font: 400 clamp(30px, 3.7vw, 48px)/1.25 var(--serif); letter-spacing: -.03em }
+dd small { font: 15px Arial, sans-serif; letter-spacing: normal }
+dd span { display: block; color: var(--quiet); font: 13px/1.35 Arial, sans-serif; letter-spacing: normal }
+#values { color: var(--green) }
+#support { color: var(--orange) }
+figure h2 { font-size: 24px }
+.legend { display: flex; gap: 16px; margin: 12px 0 4px; color: var(--quiet); font-size: 13px; flex-wrap: wrap }
+.legend span::before { content: ""; display: inline-block; width: 22px; margin-right: 7px; vertical-align: middle;
+                      border-top: 3px solid var(--green) }
+.legend span + span::before { border-top: 3px dashed var(--orange) }
+#chart { width: 100%; display: block; height: 254px; touch-action: pan-y; cursor: crosshair }
+figcaption, .note { color: var(--quiet); font-size: 14px }
+#finding { border-left: 3px solid var(--green); padding: 12px 18px; margin-top: 20px;
+           font: 20px/1.42 var(--serif); background: #e9f1ee }
+.allocation { margin: 32px 0 10px }
+table { width: 100%; border-collapse: collapse; margin: 14px 0 }
+td, th { text-align: right; padding: 12px 10px; border-bottom: 1px solid var(--rule) }
+th:first-child { text-align: left; padding-left: 0 }
+thead th { color: var(--quiet); font-size: 14px; vertical-align: bottom }
+td:last-child, th:last-child { padding-right: 0 }
+details { margin-top: 24px; border-block: 1px solid var(--rule); padding: 16px 0; color: var(--quiet); font-size: 15px }
+details p { max-width: 90ch; margin-top: 14px }
+summary { font-size: 16px; font-weight: bold; color: var(--ink) }
+footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px }
+@media (max-width: 840px) {
+  main { width: min(94%, 720px) }
+  .grid { grid-template-columns: 1fr; gap: 14px }
+  aside { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 25px }
+  .control { min-width: 0 }
+  aside h2, aside small { grid-column: 1 / -1 }
+  aside h2 { font-size: 21px }
+  .inner-rule { border: none; padding: 0 }
+  nav span { display: none }
+  dd { font-size: clamp(29px, 6vw, 39px) }
+}
+@media (max-width: 560px) {
+  main { width: 92% }
+  header strong { font-size: 17px; gap: 7px }
+  .tag { font-size: 9px; text-align: right; max-width: 105px }
+  .intro { font-size: 15px }
+  h1 { margin-top: 20px }
+  nav { gap: 6px; margin: 16px 0 }
+  button { font-size: 13px; padding: 6px 10px }
+  aside, figure { padding: 16px }
+  aside { gap: 12px 17px }
+  aside small, .endpoints { font-size: 12px }
+  .setting { font-size: 13px; display: block; line-height: 1.3 }
+  output { display: block; font-size: 21px; margin-top: 4px }
+  .metrics { gap: 7px; grid-template-columns: repeat(3, 1fr); padding-bottom: 13px; margin-bottom: 16px }
+  dt { font-size: 12px }
+  dd { font-size: clamp(21px, 6vw, 31px); margin-top: 4px }
+  dd small, dd span { font-size: 11px }
+  h2, figure h2 { font-size: 21px }
+  #chart { height: 215px }
+  .legend { gap: 5px 12px; font-size: 12px }
+  #finding { font-size: 18px }
+  td, th, thead th { font-size: 13px; padding: 9px 4px; line-height: 1.3 }
+  .bar, footer { flex-wrap: wrap }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <strong>
+    <svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="#006b64" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 11v4M7 6v14M12 2v22M17 9v8M22 5v16M27 10v6"/>
+    </svg>
+    Access Is Not Use
+  </strong>
+  <span class="tag">Interactive model · §§5 &amp; 8</span>
+</header>
+<h1>Who gets <em>follow-up time?</em></h1>
+<p class="intro">A clinic has two equally sized groups of potential hearing-aid buyers. At the paper baseline, each H buyer gets five times the follow-up time of an L buyer. What happens when the clinic makes devices cheaper or adds appointments?</p>
+<noscript>This calculator needs JavaScript. Open this file in a browser with JavaScript enabled.</noscript>
+<nav aria-label="Policy scenarios">
+  <span class="tag">Try a policy</span>
+  <button data-preset="h">Subsidize H</button>
+  <button data-preset="l">Subsidize L</button>
+  <button data-preset="capacity">Add capacity</button>
+  <button data-preset="equal">Equal time per buyer</button>
+  <button data-preset="base">↺ Reset to baseline</button>
+</nav>
+<div class="grid">
+  <aside aria-label="Model inputs">
+    <h2>Clinic settings</h2>
+    <div class="control">
+      <div class="setting"><label for="sH">H subsidy</label><output id="sHOut" for="sH"></output></div>
+      <input type="range" min="0" max="0.5" step="0.01" value="0.10" id="sH">
+      <div class="endpoints"><span>None</span><span>Fully covered · 0.50</span></div>
+    </div>
+    <div class="control">
+      <div class="setting"><label for="sL">L subsidy</label><output id="sLOut" for="sL"></output></div>
+      <input type="range" min="0" max="0.5" step="0.01" value="0" id="sL">
+      <div class="endpoints"><span>None</span><span>Fully covered · 0.50</span></div>
+    </div>
+    <div class="control inner-rule">
+      <div class="setting"><label for="K">Capacity</label><output id="KOut" for="K"></output></div>
+      <input type="range" min="0.30" max="0.60" step="0.01" value="0.30" id="K">
+      <div class="endpoints"><span>0.30</span><span>0.60 units</span></div>
+    </div>
+    <div class="control">
+      <div class="setting"><label for="wL">L / H time ratio</label><output id="wLOut" for="wL"></output></div>
+      <input type="range" min="0.10" max="1" step="0.01" value="0.20" id="wL">
+      <div class="endpoints"><span>One tenth</span><span>Equal time</span></div>
+    </div>
+    <small class="inner-rule">Each subsidy reduces the price paid per device. The time ratio sets how much care an L buyer gets relative to an H buyer. Both have the same reference care requirement.</small>
+  </aside>
+  <figure>
+    <dl class="metrics" aria-live="polite" aria-atomic="true">
+      <div><dt>Adoption</dt><dd id="values"></dd></div>
+      <div><dt>Care / buyer</dt><dd id="support"></dd></div>
+      <div><dt>Net welfare</dt><dd id="net"></dd></div>
+    </dl>
+    <h2>As the H subsidy rises</h2>
+    <div class="legend"><span>Adoption</span><span>Mean care per buyer</span></div>
+    <svg id="chart" role="img" aria-label="Change from paper baseline across H subsidies"></svg>
+    <figcaption>Percent change from the paper baseline. Each point holds the other three settings fixed. Select a point along the horizontal axis or move the H subsidy slider.</figcaption>
+  </figure>
+</div>
+<p id="finding"></p>
+<section class="allocation">
+  <div class="bar">
+    <h2>How the clinic divides its time</h2>
+    <button id="csv">Download curve · CSV</button>
+  </div>
+  <table aria-label="Outcomes at the selected settings">
+    <thead><tr><th scope="col">Group</th><th scope="col">Adoption in group</th><th scope="col">Minutes per buyer</th><th scope="col">Share of clinic time</th></tr></thead>
+    <tbody id="groups"></tbody>
+  </table>
+  <p class="note">One service unit represents ten minutes for illustration. These are model predictions. Neither appointment lengths nor hours of device use were measured here.</p>
+</section>
+<details>
+  <summary>Model, units and assumptions</summary>
+  <p>The baseline has zero subsidies, capacity K = 0.30 and L / H time ratio w = 0.20.
+  The price of a device is 0.50. The labels L and H refer to the allocation rule.
+  Each group has mass ½, with valuations uniform on [0, 1] and a reference care requirement of one.</p>
+  <p>With h service units per H buyer, each L buyer gets wh units. The two benefit functions are
+  q<sub>L</sub> = 0.8 + 0.2(1 − exp(−wh)) and q<sub>H</sub> = 0.2 + 1 − exp(−h).
+  Within each group, the cutoff t is (0.50 − subsidy) / q clipped to [0, 1].
+  Demand n equals (1 − t) / 2. The calculator finds h by bisection so that
+  h(wn<sub>L</sub> + n<sub>H</sub>) = K. Mean care equals K divided by total demand.
+  Under fixed capacity, higher adoption therefore implies less care per buyer.</p>
+  <p>Net welfare equals 1.5 times aggregate private benefits, less device costs, the cost of additional capacity and
+  10% of extra public outlay. Each group contributes q(1 − t²) / 4 to private benefits.
+  Public outlay covers both subsidies and extra capacity at 0.25 per unit above K = 0.30.
+  All monetary values are normalized model units per population of mass one, except device prices and subsidies, which are per device.</p>
+  <p>In the CSV, sL and sH are per-device subsidies, nL and nH are adopter masses, and N is the total.
+  Service per buyer and its mean are in service units. W is net welfare and E is additional public spending.</p>
+  <p>Presets illustrate changes in levels and can have different budgets. The paper’s comparison per marginal public dollar
+  uses local derivatives. Different assumptions about existing buyers’ valuations can change the welfare ranking.</p>
+</details>
+<footer><span class="note">Illustrative two-group model · Paper §§5 and 8 · Equilibrium condition in Appendix L</span>
+  <span class="tag">Runs offline</span></footer>
+</main>
+<script id="equilibrium">
+"use strict";
+// Standalone counterpart to verify_models.group, restricted to the controls above.
+function solve({sL, sH, K, wL}) {
+  if (![sL, sH, K, wL].every(Number.isFinite) ||
+      sL < 0 || sL > .5 || sH < 0 || sH > .5 || K < .3 || K > .6 || wL < .1 || wL > 1) {
+    throw new RangeError("Parameters outside the simulator range");
+  }
+  function demand(h) {
+    const qL = .8 - .2 * Math.expm1(-wL * h);
+    const qH = .2 - Math.expm1(-h);
+    const tL = Math.min(1, Math.max(0, (.5 - sL) / qL));
+    const tH = Math.min(1, Math.max(0, (.5 - sH) / qH));
+    const nL = .5 * (1 - tL), nH = .5 * (1 - tH);
+    const used = h * (wL * nL + nH);
+    return {qL, qH, tL, tH, nL, nH, used};
+  }
+  let lo = 0, hi = 1;
+  while (demand(hi).used < K) hi *= 2;
+  for (let i = 0; i < 56; i++) {
+    const mid = (lo + hi) / 2;
+    if (demand(mid).used < K) lo = mid;
+    else hi = mid;
+  }
+  const h = (lo + hi) / 2;
+  const {qL, qH, tL, tH, nL, nH, used} = demand(h);
+  if (!Number.isFinite(used) || Math.abs(used - K) > 1e-12) {
+    throw new Error("Capacity check failed");
+  }
+  const N = nL + nH;
+  const benefit = (qL * (1 - tL * tL) + qH * (1 - tH * tH)) / 4;
+  const cost = .25 * (K - .3);
+  const E = sL * nL + sH * nH + cost;
+  const W = 1.5 * benefit - .5 * N - cost - .1 * E;
+  return {nL, nH, N, h, serviceL: wL * h, serviceH: h, mean: K / N, W, E};
+}
+
+function sweep(settings) {
+  return Array.from({length: 51}, (_, i) => {
+    const args = {...settings, sH: i / 100};
+    return {...args, ...solve(args)};
+  });
+}
+</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const presets = {
+  base: {sL: 0, sH: 0, K: .30, wL: .20},
+  h: {sL: 0, sH: .10, K: .30, wL: .20},
+  l: {sL: .10, sH: 0, K: .30, wL: .20},
+  capacity: {sL: 0, sH: 0, K: .40, wL: .20},
+  equal: {sL: 0, sH: 0, K: .30, wL: 1}
+};
+const baseline = solve(presets.base);
+const controls = Object.keys(presets.base);
+const buttons = document.querySelectorAll("[data-preset]");
+const chart = byId("chart");
+const inset = {left: 49, right: 16};
+const signed = (n, places) => (Math.abs(n) < .5 * 10 ** -places ? 0 : n)
+  .toFixed(places).replace(/^-/, "−").replace(/^(?!−|0\.0+$)/, "+");
+const change = (value, reference) => 100 * (value / reference - 1);
+const percent = n => (100 * n).toFixed(1) + "%";
+const settings = () => Object.fromEntries(controls.map(key => [key, Number(byId(key).value)]));
+
+function plot(series, index) {
+  const width = chart.clientWidth, height = chart.clientHeight;
+  const left = inset.left, right = width - inset.right, bottom = height - 46, top = 17;
+  const uptake = series.map(row => change(row.N, baseline.N));
+  const care = series.map(row => change(row.mean, baseline.mean));
+  const values = [0, ...uptake, ...care];
+  const step = (Math.max(...values) - Math.min(...values)) > 130 ? 50 : 25;
+  const low = step * Math.floor(Math.min(...values) / step);
+  const high = step * Math.ceil(Math.max(...values) / step);
+  const x = i => left + (right - left) * i / 50;
+  const y = v => top + (high - v) / (high - low) * (bottom - top);
+  let svg = "";
+  for (let tick = low; tick <= high; tick += step) {
+    svg += '<line x1="' + left + '" x2="' + right + '" y1="' + y(tick) + '" y2="' + y(tick) +
+      '" stroke="' + (tick === 0 ? '#91a6ac' : '#e2e9e8') + '"/>';
+    svg += '<text x="' + (left - 7) + '" y="' + (y(tick) + 4) + '" text-anchor="end">' + tick + '%</text>';
+  }
+  const ticks = width < 400 ? [0, 25, 50] : [0, 10, 20, 30, 40, 50];
+  for (const i of ticks) {
+    svg += '<text x="' + x(i) + '" y="' + (bottom + 18) + '">' + (i / 100).toFixed(2) + '</text>';
+  }
+  svg += '<text x="' + x(25) + '" y="' + (height - 4) + '">H subsidy per device</text>';
+  svg += '<line x1="' + x(index) + '" x2="' + x(index) + '" y1="' + top + '" y2="' + bottom +
+         '" stroke="#142f43" stroke-dasharray="2 3"/>';
+  for (const [line, color, dash] of [[uptake, "#006b64", "none"], [care, "#b04c19", "7 5"]]) {
+    const points = line.map((v, i) => x(i) + "," + y(v)).join(" ");
+    svg += '<polyline points="' + points + '" fill="none" stroke="' + color +
+           '" stroke-dasharray="' + dash + '" stroke-width="3" stroke-linejoin="round"/>';
+    svg += '<circle cx="' + x(index) + '" cy="' + y(line[index]) +
+           '" r="5.5" stroke="white" stroke-width="2" fill="' + color + '"/>';
+  }
+  chart.innerHTML = '<g font-size="12" fill="#526775" text-anchor="middle">' + svg + "</g>";
+  chart.setAttribute("aria-label", "Across H subsidies of 0 to 0.50, adoption rises from " +
+    percent(series[0].N) + " to " + percent(series[50].N) + " and care falls from " +
+    (10 * series[0].mean).toFixed(2) + " to " + (10 * series[50].mean).toFixed(2) + " minutes per buyer.");
+}
+
+function update() {
+  const args = settings();
+  for (const key of controls) byId(key + "Out").value = args[key].toFixed(2);
+  for (const button of buttons) {
+    const match = controls.every(key => args[key] === presets[button.dataset.preset][key]);
+    button.setAttribute("aria-pressed", String(match));
+  }
+  const series = sweep(args);
+  const index = Math.round(args.sH * 100);
+  const row = series[index];
+  byId("values").innerHTML = percent(row.N) + "<span>" + signed(change(row.N, baseline.N), 1) + "% vs baseline</span>";
+  byId("support").innerHTML = (row.mean * 10).toFixed(2) + " <small>min</small><span>" +
+    signed(change(row.mean, baseline.mean), 1) + "% vs baseline</span>";
+  byId("net").innerHTML = row.W.toFixed(4) + "<span>" + signed(row.W - baseline.W, 4) + " vs baseline</span>";
+  const groupRows = [["L", row.nL, row.serviceL], ["H", row.nH, row.serviceH]];
+  byId("groups").innerHTML = groupRows.map(([label, buyers, service]) =>
+    '<tr><th scope="row">' + label + "</th><td>" + percent(2 * buyers) +
+    "</td><td>" + (service * 10).toFixed(2) + "</td><td>" + percent(buyers * service / args.K) + "</td></tr>"
+  ).join("");
+  const difference = row.N - baseline.N;
+  const extra = row.mean - baseline.mean;
+  const buyers = Math.abs(difference) < .0005 ? "about as many people buy a device" :
+    (100 * Math.abs(difference)).toFixed(1) + (difference > 0 ? " more" : " fewer") + " people per 100 buy a device";
+  const time = Math.abs(extra) < .0005 ? "about the same time" :
+    (10 * Math.abs(extra)).toFixed(2) + " minutes " + (extra > 0 ? "more" : "less");
+  byId("finding").textContent = controls.every(key => args[key] === presets.base[key])
+    ? "At baseline, " + percent(row.N) + " buy a device. Each H buyer gets " +
+      (10 * row.h).toFixed(2) + " minutes of follow-up and each L buyer gets " +
+      (10 * row.serviceL).toFixed(2) + ". Try a subsidy and watch who gives up time."
+    : "Compared with the paper baseline, " + buyers +
+      " and the average buyer gets " + time + " in follow-up care. Additional public spending is " +
+      row.E.toFixed(4) + " model units.";
+  plot(series, index);
+}
+
+for (const id of controls) byId(id).addEventListener("input", update);
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    for (const [key, value] of Object.entries(presets[button.dataset.preset])) byId(key).value = value;
+    update();
+  });
+}
+chart.addEventListener("click", event => {
+  const x = event.clientX - chart.getBoundingClientRect().left;
+  const index = Math.round(50 * (x - inset.left) / (chart.clientWidth - inset.left - inset.right));
+  byId("sH").value = Math.min(50, Math.max(0, index)) / 100;
+  update();
+});
+window.addEventListener("resize", update);
+byId("csv").addEventListener("click", () => {
+  const rows = sweep(settings());
+  const keys = Object.keys(rows[0]);
+  const csv = [keys.join(","), ...rows.map(row => keys.map(k => row[k]).join(","))].join("\n");
+  const url = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "access-is-not-use-curve.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+});
+update();
+</script>
+</body>
+</html>

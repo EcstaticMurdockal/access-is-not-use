@@ -55,7 +55,7 @@ class EquilibriumTests(unittest.TestCase):
                 self.assertAlmostEqual(z["h"] * z["D"], K, delta=1e-10 * K)
 
     def test_archived_welfare_and_derivatives(self):
-        saved = json.loads((ROOT / "verification_results.json").read_text())
+        saved = json.loads((ROOT / "results/reference/verification_results.json").read_text())
         for row in saved["group_results"]:
             z = model.group(wL=row["w_L"])
             for key, left, right in (("n", "n_L", "n_H"), ("C", "C_L", "C_H"),

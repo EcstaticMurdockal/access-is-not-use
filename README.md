@@ -6,88 +6,110 @@
 
 **Ryan** · Shenzhen Middle School · November 2026
 
-[**Read the paper**](paper/access-is-not-use.pdf) &nbsp; / &nbsp; [Model](verify_models.py) &nbsp; / &nbsp; [Public evidence](replication/public_hearing_evidence) &nbsp; / &nbsp; [Replication guide](REPLICATION.md) &nbsp; / &nbsp; [Citation](CITATION.cff)
+[**Read the paper**](paper/access-is-not-use.pdf) &nbsp; / &nbsp; [**Download the simulator**](https://github.com/EcstaticMurdockal/access-is-not-use/releases/download/v1.6.0/simulator.html) &nbsp; / &nbsp; [Reproduce the results](REPLICATION.md) &nbsp; / &nbsp; [Cite](CITATION.cff)
 
 </div>
 
 ## Who gives up the next appointment?
 
-A hearing aid subsidy brings a new patient to a fully booked clinic. The patient needs an adjustment. Whose follow-up time will the clinic use?
+A subsidy brings a new hearing-aid buyer to a fully booked clinic. Two weeks later, the buyer needs an adjustment. Whose follow-up time will the clinic use?
 
-The paper studies how device subsidies and clinical capacity interact when new buyers and existing users rely on the same staff. **Two clinics can provide identical care today and distribute the cost of an extra fitting very differently tomorrow.**
+**Two clinics can give every patient the same care today and shift the cost of an extra fitting onto different patients tomorrow.** The paper asks when the next public dollar would do more good paying for clinical time than lowering the price of a device.
 
-In the model, group H receives five times as much time per patient as group L under the clinic’s allocation rule. Both groups have the same reference care requirement. Holding the rest of the caseload fixed, one additional H buyer draws **11.60 minutes** from existing patients under either booking rule.
+[![At a fully booked clinic, a lower price can attract new buyers. Sharing the same staff hours reduces time per buyer. The expected benefit of that care feeds back into the purchase decision.](docs/mechanism.svg)](figures/model_mechanism_illustrated.pdf)
 
-[![A shared pool costs L patients 1.82 minutes and H patients 9.78 minutes. With reserved slots, H patients give up all 11.60 minutes. Total private loss rises from 0.2628 to 0.2844 model units.](docs/aftercare.svg)](replication/model_checks/policy_incidence.json)
+**Try it yourself** · Open the [downloaded HTML file](https://github.com/EcstaticMurdockal/access-is-not-use/releases/download/v1.6.0/simulator.html) in a browser. Reset to baseline, select **Subsidize H**, then raise capacity until average care recovers. Watch how much care each group receives. The [simulator](docs/simulator.html) runs offline and exports the curve as CSV.
 
-Reserving appointments by group protects L patients. It also shifts the entire loss to H patients, who value the next minute more in this example. **The same 11.60 minutes now cost patients more.** The conversion to minutes is illustrative.
+## What the model predicts
 
-[§§8.3–8.4 · Calculation](replication/model_checks/policy_incidence.py) · [Numerical results](replication/model_checks/policy_incidence.json) · [Rebuild the figure](docs/aftercare.py)
+### 1 · More buyers can mean less support per buyer
 
-## How aftercare shapes adoption
+When all available clinical time is in use, mean support equals capacity divided by the number of buyers. In the [one-group simulation](docs/benchmark.svg), raising a subsidy from 0 to 0.49 on a device priced at 0.50 increases adoption by **52.02%**. With capacity fixed, that implies **34.22% less time per buyer**. Actual hours of hearing-aid use remain unmeasured.
 
-A subsidy reduces the price a buyer pays. More buyers share the available clinic time, and the support each buyer expects affects whether buying an aid is worthwhile. Funding extra appointments changes that decision too.
+### 2 · Booking rules determine who loses time
 
-[![The model links the net device price, adoption, shared clinical capacity and benefit from care. Expected benefit feeds back into the purchase decision.](figures/model_mechanism_illustrated.png)](figures/model_mechanism_illustrated.pdf)
+Consider two groups with the same reference care requirement. The clinic gives each **H** buyer five times as much follow-up time as each **L** buyer. These labels describe the allocation rule. In this illustration, one service unit represents ten minutes.
 
-In the one-group benchmark, raising the subsidy from 0 to 0.49 on a device priced at 0.50 increases adoption by **52.02%** and reduces support per adopter by **34.22%**. These figures describe a simulation with fixed capacity. They tell us how the clinic divides its time, leaving actual hours of device use unmeasured.
+[![Existing patients lose 11.60 minutes in total per additional H buyer. With a shared pool, L loses 1.82 minutes and H loses 9.78. With reserved appointments, H bears the entire loss.](docs/booking.svg)](replication/model_checks/policy_incidence.json)
+
+Both rules start from exactly the same schedule. Reserving appointments protects L patients, but H patients value the next minute more in this example. The total value of care lost by existing patients rises from **0.2628 to 0.2844** in model currency.
+
+[Calculation](replication/model_checks/policy_incidence.py) · [Time and value by group](docs/aftercare.svg) · [Five booking rules](replication/robustness/reserved_capacity.py)
+
+### 3 · Purchase counts alone can leave the policy choice open
+
+Suppose a payer knows how purchases and care would respond to either policy. How much do existing patients value the appointments they might lose? The shaded range below varies those valuations while holding the responses fixed.
+
+[![At a capacity cost of 0.25, the worst-case welfare advantage of capacity over an H subsidy crosses zero at an external benefit weight of about 0.407.](docs/policy.svg)](replication/model_checks/ranking_bounds.json)
+
+At an external benefit weight of **0.50**, buying additional capacity beats subsidizing H even at the least favorable valuation. At **0.40**, either policy can lead. These are model bounds at a capacity cost of 0.25. The shaded range reflects assumptions about valuations, not sampling uncertainty.
+
+[Derivation and numerical checks](replication/model_checks/ranking_bounds.py) · [Paper, §8](paper/access-is-not-use.pdf)
+
+## What the public data show
+
+**France** · Outside the low-income CSS scheme, purchasers with no hearing-aid claim in the preceding eight years accounted for **87.2%** of net purchaser growth from 2018 to 2021. Buyers replacing an older device can also have a long gap between claims.
+
+[![French purchaser counts in thousands. Purchasers without a prior claim rose from about 121 to 377, while those with a prior claim rose from 310 to 348.](docs/evidence.svg)](replication/public_hearing_evidence/france/receipt_history.csv)
+
+**Tokyo** · In [Minato City's surveys](replication/public_hearing_evidence/minato), at least **292 of 419** respondents reporting no previous use also reported professional contact after a subsidized purchase. The surveys give separate totals, so only a lower bound on overlap is available.
+
+**United States** · A [randomized screening trial](replication/public_hearing_evidence/peer) recorded **21 additional audiology visits per 100 survivors** in the combined-screening arm relative to usual care over one year. The trial randomized screening and tracked visits.
+
+The missing comparison is how much follow-up the **same existing patients** would have received without the additional fittings. These studies cannot establish that the new buyers displaced their care.
 
 <details>
-<summary><strong>View the fixed-capacity benchmark</strong> · §8.1, Figure 5a–b</summary>
+<summary><strong>What would falsify the shared-capacity model?</strong></summary>
 
-[![Adoption rises from 100 to 152.02 while support per adopter falls from 100 to 65.78. Both series are indexed to 100 at zero subsidy.](docs/benchmark.svg)](figures/benchmark_access_support_tradeoff.pdf)
+Consider independent changes in a targeted subsidy and in available staff time at the same binding equilibrium. For two untargeted groups, the subsidy responses must be proportional to the capacity responses if both policies act on them only through one shared service intensity.
 
-[Original figure](figures/benchmark_access_support_tradeoff.pdf) · [Rebuild the indexed chart](docs/benchmark.py)
+The [numerical test](replication/pool_response/verify_pool_response.py) checks this restriction and constructs a [counterexample with separate pools](replication/pool_response/pool_results.json). A violation challenges the joint assumptions. Agreement alone cannot establish pooling because some priority rules fit the same pattern. The public studies above lack the two independent policy changes needed for this test.
 
 </details>
 
-## What the evidence establishes
-
-| Setting | Observed result | Limit of inference |
-|:--|:--|:--|
-| [France · Purchase histories](replication/public_hearing_evidence/france) | Buyers with no hearing-aid claim in the previous eight years accounted for about **87%** of net purchaser growth outside the low-income CSS scheme in 2018–21. | An eight-year gap can also precede a replacement. |
-| [Tokyo · Minato City survey](replication/public_hearing_evidence/minato) | At least **292 of 419** respondents reporting no prior use also reported professional contact after a subsidized purchase in FY2022–23. | Separate totals give a lower bound on overlap. Visit length is unknown. |
-| [United States · Screening trial](replication/public_hearing_evidence/peer) | The combined-screening arm recorded **21 more audiology visits per 100 survivors** over one year than the usual-care arm. | The trial randomized screening. It did not measure care displaced from existing patients. |
-
-The missing comparison is how much follow-up those same existing patients would have received without the extra fitting. The paper therefore examines [when the policy ranking changes](replication/model_checks/ranking_bounds.json) as the assumed value of displaced care varies.
-
 ## Reproduce a result
 
-From the repository root, run the following command with Python 3.9 or later. It rebuilds four public-data analyses offline using only the standard library.
+With Python 3.9 or later, run four public-data analyses offline from the repository root. The command uses only the standard library.
 
 ```sh
 python replication/public_hearing_evidence/replicate.py
 ```
 
-In the [Minato table](replication/public_hearing_evidence/minato/results.csv), 316 of 382 respondents in 2022 reported professional contact and 208 reported no prior use. At least **316 + 208 − 382 = 142** must belong to both groups. The 2023 totals add at least 150 more. Across the two years, the lower bound is **292 / 419 = 69.69%**.
+Check the [Minato result](replication/public_hearing_evidence/minato/results.csv) by hand. In 2022, 316 of 382 respondents reported professional contact and 208 reported no prior use. At least **316 + 208 − 382 = 142** belonged to both groups. The 2023 totals add at least 150, giving **292 / 419 = 69.69%** across the two years.
 
 <details>
-<summary><strong>Run the model, tests and full offline baseline</strong> · Python 3.12</summary>
+<summary><strong>Rebuild the charts and verify the model</strong> · Python 3.12</summary>
 
-In a fresh virtual environment, run these commands from the repository root.
+In a fresh virtual environment, run the commands below. Node.js enables an additional check of the browser calculator against Python across 1,377 parameter combinations.
 
 ```sh
 python -m pip install -r requirements-tested.txt
 python -m unittest discover -s tests -v
+python replication/model_checks/policy_incidence.py
+python replication/model_checks/ranking_bounds.py
+python docs/graphs.py
+python docs/aftercare.py
+python docs/benchmark.py
 python reproduce_all.py --analysis-only
 ```
 
-A successful run verifies 86 inputs and completes 11 stages. The [replication guide](REPLICATION.md) lists expected estimates, optional downloads and paper build instructions.
+The baseline verifies 86 inputs, runs 11 stages in a separate directory and compares 30 freshly generated outputs with their references. See the [replication guide](REPLICATION.md) for optional downloads, exact byte checks and the manuscript build.
 
 </details>
 
 ## Research files
 
-| Paper | Computation | Results |
+| Question | Method | Output |
 |:--|:--|:--|
-| §§3–5 · Adoption and capacity | [Equilibrium solver](verify_models.py) | [Baseline and two groups](verification_results.json) |
-| §6 · Shared and reserved appointments | [Booking rules](research_audit_20261124/reserved_capacity.py) | [Five allocation rules](research_audit_20261124/reserved_capacity_results.json) |
-| §8 · Policy returns per public dollar | [Equal-budget comparison](replication/model_checks/policy_incidence.py) | [Benefits and costs](replication/model_checks/policy_incidence.json) |
-| §8 · Sensitivity to valuation | [Ranking bounds](replication/model_checks/ranking_bounds.py) | [Sensitivity results](replication/model_checks/ranking_bounds.json) |
-| Appendix L · Numerical validation | [Regression tests](tests) | [Distribution checks](research_audit_20261124/distribution_stress_results.json) |
+| Who buys an aid? | [Equilibrium solver](src/access_is_not_use/equilibrium.py) | [Model results](results/reference/verification_results.json) |
+| Who gives up care? | [Booking rules](replication/robustness/reserved_capacity.py) | [Matched schedules](replication/robustness/reserved_capacity_results.json) |
+| Which policy wins? | [Welfare bounds](replication/model_checks/ranking_bounds.py) | [Intervals](replication/model_checks/ranking_bounds.json) |
+| What can we observe? | [Six public studies](replication/public_hearing_evidence) | [All results](RESULTS_MAP.csv) |
 
-[All results](RESULTS_MAP.csv) · [Input sources and checksums](data_provenance.json) · [Version history](docs/versions.md) · [v1.5.0 snapshot cited in Appendix N](https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0)
+[Project structure](docs/guide.md) · [Input ledger](data/provenance.json) · [Tests](tests) · [Version history](docs/versions.md)
 
----
+## Authorship and citation
 
-[Manuscript PDF](paper/access-is-not-use.pdf) · [LaTeX source](paper/access-is-not-use.tex) · [Formal citation](CITATION.cff)
+**Ryan** is the name used here by **Rhibull Tang**, author of the November 2026 manuscript. The paper develops the adoption model, compares appointment rules and derives welfare bounds. The [research note](docs/guide.md#why-replacement-matters) traces one modeling decision from device replacement to the cohort checks. AI assistance supported repository recovery, software refactoring, testing, illustration and documentation.
+
+Use the manuscript name in [formal citations](CITATION.cff). Appendix N links to the original [v1.5.0 code and data](https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0). This edition includes the [PDF](paper/access-is-not-use.pdf) and [LaTeX source](paper/access-is-not-use.tex).

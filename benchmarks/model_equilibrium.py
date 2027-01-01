@@ -13,6 +13,7 @@ import math
 from pathlib import Path
 from statistics import median
 import time
+import sys
 
 
 def load_audit(path, name):
@@ -30,6 +31,7 @@ def main():
     if args.repeat < 1:
         parser.error("--repeat must be positive")
     root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root))
     audits = {"current": load_audit(root / "verify_models.py", "current")}
     if args.reference:
         audits["reference"] = load_audit(args.reference, "reference")

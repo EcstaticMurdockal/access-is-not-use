@@ -9,13 +9,13 @@ import sys,json,hashlib
 import numpy as np
 import pandas as pd
 from scipy.stats import t
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from reproduce_nhanes_access_use import ear_pta,survey_logit,weighted_prevalence
+from replication.surveys.reproduce_nhanes_access_use import ear_pta,survey_logit,weighted_prevalence
 OUT=Path(__file__).resolve().parent
 
 def main():
-    raw={k:pd.read_sas(ROOT/'nhanes_raw'/f'P_{k}.xpt',format='xport') for k in ['DEMO','AUQ','AUX']}
+    raw={k:pd.read_sas(ROOT/'data/raw/nhanes'/f'P_{k}.xpt',format='xport') for k in ['DEMO','AUQ','AUX']}
     d=raw['DEMO'].merge(raw['AUQ'],on='SEQN',how='left',validate='one_to_one').merge(raw['AUX'],on='SEQN',how='left',validate='one_to_one')
     d['pta_r']=ear_pta(d,'R');d['pta_l']=ear_pta(d,'L');d['pta']=d[['pta_r','pta_l']].min(axis=1,skipna=False)
     f=d.loc[d.RIDSTATR.eq(2)&d.WTMECPRP.gt(0)].copy().reset_index(drop=True)
@@ -61,7 +61,7 @@ def main():
        prevalence[label]={}
        for group,test in [('exposed',e==1),('comparison',e==0)]:
         dom=primary&test;prevalence[label][group]=dict(n=int(dom.sum()),regular_prevalence=weighted_prevalence(f,dom,y),eight_hour_prevalence=weighted_prevalence(f,dom,y8))
-    out=dict(codebook_correction='AUQ144=1 denotes less than one year, not less than five years. Codes 1 and 2 jointly denote less than five years.',prevalence=prevalence,primary_n=int(primary.sum()),missing_education=int((primary&~np.isfinite(educ)).sum()),missing_pir=int((primary&~np.isfinite(pir)).sum()),topcoded_age80=int((primary&(age==80)).sum()),full_frame_design_df=int(full_df),specifications=rows,sources=['https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUQ.htm','https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.htm'],raw_sha256={k:hashlib.sha256((ROOT/'nhanes_raw'/f'P_{k}.xpt').read_bytes()).hexdigest() for k in raw},limitations=['Current-user selection remains.','Test recency is neither rehabilitation intensity nor capacity.','No causal congestion or service-treatment effect is identified.','Sensitivity specifications were defined after seeing the original headline result; this is an audit, not preregistered confirmatory analysis.','Design-based SE algorithm retained from existing reproduction; full-design degrees-of-freedom sensitivity also shown.'])
+    out=dict(codebook_correction='AUQ144=1 denotes less than one year, not less than five years. Codes 1 and 2 jointly denote less than five years.',prevalence=prevalence,primary_n=int(primary.sum()),missing_education=int((primary&~np.isfinite(educ)).sum()),missing_pir=int((primary&~np.isfinite(pir)).sum()),topcoded_age80=int((primary&(age==80)).sum()),full_frame_design_df=int(full_df),specifications=rows,sources=['https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUQ.htm','https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.htm'],raw_sha256={k:hashlib.sha256((ROOT/'data/raw/nhanes'/f'P_{k}.xpt').read_bytes()).hexdigest() for k in raw},limitations=['Current-user selection remains.','Test recency is neither rehabilitation intensity nor capacity.','No causal congestion or service-treatment effect is identified.','Sensitivity specifications were defined after seeing the original headline result; this is an audit, not preregistered confirmatory analysis.','Design-based SE algorithm retained from existing reproduction; full-design degrees-of-freedom sensitivity also shown.'])
     (OUT/'nhanes_sensitivity_results.json').write_text(json.dumps(out,indent=2)+'\n')
     pd.DataFrame(rows).to_csv(OUT/'nhanes_sensitivity_results.csv',index=False)
     print(json.dumps(out,indent=2))

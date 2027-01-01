@@ -7,7 +7,7 @@ from matplotlib.patches import FancyBboxPatch
 from verify_models import group, use_benefit
 
 def generate(b):
-    root=Path(__file__).resolve().parent
+    root=Path(__file__).resolve().parents[2]
     weights=np.linspace(0,1,161)
     gross=[];net=[];den=[];maxerr=0.
     eps=1e-6
@@ -61,7 +61,7 @@ def generate(b):
     derivative=np.array([(use_benefit(v+eps)['q']-use_benefit(v-eps)['q'])/(2*eps) for v in u])
     err=float(np.max(np.abs(derivative-ar('analytical_derivative'))));assert err<1e-8
 
-    record=json.loads((root/'nhanes_reproduction_results.json').read_text())
+    record=json.loads((root/'results/reference/nhanes_reproduction_results.json').read_text())
     sample=record['sample_flow'];keys=list(sample)
     counts=[sample[k] for k in keys]
     assert counts==[1493,1230,205,199,197]

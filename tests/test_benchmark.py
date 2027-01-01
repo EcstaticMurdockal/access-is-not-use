@@ -9,7 +9,7 @@ import verify_models as model
 
 class BenchmarkTests(unittest.TestCase):
     def test_paper_benchmark(self):
-        path = Path(__file__).resolve().parents[1] / "verification_results.json"
+        path = Path(__file__).resolve().parents[1] / "results/reference/verification_results.json"
         saved = json.loads(path.read_text(encoding="utf-8"))
         start = model.baseline()
         end = model.baseline(s=.49)

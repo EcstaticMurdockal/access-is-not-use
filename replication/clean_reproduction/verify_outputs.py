@@ -28,7 +28,13 @@ def main():
     base_hashes = dict(expectations['base'])
     if args.current_supplement:
         manifest = json.loads((args.base / 'MANIFEST_SHA256.json').read_text(encoding='utf-8'))
-        base_hashes['verification_results.json'] = manifest['verification_results.json']
+        if (args.base / "data/provenance.json").exists():
+            from numeric import current_path
+            base_hashes = {current_path(k): v for k, v in base_hashes.items()}
+            name = current_path("verification_results.json")
+        else:
+            name = "verification_results.json"
+        base_hashes[name] = manifest[name]
     failures = verify(args.base, base_hashes) + verify(args.cms, expectations['cms'])
     if failures:
         raise SystemExit('\n'.join(failures))

@@ -1,5 +1,13 @@
 # Release history
 
+## v1.6.0
+
+- Separate the equilibrium, adoption, allocation, policy, welfare and validation code into a typed Python package. Preserve the original model and runner entry points.
+- Reject nonfinite parameters and impossible service totals. Require complete two-sided checks and a minimum share of eligible draws in the seeded derivative audit.
+- Rebuild the baseline and extended runs in independent directories. Check inputs and reference data by digest and compare numerical outputs with documented tolerances or exact bytes.
+- Organize the survey data, robustness checks, figure scripts and reference results. Update LaTeX input paths while retaining the original PDF and the v1.5.0 citation.
+- Add the interactive two-group calculator, independent numerical tests, policy and claims charts, and two illustrations. Extend CI to cover the policy bounds and the common-pool prediction.
+
 ## v1.5.1
 
 Adds the manuscript and source, a normalized benchmark plot, a replication guide and a Python 3.12 development container. The two-group solver evaluates trial demand with scalars and checks its capacity residual. The offline runner executes the model once and records input verification. The prior script name remains available. The archived data, model assumptions and reported numerical results are unchanged.

@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check=subprocess.run(['xelatex','-interaction=nonstopmode','-halt-on-error','-output-directory='+tmp,str(probe)],cwd=ROOT,env=env,capture_output=True,text=True)
     if check.returncode:
         raise RuntimeError('XeLaTeX cannot load Arial. Install a licensed Arial font, or run python reproduce_all.py --analysis-only to use the supplied figures.')
-subprocess.run([sys.executable, str(ROOT/'make_paper_figures.py')], check=True, env=env)
+subprocess.run([sys.executable, str(ROOT/'scripts/figures/make_paper_figures.py')], check=True, env=env)
 for stem in ['model_mechanism_illustrated', 'causal_evidence_map']:
     result = subprocess.run(['xelatex','-interaction=nonstopmode','-halt-on-error',
         '-output-directory='+str(ROOT/'figures'), str(ROOT/'tikz'/f'{stem}.tex')],

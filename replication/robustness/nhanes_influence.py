@@ -4,13 +4,13 @@ from pathlib import Path
 import sys,json
 import numpy as np
 import pandas as pd
-ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-from reproduce_nhanes_access_use import ear_pta,survey_logit
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
+from replication.surveys.reproduce_nhanes_access_use import ear_pta,survey_logit
 OUT=Path(__file__).resolve().parent
 
 def main():
- d=pd.read_sas(ROOT/'nhanes_raw/P_DEMO.xpt',format='xport')
- for k in ['AUQ','AUX']:d=d.merge(pd.read_sas(ROOT/f'nhanes_raw/P_{k}.xpt',format='xport'),on='SEQN',how='left',validate='one_to_one')
+ d=pd.read_sas(ROOT/'data/raw/nhanes/P_DEMO.xpt',format='xport')
+ for k in ['AUQ','AUX']:d=d.merge(pd.read_sas(ROOT/f'data/raw/nhanes/P_{k}.xpt',format='xport'),on='SEQN',how='left',validate='one_to_one')
  d['pta']=pd.concat([ear_pta(d,'R'),ear_pta(d,'L')],axis=1).min(axis=1,skipna=False)
  f=d.loc[d.RIDSTATR.eq(2)&d.WTMECPRP.gt(0)].copy().reset_index(drop=True)
  dom=(f.RIDAGEYR.ge(70)&f.pta.notna()&f.AUQ147.eq(1)&f.AUQ149A.eq(1)&f.AUQ153.isin([1,2,3,4,5])&f.AUQ144.isin([1,2,3,4,5])).to_numpy()

@@ -1,19 +1,19 @@
 {
   "inputs": [
     {
-      "path": "nhanes_raw/P_AUQ.xpt",
+      "path": "data/raw/nhanes/P_AUQ.xpt",
       "sha256": "5d4f5b295651c7bb793a43201c12973dc790b874545b3aecf6e703337866c7f5",
       "source_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUQ.htm",
       "role": "Public source data"
     },
     {
-      "path": "nhanes_raw/P_AUX.xpt",
+      "path": "data/raw/nhanes/P_AUX.xpt",
       "sha256": "0b7263c229d558e651de2a22207634266b8abf6e97827ba21c4568a0e1f6c4ea",
       "source_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUX.htm",
       "role": "Public source data"
     },
     {
-      "path": "nhanes_raw/P_DEMO.xpt",
+      "path": "data/raw/nhanes/P_DEMO.xpt",
       "sha256": "2e46c6c26bf77cd8989f64011ace12cbf42c0f3e03414eb59acc5328c8f87913",
       "source_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.htm",
       "role": "Public source data"
@@ -25,13 +25,13 @@
       "role": "Extracted source text"
     },
     {
-      "path": "hsp_2021_25_national.csv",
+      "path": "data/raw/hsp_2021_25_national.csv",
       "sha256": "959f863ee744e44b4bd5f5027ade13dbeaa083017afba5f5f173f16b629e3696",
       "source_url": null,
       "role": "Manual transcription; see manuscript HSP references"
     },
     {
-      "path": "hsp_2024_25_national.csv",
+      "path": "data/raw/hsp_2024_25_national.csv",
       "sha256": "f1bedc14b88fbf300bb4a88e5ee75bbff25af99b1b6cc0a6a2a5d91c4c13683b",
       "source_url": null,
       "role": "Manual transcription"

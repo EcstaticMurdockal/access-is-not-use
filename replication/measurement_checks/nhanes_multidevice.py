@@ -11,10 +11,10 @@ parser.add_argument("replication_root", type=Path)
 args = parser.parse_args()
 repo = args.replication_root.resolve()
 sys.path.insert(0,str(repo))
-from reproduce_nhanes_access_use import ear_pta, survey_logit
+from replication.surveys.reproduce_nhanes_access_use import ear_pta, survey_logit
 
 def read_survey(name):
-    return pd.read_sas(repo / "nhanes_raw" / f"P_{name}.xpt", format="xport")
+    return pd.read_sas(repo / "data/raw/nhanes" / f"P_{name}.xpt", format="xport")
 
 frame = read_survey("DEMO").merge(read_survey("AUQ"),on="SEQN",how="left",validate="one_to_one").merge(read_survey("AUX"),on="SEQN",how="left",validate="one_to_one")
 frame = frame.loc[frame.RIDSTATR.eq(2) & frame.WTMECPRP.gt(0)].reset_index(drop=True)

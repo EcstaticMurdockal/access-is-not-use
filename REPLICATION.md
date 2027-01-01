@@ -1,10 +1,10 @@
 # Replication guide
 
-[Paper](paper/access-is-not-use.pdf) · [Overview](README.md) · [Results index](RESULTS_MAP.csv) · [Input ledger](data_provenance.json)
+[Paper](paper/access-is-not-use.pdf) · [Overview](README.md) · [Results index](RESULTS_MAP.csv) · [Input ledger](data/provenance.json)
 
 The paper cites the [v1.5.0 snapshot](https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0). The [version index](docs/versions.md) records the original release dates and corresponding commits. The main branch includes the paper and subsequent numerical checks.
 
-The working tree includes the published inputs for the offline analyses and the reference outputs. Run from the repository root. Reruns rewrite derived files. Keep a clean checkout for comparison. Use Python 3.12 without optimization flags so that numerical assertions run.
+The working tree includes the published inputs for the offline analyses and the reference outputs. Run from the repository root. The two pipeline commands build in a fresh `reproduction_run/run-*/work/` directory. The runner excludes all compared reference outputs when preparing the work tree. See `reproduction_run/report.json` for the latest directory, step timings and status. Pass `--output-dir PATH` to put runs elsewhere. Individual study scripts still write beside their own inputs. Run those on a clean copy. Use Python 3.12 without optimization flags so that numerical assertions run.
 
 ## Choose a run
 
@@ -15,10 +15,16 @@ The working tree includes the published inputs for the offline analyses and the 
 | Core model only | `python verify_models.py` | NumPy and SciPy |
 | Offline baseline, including NHANES and NHS | `python reproduce_all.py --analysis-only` | [Tested versions](requirements-tested.txt) |
 | Extended numerical pipeline | `python run_finals_replication.py` | [Full requirements](requirements-finals.txt), network, Poppler pdftotext |
+| README welfare and claims graphs | `python docs/graphs.py` | Python 3.12 standard library, archived results |
+| Browser simulator | Open [simulator.html](docs/simulator.html) locally in a browser | Standalone file. Install Node.js to include its numerical tests. |
 | README booking comparison | `python docs/aftercare.py` | Python 3.9+, supplied [policy results](replication/model_checks/policy_incidence.json) |
 | README benchmark | `python docs/benchmark.py` | NumPy and SciPy |
 
 For local setup, create a virtual environment with `python -m venv .venv`. Activate with `source .venv/bin/activate` on macOS or Linux, or `.venv\Scripts\Activate.ps1` in PowerShell. Install the dependencies for the chosen run with `python -m pip install -r requirements-tested.txt` or `python -m pip install -r requirements-finals.txt`. The [development container](.devcontainer/devcontainer.json) sets up the baseline dependencies and runs the unit tests.
+
+## Check the release
+
+Run `python scripts/check_archive.py` before regenerating any tracked files. This checks the SHA-256 manifest, Markdown paths, SVG references, manuscript inputs and its two GitHub links. It requires Poppler. The [overview](README.md) uses original vector illustrations and [data-driven SVG charts](docs/graphs.py). The printed manuscript retains its original figures. The [project guide](docs/guide.md) includes a typed Python example.
 
 ## How the model is checked
 
@@ -44,7 +50,7 @@ The two-group tests compare the optimized code with an independent vector implem
 | Distribution stress test | 1,495 eligible cases among 1,500 draws, zero sign failures, seed 20261124 |
 | Influence diagnostics | 197 participant deletions and 43 masked primary sampling unit exclusions |
 
-The full command uses about 200 MB of additional public downloads from CMS, Census, PRICE and Jiang. The PRICE workbook stays in memory. The CMS and Census modules cache their raw inputs locally. The historical byte comparison expects the original Linux numerical environment. Differences in BLAS, operating system, serialization and fonts can affect exact bytes. Inspect a failure before interpreting a difference. The [clean reproduction notes](replication/clean_reproduction/README.md) describe historical checks, including the earlier duplicate solver invocation.
+The full command uses about 200 MB of additional public downloads from CMS, Census, PRICE and Jiang. The PRICE workbook stays in memory. The CMS and Census modules cache their raw inputs locally. The full runner compares the same 30 baseline files and six Medicare outputs. It verifies downloaded inputs before analysis. A changed source, unavailable publisher or failed analysis stops that run. For both runners, the default comparison requires identical schema, text labels and integer counts. Floating-point CSV or JSON fields allow absolute and relative tolerances of 1e−10. Numerical derivatives, solver error diagnostics and the finite-difference policy witnesses allow absolute differences up to 1e−8 because division by a small step amplifies roundoff. The underlying analytic and sign tests remain mandatory. TeX outputs require exact bytes. Use `--strict` for a byte comparison across the entire output inventory. The historical byte comparison expects the original Linux numerical environment. Differences in BLAS, operating system, serialization and fonts can affect exact bytes. Inspect a failure before interpreting a difference. The [clean reproduction notes](replication/clean_reproduction/README.md) describe historical checks, including the earlier duplicate solver invocation.
 
 ## Build the paper
 
@@ -81,7 +87,7 @@ The clean-run record and verification scripts are in `replication/clean_reproduc
 
 ## Match paper notation to output fields
 
-In `verification_results.json`, the row of `group_results` with `w_L = 0.2` is the worked two-group example. The eligible population is normalized to one, `w_H = 1`, and `K = 0.3`. Add `n_L` and `n_H` to recover total adoption (0.421). Weight them by `w_L` and `w_H` before adding to obtain load (0.259). The output `h` is service per load unit (1.160). Multiplying it by the corresponding group weight gives service per adopter (0.232 and 1.160). These are rounded illustrative model outputs.
+In `results/reference/verification_results.json`, the row of `group_results` with `w_L = 0.2` is the worked two-group example. The eligible population is normalized to one, `w_H = 1`, and `K = 0.3`. Add `n_L` and `n_H` to recover total adoption (0.421). Weight them by `w_L` and `w_H` before adding to obtain load (0.259). The output `h` is service per load unit (1.160). Multiplying it by the corresponding group weight gives service per adopter (0.232 and 1.160). These are rounded illustrative model outputs.
 
 | Output fields | Interpretation |
 | --- | --- |
@@ -90,9 +96,9 @@ In `verification_results.json`, the row of `group_results` with `w_L = 0.2` is t
 | `device_policy_episode_check.levels.refit_hazards` | Age-specific refitting probabilities, written as σ in the paper. |
 | `illustrative_units` in `replication/booking_release/checks.json` | `rostered` and `booked` are available time and time reserved for new users. `new_users` and `incumbents` are time delivered to the two cohorts. |
 
-In this archive the final entry of `device_age_aggregation_checks` → `next_stock_by_age` includes survivors already in the open-ended class. In both four-bin examples, 0.1392 enter that class and 0.0684 remain there, for a total of 0.2076. The earlier v1.3.1 calculation recorded only the 0.1392 entering. This changes those two projected terminal values in `verification_results.json`. The current-period allocation and empirical results are the same.
+In this archive the final entry of `device_age_aggregation_checks` → `next_stock_by_age` includes survivors already in the open-ended class. In both four-bin examples, 0.1392 enter that class and 0.0684 remain there, for a total of 0.2076. The earlier v1.3.1 calculation recorded only the 0.1392 entering. This changes those two projected terminal values in `results/reference/verification_results.json`. The current-period allocation and empirical results are the same.
 
-After a run from the extracted archive, the following command compares the current numerical files to their expected hashes. The default comparison without the last flag remains available for the published base tag.
+To check the shipped files against historical hashes, run the following command from the repository root. For an extended run, substitute the fresh work directory for `.` and prefix the CMS path with that directory. For pre-reorganization archives the command still accepts legacy paths. Omit the last flag for the historical base tag.
 
     python replication/clean_reproduction/verify_outputs.py --base . --cms replication/medicare_spillover_pilot --current-supplement
 
@@ -106,7 +112,7 @@ python reproduce_all.py --figures
 
 Figure regeneration requires licensed Arial, XeLaTeX, TikZ, standalone and fontspec. Arial must be discoverable by both Matplotlib and XeLaTeX; font files are not redistributed. The builder checks fonts before overwriting supplied plots. The mechanism diagram is rebuilt from tikz/model_mechanism_illustrated.tex. Its typeset PDF and a PNG preview are included.
 
-A fresh-directory numerical run is recorded under `validation/`. Dependency installation has not been independently tested in a new virtual environment on every operating system. For the subsequent same-host validation of the 11 programmatic baseline figures, see the records under `replication/clean_reproduction/`.
+The record in `validation/` describes the historical v1.1.0 numerical run. Dependency installation has not been independently tested in a new virtual environment on every operating system. For the subsequent same-host validation of the 11 programmatic baseline figures, see the records under `replication/clean_reproduction/`.
 
 
 
@@ -115,11 +121,11 @@ A fresh-directory numerical run is recorded under `validation/`. Dependency inst
 `RESULTS_MAP.csv` covers the 12 baseline figures and three additional figures in the finals manuscript (Medicare event study, school voucher trial and English wait distributions). It gives the source, output path and applicable command for each figure and computational result family. Static conceptual/evidence tables and proofs are authored in the manuscript with citations; they are not estimated outputs. The paper appendices contain proofs, empirical sensitivity, algorithms and replication instructions; consult the current paper for appendix numbering.
 
 ## Source data and limitations
-NHANES P_DEMO, P_AUQ and P_AUX are public CDC 2017–March 2020 pre-pandemic data. Source URLs and SHA-256 hashes are in data_provenance.json. AUQ144=1 is less than ONE year since specialist testing; AUQ153=3 or4 means at least four hours/day. The five-year alternative uses AUQ144=1 or2. The primary OR is a selected-user cross-sectional association, not a service or congestion effect.
+NHANES P_DEMO, P_AUQ and P_AUX are public CDC 2017–March 2020 pre-pandemic data. Source URLs and SHA-256 hashes are in data/provenance.json. AUQ144=1 is less than ONE year since specialist testing; AUQ153=3 or4 means at least four hours/day. The five-year alternative uses AUQ144=1 or2. The primary OR is a selected-user cross-sectional association, not a service or congestion effect.
 
 HSP CSVs are manual transcriptions of cited official statistics. The HSP plot reads the transcribed CSV directly; it is not an automated download from the official source. The package includes all 32 original NHS workbooks and their source-URL/hash manifest. replication/build_nhs_aqp_panel.py --offline reconstructs ccg_month_panel.csv before the diagnostic script runs. The reconstructed 6,754-row, 76-column CSV matched the earlier panel byte for byte. Provisional Monitor treatment dates remain disputed; reproducible outcomes do not validate treatment timing.
 
-MANIFEST_SHA256.json lists the project files at release time, excluding the manifest and hosted workflow configuration; data_provenance.json identifies immutable inputs. Outputs may be overwritten by reproduction. PDF bytes can differ because of timestamps/font/rendering versions; numerical validation uses tolerances. The baseline calculations run offline with the supplied public inputs once dependencies are installed. The full numerical run uses the additional public inputs listed above. External articles cited in the paper are not all archived here.
+MANIFEST_SHA256.json lists the project files at release time, excluding the manifest and hosted workflow configuration; data/provenance.json identifies immutable inputs. Outputs may be overwritten by reproduction. PDF bytes can differ because of timestamps/font/rendering versions; numerical validation uses tolerances. The baseline calculations run offline with the supplied public inputs once dependencies are installed. The full numerical run uses the additional public inputs listed above. External articles cited in the paper are not all archived here.
 
 
 ## Scientific scope and reuse
@@ -132,15 +138,15 @@ For errors, open a GitHub issue with the release tag, command, Python/package ve
 
 ## Matched-baseline institutional check (v1.3.1)
 
-`research_audit_20261124/reserved_capacity.py` compares pooled support with group-reserved capacity. Group reservation shares are set once from the reference equilibrium and held fixed during subsidy perturbations. All five institutional rules have the same baseline adoption and delivered support. The code verifies the analytical response matrix, the resource identity, the pooled limit and the fully reserved limit. It writes CSV/JSON results and the generated table. Within-group congestion persists at full reservation. These are illustrative local comparative statics, not an estimated institutional effect.
+`replication/robustness/reserved_capacity.py` compares pooled support with group-reserved capacity. Group reservation shares are set once from the reference equilibrium and held fixed during subsidy perturbations. All five institutional rules have the same baseline adoption and delivered support. The code verifies the analytical response matrix, the resource identity, the pooled limit and the fully reserved limit. It writes CSV/JSON results and the generated table. Within-group congestion persists at full reservation. These are illustrative local comparative statics, not an estimated institutional effect.
 
 ## Local supply-response boundary
 
-`research_audit_20261124/supply_response.py` holds the reference equilibrium fixed and varies the local response of capacity to a group subsidy. Contraction, partial expansion, exact offset and stronger expansion are checked using analytic, centered-difference and feasible right derivatives. This is a conditional comparative-static check, not an estimated supply function or welfare ranking.
+`replication/robustness/supply_response.py` holds the reference equilibrium fixed and varies the local response of capacity to a group subsidy. Contraction, partial expansion, exact offset and stronger expansion are checked using analytic, centered-difference and feasible right derivatives. This is a conditional comparative-static check, not an estimated supply function or welfare ranking.
 
 ## Influence diagnostics
 
-`research_audit_20261124/nhanes_influence.py` refits the primary model after each participant deletion and each contributing masked-PSU exclusion (240 fits). Outputs include every deletion and survey-weight concentration. Deletion ranges are not confidence intervals; weights are not recalibrated. This check does not address unmeasured confounding or selection into current use.
+`replication/robustness/nhanes_influence.py` refits the primary model after each participant deletion and each contributing masked-PSU exclusion (240 fits). Outputs include every deletion and survey-weight concentration. Deletion ranges are not confidence intervals; weights are not recalibrated. This check does not address unmeasured confounding or selection into current use.
 
 ## Exploratory policy-spillover extension
 

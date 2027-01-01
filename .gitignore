@@ -16,3 +16,6 @@ Thumbs.db
 .env.*
 .ipynb_checkpoints/
 *.synctex.gz
+build/
+dist/
+*.egg-info/

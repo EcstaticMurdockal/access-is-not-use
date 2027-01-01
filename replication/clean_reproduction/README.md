@@ -10,7 +10,7 @@ The figure run located Arial through Matplotlib and XeLaTeX. All 11 regenerated 
 
 ## Current supplementary archive
 
-The recorded tagged run and its hashes are historical. The current supplement applies the open-ended age-class recursion in the manuscript to `verification_results.json`. For the extracted supplement, repeat the comparison with `--current-supplement`. This reads the expected hash for that one output from the supplied manifest and uses the recorded hashes for the other 29 base and six extension outputs. The default continues to verify the historical tag.
+The recorded tagged run and its hashes are historical. The current supplement applies the open-ended age-class recursion in the manuscript to `results/reference/verification_results.json` (formerly `verification_results.json`). For the extracted supplement, repeat the comparison with `--current-supplement`. This reads the expected hash for that one output from the supplied manifest and uses the recorded hashes for the other 29 base and six extension outputs. The default continues to verify the historical tag.
 
 ## Reproduce the comparisons
 
@@ -33,4 +33,4 @@ The base archive already contains survey files and workbooks. `download_verified
 
 `validation.json` records the reference outputs and figure pixel digests. The final verification compares exact file hashes. Differences on other platforms may also arise from text line endings or low-order floating-point representation and warrant comparison of the numerical values.
 
-The current v1.4.0 release typesets Figure 1 from tikz/model_mechanism_illustrated.tex. The historical render comparisons above refer to the assets in the stated audit.
+The v1.4.0 release typesets Figure 1 from tikz/model_mechanism_illustrated.tex. The historical render comparisons above refer to the assets in the stated audit.

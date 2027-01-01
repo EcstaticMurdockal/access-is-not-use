@@ -789,7 +789,7 @@ For the extension, let $m_L=m_H=0.5$, both valuation distributions be uniform on
 $L$ and $H$ label illustrative groups with the same reference requirement. Raising $w_L$ gives an $L$ patient a larger claim on the clinic and changes the service that person receives. The underlying technology as a function of own service stays fixed. Separate numerical checks allow unequal positive $r_j$.
 
 \begin{table}[htbp]\centering\small
-\input{heterogeneity_table.tex}
+\input{results/reference/heterogeneity_table.tex}
 \caption{Local welfare derivatives at zero subsidy under alternative allocation weights. Values are model units; $W_{s_j}$ is welfare per unit increase in the group subsidy, not per public dollar.}\label{tab:groups}
 \end{table}
 
@@ -839,7 +839,7 @@ The $L$ subsidy delivers $0.424$ per dollar, even as $H$ users lose $0.096$ in c
 Start all booking rules at the same allocation. Using the two-group equilibrium at $w_L=0.2$, fix the reservation shares at $\kappa_j=w_jn_j^0/D^0$. This gives $\kappa_L=0.156915$ and $\kappa_H=0.843085$. For every $\alpha$, equation~\eqref{eq:reservedallocation} gives $n_L^0=0.202882$, $n_H^0=0.218011$, $h_L^0=0.232030$ and $h_H^0=1.160148$. The rules differ in who gives up time when new patients arrive. Looking only at who gets time before the policy change would miss that difference.
 
 \begin{table}[htbp]\centering\small
-\input{research_audit_20261124/reserved_capacity_table.tex}
+\input{replication/robustness/reserved_capacity_table.tex}
 \caption{Local responses to a subsidy under different booking rules with the same initial caseload and care per person. Reservation shares are fixed before the policy changes. The welfare derivatives are per unit increase in the subsidy rate.}\label{tab:reservations}
 \end{table}
 
@@ -1617,7 +1617,7 @@ For an unaffected group $\ell\ne j$, the adoption response is $\partial n_\ell/\
 \begin{table}[htbp]
 \centering
 \caption{Local supply response and the cross-group adoption effect}\label{tab:supplyresponse}
-\input{research_audit_20261124/supply_response_table.tex}
+\input{replication/robustness/supply_response_table.tex}
 \begin{minipage}{.94\linewidth}\small
 \emph{Notes:} Illustrative primitives, not estimated effects. Each path is $K(s_L)=0.3+K_{s_L}s_L$, with the same baseline at $s_L=0$. Exact derivatives are checked against centered differences and feasible right differences at zero subsidy. The offset is $hw_LA_L=0.137881$. Financing and operating costs of the supply response are unspecified, so the table does not rank welfare.
 \end{minipage}
@@ -1703,7 +1703,7 @@ The association may reflect reverse causality, motivation, service access, or se
 \caption{NHANES association among current hearing-aid users aged at least 70 with complete analytic data. Panel (a) reports survey-weighted regular-wearing percentages by specialist-test recency. Panel (b) reports the adjusted odds ratio and 95\% confidence interval from the stated survey-weighted logistic model. Neither panel is an intervention contrast; the estimates describe an association rather than a causal service effect.}
 \begin{center}\small
 \textbf{Key sensitivity contrasts}\par\smallskip
-\input{research_audit_20261124/nhanes_key_specs_table.tex}
+\input{replication/robustness/nhanes_key_specs_table.tex}
 \end{center}
 \noindent\footnotesize The five-year exposure and education/income-adjusted intervals include one. These contrasts are highlighted because they change the interpretation; all 13 specifications appear in Table~\ref{tab:nhanes-sensitivity}.\normalsize
 \label{fig:nhanesassociation}
@@ -1722,7 +1722,7 @@ The exact questionnaire definitions are AUQ144 = 1 for testing less than one yea
 \caption{Sensitivity of the association between specialist-test recency and hearing-aid use}
 \label{tab:nhanes-sensitivity}
 \small
-\input{research_audit_20261124/nhanes_all_specs_table.tex}
+\input{replication/robustness/nhanes_all_specs_table.tex}
 \par\vspace{3pt}
 \begin{minipage}{\linewidth}\footnotesize
 Notes: Survey-weighted logistic regressions among current hearing-aid users

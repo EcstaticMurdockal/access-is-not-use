@@ -1,0 +1,71 @@
+"""Check the offline calculator against the paper's Python equilibrium."""
+
+import itertools
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import unittest
+
+from verify_models import group
+
+
+HTML = Path(__file__).resolve().parents[1] / "docs" / "simulator.html"
+NODE = shutil.which("node")
+
+
+@unittest.skipUnless(NODE, "Node.js is required for the standalone JavaScript check")
+class SimulatorTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        scripts = re.findall(r"<script[^>]*>(.*?)</script>", HTML.read_text(encoding="utf-8"), re.S)
+        cls.model, ui = scripts
+        subprocess.run([NODE, "--check"], input=cls.model + ui, text=True, check=True)
+
+    def run_model(self, commands):
+        return subprocess.check_output([NODE], input=self.model + commands, text=True, timeout=30)
+
+    def test_curves_against_python(self):
+        # Include full subsidy, unequal allocation, equal time and capacity expansion.
+        cases = [
+            dict(sL=s, wL=w, K=k)
+            for s, w, k in itertools.product((0, .1, .5), (.1, .2, 1), (.3, .4, .6))
+        ]
+        curves = json.loads(self.run_model(f"console.log(JSON.stringify({json.dumps(cases)}.map(sweep)))"))
+        self.assertEqual(len(curves), len(cases))
+        for params, curve in zip(cases, curves):
+            self.assertEqual(len(curve), 51)
+            for i, row in enumerate(curve):
+                with self.subTest(**params, sH=i / 100):
+                    self.assertEqual(row["sH"], i / 100)
+                    z = group(s=(params["sL"], i / 100), K=params["K"], wL=params["wL"])
+                    total = sum(z["n"])
+                    expected = dict(
+                        nL=z["n"][0], nH=z["n"][1], N=total, h=z["h"],
+                        serviceL=params["wL"] * z["h"], serviceH=z["h"],
+                        mean=params["K"] / total, W=z["W"], E=z["E"],
+                    )
+                    for key, value in expected.items():
+                        self.assertAlmostEqual(row[key], value, delta=1e-12, msg=key)
+                    self.assertAlmostEqual(
+                        row["nL"] * row["serviceL"] + row["nH"] * row["serviceH"],
+                        params["K"], delta=1e-12,
+                    )
+
+    def test_invalid_input(self):
+        self.run_model("""
+            const start = {sH: 0, sL: 0, K: .3, wL: .2};
+            for (const bad of [{K: NaN}, {K: -.1}, {sH: -.1}, {sL: .6}, {wL: 0}]) {
+                try {
+                    solve({...start, ...bad});
+                    throw new Error("invalid input accepted");
+                } catch (error) {
+                    if (!(error instanceof RangeError)) throw error;
+                }
+            }
+        """)
+
+
+if __name__ == "__main__":
+    unittest.main()

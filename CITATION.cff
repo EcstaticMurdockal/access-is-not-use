@@ -5,7 +5,7 @@ authors:
   - family-names: Tang
     given-names: Rhibull
     affiliation: Shenzhen Middle School
-version: 1.5.1
+version: 1.6.0
 repository-code: "https://github.com/EcstaticMurdockal/access-is-not-use"
 preferred-citation:
   type: unpublished
