@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      extended:
+        description: "Also retrieve and verify the external datasets (about 200 MB)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,7 +18,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     env:
       MPLBACKEND: Agg
       OPENBLAS_NUM_THREADS: "1"
@@ -27,73 +33,34 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-tested.txt
-      - name: Install replication dependencies
+      - name: Install numerical and PDF dependencies
         run: |
           if ! command -v pdfinfo >/dev/null; then
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
           python -m pip install -r requirements-tested.txt
-      - name: Verify the checkout, documentation and paper before regenerating outputs
+          node --version
+      - name: Check archive, citations, links and manuscript
         run: |
-          python - <<'PY'
-          import hashlib, json, re
-          from pathlib import Path
-          from subprocess import check_output
-          from urllib.parse import unquote, urlsplit
-
-          manifest = Path("MANIFEST_SHA256.json")
-          hashes = json.loads(manifest.read_text(encoding="utf-8"))
-          files = check_output(["git", "ls-files", "-z"], text=True).split("\0")
-          tracked = {f for f in files if f and f != manifest.name and not f.startswith(".github/workflows/")}
-          if tracked != hashes.keys():
-              raise SystemExit(f"Manifest coverage mismatch: {sorted(tracked ^ hashes.keys())}")
-          for filename, digest in hashes.items():
-              if hashlib.sha256(Path(filename).read_bytes()).hexdigest() != digest:
-                  raise SystemExit(f"Checksum mismatch: {filename}")
-          print(f"Verified {len(hashes)} files")
-
-          for doc in [Path(f) for f in sorted(tracked) if f.endswith(".md")]:
-              text = doc.read_text(encoding="utf-8")
-              targets = re.findall(r'\]\(([^)\s]+)|(?:href|src)=["\x27]([^"\x27]+)', text)
-              for markdown, html in targets:
-                  url = urlsplit(markdown or html)
-                  if url.scheme or url.netloc or not url.path:
-                      continue
-                  path = (doc.parent / unquote(url.path).lstrip("/")).resolve()
-                  if not path.is_relative_to(Path.cwd()) or not path.exists():
-                      raise SystemExit(f"Missing local link in {doc}: {url.path}")
-
-          paper = Path("paper/access-is-not-use.pdf")
-          info = check_output(["pdfinfo", paper], text=True)
-          if not re.search(r"^Pages:\s+94\s*$", info, re.M):
-              raise SystemExit("Expected a 94-page paper")
-          archive = "https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0"
-          evidence = "replication/public_hearing_evidence"
-          expected = {archive, f"{archive}/{evidence}"}
-          urls = check_output(["pdfinfo", "-url", paper], text=True)
-          actual = {u for u in urls.split() if u.startswith("https://github.com/EcstaticMurdockal/")}
-          if actual != expected:
-              raise SystemExit(f"Unexpected paper links: {sorted(actual)}")
-          for url in expected:
-              if url not in paper.with_suffix(".tex").read_text(encoding="utf-8"):
-                  raise SystemExit(f"Missing manuscript source link: {url}")
-          PY
           git cat-file -e refs/tags/v1.5.0:replication/public_hearing_evidence
-      - name: Test the model and rebuild the benchmark
-        run: |
-          python -m unittest discover -s tests -v
-          python docs/benchmark.py
-          python docs/aftercare.py
-          git diff --exit-code -- docs/benchmark.svg docs/aftercare.svg
-      - name: Reproduce six public evidence analyses
+          python scripts/check_archive.py
+      - name: Test solver, simulator, policy bounds and shared-capacity restriction
+        run: python -m unittest discover -s tests -v
+      - name: Reproduce public evidence and rebuild README figures
         run: |
           python replication/public_hearing_evidence/replicate.py --extended
-          git diff --exit-code -- replication/public_hearing_evidence
-      - name: Check the policy comparison
-        run: |
+          python replication/model_checks/check_revision.py
           python replication/model_checks/policy_incidence.py
+          python replication/model_checks/ranking_bounds.py
+          python docs/benchmark.py
           python docs/aftercare.py
-          git diff --exit-code -- docs/aftercare.svg
-      - name: Reproduce the offline baseline
+          python docs/graphs.py
+          git diff --exit-code -- docs replication/public_hearing_evidence
+      - name: Reproduce offline baseline and compare 30 fresh outputs
         run: python reproduce_all.py --analysis-only
+      - name: Check the extended pipeline with external inputs
+        if: github.event_name == 'workflow_dispatch' && inputs.extended
+        run: |
+          python -m pip install -r requirements-finals.txt
+          python run_finals_replication.py
