@@ -1,6 +1,6 @@
 # France's 100 % Santé reform and hearing-aid purchase histories
 
-The French Court of Accounts used national SNDS claims to count individuals who purchased hearing aids. Page 27 gives the percentage with a hearing-aid claim during the previous eight years. Footnote 42 identifies the coverage group. Table 6 on page 28 gives the number of purchasing patients in each group. [Cour des comptes, *La réforme du 100 % santé*, July 2022, pp. 27–28](https://www.ccomptes.fr/system/files/2022-07/20220728-100-pourcent-sante.pdf).
+The French Court of Accounts used national SNDS claims to count individuals who purchased hearing aids. Page 27 gives the percentage with a hearing-aid claim during the previous eight years. Footnote 42 identifies the coverage group. Table 6 on page 28 gives the number of purchasing patients in each group. [Cour des comptes, *La réforme du 100 % santé*, July 2022, pp. 27–28](https://www.ccomptes.fr/sites/default/files/2023-10/20220728-100-pourcent-sante.pdf).
 
 | Purchasing patients outside the low-income CSS scheme | 2018 | 2021 | Change |
 |---|---:|---:|---:|

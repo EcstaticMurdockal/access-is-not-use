@@ -119,4 +119,6 @@ The baseline verifies 86 inputs, runs 11 stages in a separate directory and comp
 
 **Ryan** is the name I use here. The November 2026 manuscript and formal citations use my name **Rhibull Tang**. I used AI assistance for repository recovery, software refactoring, numerical checks, the simulator, illustrations and documentation.
 
-Appendix N links to the original [v1.5.0 code and data](https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0). This edition includes the [PDF](paper/access-is-not-use.pdf) and [LaTeX source](paper/access-is-not-use.tex). See [citation metadata](CITATION.cff) and [reuse terms](LICENSE.md).
+Appendix N links to the original [v1.5.0 code and data](https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0). This edition includes the [PDF](paper/access-is-not-use.pdf) and [LaTeX source](paper/access-is-not-use.tex). See [citation metadata](CITATION.cff).
+
+**License** · The [MIT License](LICENSE) covers original code only. The paper, figures, data and third-party materials have [separate terms](REUSE.md).

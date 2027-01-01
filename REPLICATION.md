@@ -137,7 +137,7 @@ MANIFEST_SHA256.json lists the project files at release time, excluding the mani
 
 The core model concerns a selected locally substitutable post-fitting support pool, `K = K^A`, not total health-system capacity. Institutional roles and separate task pools are described in the manuscript. Broader applications require the stated complementarity, congestion, allocation and valuation assumptions; they do not inherit hearing-aid estimates. NHANES associations, HSP administrative counts, and AQP diagnostics do not identify the complete congestion mechanism.
 
-See [reuse terms](LICENSE.md) for project code, manuscript, figures and third-party materials. The input ledger records provenance and checksums. Third-party data retain their source terms.
+See [reuse terms](REUSE.md) for project code, manuscript, figures and third-party materials. The input ledger records provenance and checksums. Third-party data retain their source terms.
 
 For errors, open a GitHub issue with the release tag, command, Python/package versions, and the relevant non-sensitive error log. Do not upload credentials or private records.
 

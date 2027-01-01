@@ -6,7 +6,7 @@
 - Compare device subsidies for L and H with capacity expansion under one budget. Check all 76 spending levels against Python and export the comparison as CSV.
 - Add a mobile reader for the original model diagram. Explain the matched schedules, device replacements, shared-pool test and cost sensitivity on the project page.
 - Test the installed package on Python 3.10 and 3.13 alongside the Python 3.12 replication run. Exercise the simulator controls, responsive tables and downloads in Chrome.
-- Keep the v1.6.0 paper, original figures and historical data snapshot intact. Clarify [reuse terms](LICENSE.md).
+- Keep the v1.6.0 paper, original figures and historical data snapshot intact. Release original code under [MIT](LICENSE) and document the [separate terms for research materials](REUSE.md).
 
 ## v1.6.0
 
