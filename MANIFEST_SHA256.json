@@ -13,6 +13,7 @@
   "data_provenance.json": "475df3c8d86feb991b91235aef775bbcf0a5bcd65df54b63bdc85851b766c527",
   "docs/benchmark.py": "64137220d4f51e9435491a0a3b6f591fb2dea3ae4689f390ff8c084b3cac57dc",
   "docs/benchmark.svg": "6d7b42e85b810bb9e0976670de14a7211524b391d50ca0a6af5d0bed8b6f3271",
+  "docs/versions.md": "fa8d34104eaca14e13551a0d72e02f9b23c9e7eb15a979cffe4f31888b93bd18",
   "figures/benchmark_access_support_tradeoff.pdf": "f88ab20aaaaa04e30bb4074188ba9f64df917437c8d6893127de6b17dd441d50",
   "figures/capacity_regimes.pdf": "453fe45895a70729ecc1f5ef43526c3b9e24750af5d3b43d2a0b4ad575f67547",
   "figures/causal_evidence_map.pdf": "480292e1519651779ddac90d208eb40b587acea43f282c298e8451acf1d11010",
