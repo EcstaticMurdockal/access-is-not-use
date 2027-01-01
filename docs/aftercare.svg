@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="365" viewBox="0 0 1110 365" role="img" aria-labelledby="title desc">
+<title id="title">Who gives up 11.60 minutes of follow-up?</title>
+<desc id="desc">Per additional H buyer, pooled scheduling costs L patients 1.82 minutes and H patients 9.78. Reserving time by group puts all 11.60 minutes on H. Total private loss rises from 0.2628 to 0.2844 model units.</desc>
+<rect width="1110" height="365" rx="10" fill="#fbfaf7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172f46">
+<text x="40" y="47" font-size="18" letter-spacing="2" font-weight="bold">FOLLOW-UP TIME LOST PER ADDITIONAL H BUYER</text>
+<text x="1070" y="47" font-size="18" text-anchor="end">Model illustration  /  §§8.3–8.4</text>
+<path stroke="#cdd6d5" d="M40 68H1070"/>
+<g fill="#445d6a" font-size="19">
+<text x="40" y="112">Booking rule</text>
+<text x="244" y="112">Minutes lost by existing patients</text>
+<text x="1070" y="112" text-anchor="end">Private loss¹</text>
+</g>
+<g font-size="22" font-weight="bold">
+<text x="40" y="174">Shared pool</text>
+<text x="40" y="257">Reserved slots</text>
+</g>
+<rect x="244" y="137" width="96.346" height="58" fill="#f1c69d"/>
+<rect x="340.346" y="137" width="517.654" height="58" fill="#066861"/>
+<rect x="244" y="220" width="614" height="58" fill="#066861"/>
+<g font-size="21" text-anchor="middle" font-weight="bold">
+<text x="292.173" y="173" fill="#5c321c">L · 1.82</text>
+<text x="599.173" y="173" fill="#ffffff">H  ·  9.78 min</text>
+<text x="551.000" y="256" fill="#ffffff">H  ·  11.60 min</text>
+</g>
+<g font-family="Georgia, serif" text-anchor="end" font-size="32" font-weight="bold">
+<text x="1070" y="176">0.2628</text>
+<text x="1070" y="259">0.2844</text>
+</g>
+<path stroke="#cdd6d5" d="M40 303H1070"/>
+<text x="40" y="339" font-size="18" fill="#445d6a">¹ Total value of lost care to existing patients, in model currency. One service unit represents 10 minutes.</text>
+</g>
+</svg>

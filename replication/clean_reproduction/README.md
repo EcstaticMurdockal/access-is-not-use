@@ -17,7 +17,7 @@ The recorded tagged run and its hashes are historical. The current supplement ap
 Use a checkout of the base tag and an extracted copy of the Medicare extension. In a fresh virtual environment, install the requirements from this directory. The examples below use POSIX shell variables with absolute paths and Python 3.12.
 
 ```sh
-BASE=/path/to/access-is-not-use-codes
+BASE=/path/to/access-is-not-use-1.3.1
 CMS=/path/to/medicare_spillover_pilot
 AUDIT=/path/to/clean_reproduction
 python -m pip install -r "$AUDIT/requirements-linux-py312.txt"

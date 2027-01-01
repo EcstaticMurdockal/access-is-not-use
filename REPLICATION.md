@@ -2,6 +2,8 @@
 
 [Paper](paper/access-is-not-use.pdf) · [Overview](README.md) · [Results index](RESULTS_MAP.csv) · [Input ledger](data_provenance.json)
 
+The paper cites the [v1.5.0 snapshot](https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0). The [version index](docs/versions.md) records the original release dates and corresponding commits. The main branch includes the paper and subsequent numerical checks.
+
 The working tree includes the published inputs for the offline analyses and the reference outputs. Run from the repository root. Reruns rewrite derived files. Keep a clean checkout for comparison. Use Python 3.12 without optimization flags so that numerical assertions run.
 
 ## Choose a run
@@ -13,6 +15,7 @@ The working tree includes the published inputs for the offline analyses and the 
 | Core model only | `python verify_models.py` | NumPy and SciPy |
 | Offline baseline, including NHANES and NHS | `python reproduce_all.py --analysis-only` | [Tested versions](requirements-tested.txt) |
 | Extended numerical pipeline | `python run_finals_replication.py` | [Full requirements](requirements-finals.txt), network, Poppler pdftotext |
+| README booking comparison | `python docs/aftercare.py` | Python 3.9+, supplied [policy results](replication/model_checks/policy_incidence.json) |
 | README benchmark | `python docs/benchmark.py` | NumPy and SciPy |
 
 For local setup, create a virtual environment with `python -m venv .venv`. Activate with `source .venv/bin/activate` on macOS or Linux, or `.venv\Scripts\Activate.ps1` in PowerShell. Install the dependencies for the chosen run with `python -m pip install -r requirements-tested.txt` or `python -m pip install -r requirements-finals.txt`. The [development container](.devcontainer/devcontainer.json) sets up the baseline dependencies and runs the unit tests.
@@ -26,7 +29,9 @@ python -m unittest discover -s tests -v
 python benchmarks/model_equilibrium.py
 ```
 
-The tests compare the optimized code with an independent vector implementation across 68 parameter choices, check archived derivatives, and exercise small capacities, corner solutions and invalid inputs. To compare timings with a trusted checkout of [v1.5.0](https://github.com/EcstaticMurdockal/access-is-not-use-codes/tree/6e1b7185721ce3d5dcc38c899fa3d1ede6ec9064), pass `--reference ../access-is-not-use-codes/verify_models.py --repeat 5`. The benchmark times only the 1,000-case two-group derivative check. It alternates run order and verifies that the numerical summaries agree. The broader distribution check below uses a different seed and sample.
+The [benchmark tests](tests/test_benchmark.py) cover small markets, zero demand and the local welfare threshold. The threshold field `eta_c` is defined for the initial subsidy at zero when `rho < 1`. Otherwise the solver returns `None`.
+
+The two-group tests compare the optimized code with an independent vector implementation across 68 parameter choices, check archived derivatives, and exercise small capacities, corner solutions and invalid inputs. To compare timings with a trusted checkout of [v1.5.0](https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0), pass `--reference ../access-is-not-use-v1.5.0/verify_models.py --repeat 5`. The benchmark times only the 1,000-case two-group derivative check. It alternates run order and verifies that the numerical summaries agree. The broader distribution check below uses a different seed and sample.
 
 ## Expected offline results
 
