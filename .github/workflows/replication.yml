@@ -1,4 +1,4 @@
-name: Preserve the replication history
+name: Publish the consolidated research archive
 on:
   push:
     branches: [main]
@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           fetch-depth: 0
-      - name: Verify the original research files
+      - name: Verify current files against the manifest
         shell: bash
         run: |
           python3 - <<'PY'
@@ -24,156 +24,285 @@ jobs:
               assert hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest() == h, f
           print("Verified",len(m),"files in the starting tree.")
           PY
-      - name: Copy the seven tags and six releases and verify the archive
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Move the paper references and rebuild the overview
         shell: bash
         run: |
-          python3 -u - <<'PY'
-          """Copy the seven verified tags, six release records and one original asset."""
+          git cat-file -e refs/tags/v1.5.0:replication/public_hearing_evidence
+          test "$(git rev-parse 'refs/tags/v1.5.0^{commit}')" = 6e1b7185721ce3d5dcc38c899fa3d1ede6ec9064
+          test -s docs/versions.md
+          git apply --whitespace=nowarn - <<'PAPER_PATCH'
+          diff --git a/REPLICATION.md b/REPLICATION.md
+          index 55424a6..5743868 100644
+          --- a/REPLICATION.md
+          +++ b/REPLICATION.md
+          @@ -4,2 +4,4 @@
+ 
+          +The paper cites the [v1.5.0 snapshot](https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0). The [version index](docs/versions.md) records the original release dates and corresponding commits. The main branch includes the paper and subsequent numerical checks.
+          +
+           The working tree includes the published inputs for the offline analyses and the reference outputs. Run from the repository root. Reruns rewrite derived files. Keep a clean checkout for comparison. Use Python 3.12 without optimization flags so that numerical assertions run.
+          @@ -15,2 +17,3 @@ The working tree includes the published inputs for the offline analyses and the
+           | Extended numerical pipeline | `python run_finals_replication.py` | [Full requirements](requirements-finals.txt), network, Poppler pdftotext |
+          +| README booking comparison | `python docs/aftercare.py` | Python 3.9+, supplied [policy results](replication/model_checks/policy_incidence.json) |
+           | README benchmark | `python docs/benchmark.py` | NumPy and SciPy |
+          @@ -28,3 +31,5 @@ python benchmarks/model_equilibrium.py
+ 
+          -The tests compare the optimized code with an independent vector implementation across 68 parameter choices, check archived derivatives, and exercise small capacities, corner solutions and invalid inputs. To compare timings with a trusted checkout of [v1.5.0](https://github.com/EcstaticMurdockal/access-is-not-use-codes/tree/6e1b7185721ce3d5dcc38c899fa3d1ede6ec9064), pass `--reference ../access-is-not-use-codes/verify_models.py --repeat 5`. The benchmark times only the 1,000-case two-group derivative check. It alternates run order and verifies that the numerical summaries agree. The broader distribution check below uses a different seed and sample.
+          +The [benchmark tests](tests/test_benchmark.py) cover small markets, zero demand and the local welfare threshold. The threshold field `eta_c` is defined for the initial subsidy at zero when `rho < 1`. Otherwise the solver returns `None`.
+          +
+          +The two-group tests compare the optimized code with an independent vector implementation across 68 parameter choices, check archived derivatives, and exercise small capacities, corner solutions and invalid inputs. To compare timings with a trusted checkout of [v1.5.0](https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0), pass `--reference ../access-is-not-use-v1.5.0/verify_models.py --repeat 5`. The benchmark times only the 1,000-case two-group derivative check. It alternates run order and verifies that the numerical summaries agree. The broader distribution check below uses a different seed and sample.
+ 
+          diff --git a/paper/access-is-not-use.tex b/paper/access-is-not-use.tex
+          index 05d4372..7651b49 100644
+          --- a/paper/access-is-not-use.tex
+          +++ b/paper/access-is-not-use.tex
+          @@ -1917,3 +1917,3 @@ The paid upgrade offer changed paid purchase by $+8.40$ percentage points and ob
+           \section{Replication and provenance}\label{app:replication}
+          -The \href{https://github.com/EcstaticMurdockal/access-is-not-use-codes/tree/v1.5.0}{v1.5.0 replication archive} provides the code, numerical inputs and figures. The \href{https://github.com/EcstaticMurdockal/access-is-not-use-codes/tree/v1.5.0/replication/public_hearing_evidence}{hearing-care evidence directory} gives the purchase histories, consultation counts and trial summaries used in Section~\ref{sec:policycases} and Appendix~\ref{app:entrycontacts}. The Medway account is documented in the parliamentary and hospital-survey references cited in the text.
+          +The \href{https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0}{v1.5.0 replication archive} provides the code, numerical inputs and figures. The \href{https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0/replication/public_hearing_evidence}{hearing-care evidence directory} gives the purchase histories, consultation counts and trial summaries used in Section~\ref{sec:policycases} and Appendix~\ref{app:entrycontacts}. The Medway account is documented in the parliamentary and hospital-survey references cited in the text.
+           The results map links the survey, policy, trial and model calculations to their inputs. The README gives the commands for reproducing each analysis.
+          diff --git a/replication/clean_reproduction/README.md b/replication/clean_reproduction/README.md
+          index 4032829..3b8cbac 100644
+          --- a/replication/clean_reproduction/README.md
+          +++ b/replication/clean_reproduction/README.md
+          @@ -19,3 +19,3 @@ Use a checkout of the base tag and an extracted copy of the Medicare extension.
+           ```sh
+          -BASE=/path/to/access-is-not-use-codes
+          +BASE=/path/to/access-is-not-use-1.3.1
+           CMS=/path/to/medicare_spillover_pilot
+          diff --git a/validation/README.md b/validation/README.md
+          index 86061d9..fc7575e 100644
+          --- a/validation/README.md
+          +++ b/validation/README.md
+          @@ -1,2 +1,2 @@
+          -# Release validation
+          +# Historical validation of v1.1.0
+ 
+          @@ -4,2 +4,2 @@ The v1.1.0 numerical pipeline runs nine steps, including the new matched-baselin
+ 
+          -The repository contains code, public source data and figure outputs only. It does not contain or compile the manuscript. Full Arial rendering has not been revalidated on the current host, where Arial is unavailable. Computational checks do not establish empirical causal identification.
+          +The v1.1.0 snapshot contained code, public source data and figure outputs only. The [current replication guide](../REPLICATION.md) covers the manuscript build. Full Arial rendering has not been revalidated on the current host, where Arial is unavailable. Computational checks do not establish empirical causal identification.
+          PAPER_PATCH
+          cat > README.md <<'NEW_FILE'
+          <div align="center">
+
+          # Access Is Not Use
+
+          ### Device Subsidies and Aftercare Capacity in Hearing-Aid Provision
+
+          **Ryan** · Shenzhen Middle School · November 2026
+
+          [**Read the paper**](paper/access-is-not-use.pdf) &nbsp; / &nbsp; [Model](verify_models.py) &nbsp; / &nbsp; [Public evidence](replication/public_hearing_evidence) &nbsp; / &nbsp; [Replication guide](REPLICATION.md) &nbsp; / &nbsp; [Citation](CITATION.cff)
+
+          </div>
+
+          ## Who gives up the next appointment?
+
+          A hearing aid subsidy brings a new patient to a fully booked clinic. The patient needs an adjustment. Whose follow-up time will the clinic use?
+
+          The paper studies how device subsidies and clinical capacity interact when new buyers and existing users rely on the same staff. **Two clinics can provide identical care today and distribute the cost of an extra fitting very differently tomorrow.**
+
+          In the model, group H receives five times as much time per patient as group L under the clinic’s allocation rule. Both groups have the same reference care requirement. Holding the rest of the caseload fixed, one additional H buyer draws **11.60 minutes** from existing patients under either booking rule.
+
+          [![A shared pool costs L patients 1.82 minutes and H patients 9.78 minutes. With reserved slots, H patients give up all 11.60 minutes. Total private loss rises from 0.2628 to 0.2844 model units.](docs/aftercare.svg)](replication/model_checks/policy_incidence.json)
+
+          Reserving appointments by group protects L patients. It also shifts the entire loss to H patients, who value the next minute more in this example. **The same 11.60 minutes now cost patients more.** The conversion to minutes is illustrative.
+
+          [§§8.3–8.4 · Calculation](replication/model_checks/policy_incidence.py) · [Numerical results](replication/model_checks/policy_incidence.json) · [Rebuild the figure](docs/aftercare.py)
+
+          ## How aftercare shapes adoption
+
+          A subsidy reduces the price a buyer pays. More buyers share the available clinic time, and the support each buyer expects affects whether buying an aid is worthwhile. Funding extra appointments changes that decision too.
+
+          [![The model links the net device price, adoption, shared clinical capacity and benefit from care. Expected benefit feeds back into the purchase decision.](figures/model_mechanism_illustrated.png)](figures/model_mechanism_illustrated.pdf)
+
+          In the one-group benchmark, raising the subsidy from 0 to 0.49 on a device priced at 0.50 increases adoption by **52.02%** and reduces support per adopter by **34.22%**. These figures describe a simulation with fixed capacity. They tell us how the clinic divides its time, leaving actual hours of device use unmeasured.
+
+          <details>
+          <summary><strong>View the fixed-capacity benchmark</strong> · §8.1, Figure 5a–b</summary>
+
+          [![Adoption rises from 100 to 152.02 while support per adopter falls from 100 to 65.78. Both series are indexed to 100 at zero subsidy.](docs/benchmark.svg)](figures/benchmark_access_support_tradeoff.pdf)
+
+          [Original figure](figures/benchmark_access_support_tradeoff.pdf) · [Rebuild the indexed chart](docs/benchmark.py)
+
+          </details>
+
+          ## What the evidence establishes
+
+          | Setting | Observed result | Limit of inference |
+          |:--|:--|:--|
+          | [France · Purchase histories](replication/public_hearing_evidence/france) | Buyers with no hearing-aid claim in the previous eight years accounted for about **87%** of net purchaser growth outside the low-income CSS scheme in 2018–21. | An eight-year gap can also precede a replacement. |
+          | [Tokyo · Minato City survey](replication/public_hearing_evidence/minato) | At least **292 of 419** respondents reporting no prior use also reported professional contact after a subsidized purchase in FY2022–23. | Separate totals give a lower bound on overlap. Visit length is unknown. |
+          | [United States · Screening trial](replication/public_hearing_evidence/peer) | The combined-screening arm recorded **21 more audiology visits per 100 survivors** over one year than the usual-care arm. | The trial randomized screening. It did not measure care displaced from existing patients. |
+
+          The missing comparison is how much follow-up those same existing patients would have received without the extra fitting. The paper therefore examines [when the policy ranking changes](replication/model_checks/ranking_bounds.json) as the assumed value of displaced care varies.
+
+          ## Reproduce a result
+
+          From the repository root, run the following command with Python 3.9 or later. It rebuilds four public-data analyses offline using only the standard library.
+
+          ```sh
+          python replication/public_hearing_evidence/replicate.py
+          ```
+
+          In the [Minato table](replication/public_hearing_evidence/minato/results.csv), 316 of 382 respondents in 2022 reported professional contact and 208 reported no prior use. At least **316 + 208 − 382 = 142** must belong to both groups. The 2023 totals add at least 150 more. Across the two years, the lower bound is **292 / 419 = 69.69%**.
+
+          <details>
+          <summary><strong>Run the model, tests and full offline baseline</strong> · Python 3.12</summary>
+
+          In a fresh virtual environment, run these commands from the repository root.
+
+          ```sh
+          python -m pip install -r requirements-tested.txt
+          python -m unittest discover -s tests -v
+          python reproduce_all.py --analysis-only
+          ```
+
+          A successful run verifies 86 inputs and completes 11 stages. The [replication guide](REPLICATION.md) lists expected estimates, optional downloads and paper build instructions.
+
+          </details>
+
+          ## Research files
+
+          | Paper | Computation | Results |
+          |:--|:--|:--|
+          | §§3–5 · Adoption and capacity | [Equilibrium solver](verify_models.py) | [Baseline and two groups](verification_results.json) |
+          | §6 · Shared and reserved appointments | [Booking rules](research_audit_20261124/reserved_capacity.py) | [Five allocation rules](research_audit_20261124/reserved_capacity_results.json) |
+          | §8 · Policy returns per public dollar | [Equal-budget comparison](replication/model_checks/policy_incidence.py) | [Benefits and costs](replication/model_checks/policy_incidence.json) |
+          | §8 · Sensitivity to valuation | [Ranking bounds](replication/model_checks/ranking_bounds.py) | [Sensitivity results](replication/model_checks/ranking_bounds.json) |
+          | Appendix L · Numerical validation | [Regression tests](tests) | [Distribution checks](research_audit_20261124/distribution_stress_results.json) |
+
+          [All results](RESULTS_MAP.csv) · [Input sources and checksums](data_provenance.json) · [Version history](docs/versions.md) · [v1.5.0 snapshot cited in Appendix N](https://github.com/EcstaticMurdockal/access-is-not-use/tree/v1.5.0)
+
+          ---
+
+          [Manuscript PDF](paper/access-is-not-use.pdf) · [LaTeX source](paper/access-is-not-use.tex) · [Formal citation](CITATION.cff)
+          NEW_FILE
+          cat > docs/aftercare.py <<'NEW_FILE'
+          """Draw the marginal incidence of an H fitting from the paper's §§8.3–8.4."""
+          import json
+          import math
           from pathlib import Path
-          import hashlib, json, os, subprocess, tempfile, time
 
-          dest = "EcstaticMurdockal/access-is-not-use"
-          source = dest + "-codes"
-          assert os.environ['GITHUB_REPOSITORY'] == dest
-          assert os.environ["GITHUB_ACTOR"] == "EcstaticMurdockal"
-          versions = {
-              "v1.0.0": "76c12dd3a77ef3d1b6d448fea0b45bc6d278f59a",
-              "v1.1.0": "a7bb8751be6ffe0d929db7a6bdfc2fda43826055",
-              "v1.2.0": "a16c1f7795bdf6f6942f1586e4226483548d0d1b",
-              "v1.3.0": "3c1bea4fa4b713266ec533362233acaf3011f362",
-              "v1.3.1": "253c09ffb4d542ac1bcd2182b5e1ac86f593258d",
-              "v1.4.0": "36099e256767f7bdedce371d6e200994f6a8923b",
-              "v1.5.0": "6e1b7185721ce3d5dcc38c899fa3d1ede6ec9064",
-          }
-          asset_name = "Access_Is_Not_Use_Replication.zip"
-          digest = "489223f40e0532079fb2c32d6a27036ad22338f2c7145323730c48497e9c8fbd"
-          latest = "v1.4.0"
+          ROOT = Path(__file__).resolve().parents[1]
+          SOURCE = ROOT / "replication/model_checks/policy_incidence.json"
 
-          def git(*args):
-              return subprocess.check_output(['git', *args], text=True).strip()
 
-          def api(repo, path, data=None):
-              if data is not None:
-                  assert repo == dest
-              cmd = ["gh", "api", "repos/" + repo + "/" + path]
-              if data is not None:
-                  cmd += ["--input", "-"]
-              return json.loads(subprocess.check_output(cmd, input=json.dumps(data).encode() if data is not None else None))
+          def render():
+              data = json.loads(SOURCE.read_text(encoding="utf-8"))
+              time = data["lost_follow_up"]
+              rule = data["reservation"]
+              if time["recipient_groups"] != ["L", "H"]:
+                  raise ValueError("Expected the L, H order in the incidence calculation")
+              low, high = time["minutes_lost_per_H_entrant"]
+              total = low + high
+              pooled, reserved = rule["pooled_loss"][1], rule["reserved_loss"][1]
+              # With full reservation, H patients absorb the entire marginal loss of time.
+              v_l, v_h = time["model_money_per_minute"]
+              for cost, expected in [(pooled, low*v_l + high*v_h), (reserved, total*v_h)]:
+                  if not math.isclose(cost, expected, rel_tol=1e-10):
+                      raise ValueError("Displaced minutes and marginal values disagree")
+              left, width = 244, 614
+              split = width * low / total
+              return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="365" viewBox="0 0 1110 365" role="img" aria-labelledby="title desc">
+          <title id="title">Who gives up {total:.2f} minutes of follow-up?</title>
+          <desc id="desc">Per additional H buyer, pooled scheduling costs L patients {low:.2f} minutes and H patients {high:.2f}. Reserving time by group puts all {total:.2f} minutes on H. Total private loss rises from {pooled:.4f} to {reserved:.4f} model units.</desc>
+          <rect width="1110" height="365" rx="10" fill="#fbfaf7"/>
+          <g font-family="Arial, Helvetica, sans-serif" fill="#172f46">
+          <text x="40" y="47" font-size="18" letter-spacing="2" font-weight="bold">FOLLOW-UP TIME LOST PER ADDITIONAL H BUYER</text>
+          <text x="1070" y="47" font-size="18" text-anchor="end">Model illustration  /  §§8.3–8.4</text>
+          <path stroke="#cdd6d5" d="M40 68H1070"/>
+          <g fill="#445d6a" font-size="19">
+          <text x="40" y="112">Booking rule</text>
+          <text x="{left}" y="112">Minutes lost by existing patients</text>
+          <text x="1070" y="112" text-anchor="end">Private loss¹</text>
+          </g>
+          <g font-size="22" font-weight="bold">
+          <text x="40" y="174">Shared pool</text>
+          <text x="40" y="257">Reserved slots</text>
+          </g>
+          <rect x="{left}" y="137" width="{split:.3f}" height="58" fill="#f1c69d"/>
+          <rect x="{left+split:.3f}" y="137" width="{width-split:.3f}" height="58" fill="#066861"/>
+          <rect x="{left}" y="220" width="{width}" height="58" fill="#066861"/>
+          <g font-size="21" text-anchor="middle" font-weight="bold">
+          <text x="{left+split/2:.3f}" y="173" fill="#5c321c">L · {low:.2f}</text>
+          <text x="{left+(width+split)/2:.3f}" y="173" fill="#ffffff">H  ·  {high:.2f} min</text>
+          <text x="{left+width/2:.3f}" y="256" fill="#ffffff">H  ·  {total:.2f} min</text>
+          </g>
+          <g font-family="Georgia, serif" text-anchor="end" font-size="32" font-weight="bold">
+          <text x="1070" y="176">{pooled:.4f}</text>
+          <text x="1070" y="259">{reserved:.4f}</text>
+          </g>
+          <path stroke="#cdd6d5" d="M40 303H1070"/>
+          <text x="40" y="339" font-size="18" fill="#445d6a">¹ Total value of lost care to existing patients, in model currency. One service unit represents {time["illustrative_minutes_per_service_unit"]:g} minutes.</text>
+          </g>
+          </svg>
+          """
 
-          def releases(repo):
-              rows = api(repo, 'releases?per_page=100')
-              mapped = {r["tag_name"]:r for r in rows}
-              assert len(rows) == len(mapped)
-              return mapped
 
-          def downloaded(repo, row):
-              assert row["name"] == asset_name and row["state"] == "uploaded"
-              data = subprocess.check_output(["gh", "api", "-H", "Accept: application/octet-stream",
-                                              f"repos/{repo}/releases/assets/{row['id']}"])
-              assert len(data) == row['size'] and hashlib.sha256(data).hexdigest() == digest
-              return data
-
-          def check_release(orig, copied):
-              for key in ('tag_name', 'name', 'draft', 'prerelease'):
-                  assert orig[key] == copied[key], (orig['tag_name'], key)
-              assert (orig['body'] or '').replace('\r\n','\n') == (copied['body'] or '').replace('\r\n','\n')
-
-          def refs(remote):
-              return {line.split()[1]:line.split()[0] for line in git("ls-remote", "--refs", "--tags", remote).splitlines()}
-
-          remote = f'https://github.com/{source}.git'
-          assert git('ls-remote', '--heads', remote).split() == [versions['v1.5.0'], 'refs/heads/main']
-          assert not api(source, 'issues?state=all&per_page=1'), 'Review existing issues or pull requests'
-          assert not api(source,'pulls?state=all&per_page=1'), 'Review pull requests'
-          assert not api(source,'releases/latest')['draft']
-          old, current = releases(source), releases(dest)
-          assert set(old) == set(versions) - {'v1.5.0'}
-          assert set(current) <= set(old)
-          assert [(v,a['name']) for v,r in old.items() for a in r['assets']] == [(latest,asset_name)]
-          assert api(source,'releases/latest')['tag_name'] == latest
-          for tag, r in old.items():
-              assert not r['draft'] and not r['prerelease'] and source not in r['body']
-              if tag in current:
-                  check_release(r, current[tag])
-          archive = downloaded(source, old[latest]['assets'][0])
-          print('Verified six original releases and ZIP', digest, flush=True)
-
-          origin_tags, original_tags = refs('origin'), refs(remote)
-          assert set(original_tags) == {'refs/tags/'+v for v in versions}
-          assert origin_tags.items() <= original_tags.items()
-          git('fetch', '--no-tags', remote, 'refs/tags/*:refs/transfer/*')
-          for tag, sha in versions.items():
-              assert git('rev-parse', f'refs/transfer/{tag}^{{commit}}') == sha
-              assert git('rev-parse', 'refs/transfer/'+tag) == original_tags['refs/tags/'+tag]
-              git('merge-base','--is-ancestor',sha,'HEAD')
-          assert git('rev-list','--count', versions['v1.5.0']) == '9'
-          git('push','--atomic','origin',*[f'refs/transfer/{v}:refs/tags/{v}' for v in versions])
-          assert refs('origin') == original_tags
-          print('Verified seven original tag objects and nine ancestral commits.', flush=True)
-
-          for tag in versions:
-              if tag not in old:
-                  continue
-              r = old[tag]
-              if tag not in current:
-                  body = {k:r[k] for k in ('name','body','tag_name','draft','prerelease')}
-                  if tag == latest:
-                      body["make_latest"] = 'true'
-                  added = api(dest, "releases", body)
-                  check_release(r, added)
-                  current[tag] = added
-                  time.sleep(1)
-              print('Verified release', tag, flush=True)
-          if not current[latest]["assets"]:
-              with tempfile.TemporaryDirectory() as d:
-                  path = Path(d,asset_name)
-                  path.write_bytes(archive)
-                  subprocess.run(['gh','release','upload',latest,str(path),'--repo',dest], check=True)
-          after = releases(dest)
-          assert set(after) == set(old)
-          for tag, release in after.items():
-              check_release(old[tag],release)
-              assert len(release["assets"]) == len(old[tag]["assets"])
-          assert api(dest,'releases/latest')['tag_name'] == latest
-          assert downloaded(dest,after[latest]['assets'][0]) == archive
-          print('All release texts and downloaded asset bytes match.',flush=True)
-
-          base = 'https://github.com/' + dest
-          lines = ['# Replication history', '', '[Project overview](../README.md) · [Replication guide](../REPLICATION.md) · [Published releases](' + base + '/releases)', '',
-                   'The manuscript cites **v1.5.0**, the final code and data snapshot before the paper was added. Each tag points to the original Git commit. The dates and authors below refer to the original publications. GitHub displays the date of republication on the release pages.', '',
-                   '| Snapshot | Commit | Original publication (UTC) | Author | Release notes |',
-                   '|:--|:--|:--|:--|:--|']
-          for tag, sha in reversed(list(versions.items())):
-              r = old.get(tag)
-              title = 'Code and data snapshot'
-              when = author = '—'
-              if r:
-                  title = f"[{r['name']}]({base}/releases/tag/{tag})"
-                  when = r['published_at'].replace('T',' ').rstrip('Z')
-                  author = r['author']['login']
-              lines.append(f'| [{tag}]({base}/tree/{tag}) | [`{sha[:7]}`]({base}/commit/{sha}) | {when} | {author} | {title} |')
-          lines += ['', '## Numerical archive', '', f'The [original v1.4.0 ZIP]({base}/releases/download/{latest}/{asset_name}) contains the numerical replication package. Its SHA-256 digest is `{digest}`.', '']
-          Path('docs/versions.md').write_text('\n'.join(lines))
-          print('\n'.join(lines))
+          if __name__ == "__main__":
+              Path(__file__).with_suffix(".svg").write_text(render(), encoding="utf-8")
+          NEW_FILE
+          python3 docs/aftercare.py
+          sha256sum -c - <<'CHECKS'
+          ffe906309fb134dbb9494857999f65a20b56eaffb864ad3c2397ddfe4f073bc7  README.md
+          5a7095e8fd0869d5130996dcfb072f3b3c5e384dba8f88139c9b1514c3d3bfc2  docs/aftercare.py
+          4447805556490526748ff37d3a6e38b7fd753d33b72894a9df6ad47690c6d467  docs/aftercare.svg
+          1c61ccbbfb9fb53f30fca7913f80dc5b61bf1286fce243db58de896d98e0baf3  REPLICATION.md
+          3aa8f6dff006ae228a94669d389eb8fa830e4b17dbb4c158c49edaa386d8228c  replication/clean_reproduction/README.md
+          8126267d97cbe5b573064a7eec7d2dd6fc2ea28ced43b120f1fb22c457cc99c5  validation/README.md
+          9989a17fc459d2269806388637ec596706abb9579047451ff3385f6520bc276a  paper/access-is-not-use.tex
+          CHECKS
+      - name: Compile the paper and compare text and link targets
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends texlive-latex-extra texlive-fonts-recommended poppler-utils
+          pdf=paper/access-is-not-use.pdf
+          pdftotext -layout "$pdf" "$RUNNER_TEMP/before.txt"
+          pdfinfo -url "$pdf" > "$RUNNER_TEMP/before.urls"
+          for pass in 1 2 3; do
+              pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=paper paper/access-is-not-use.tex > "$RUNNER_TEMP/latex-$pass.log" || { tail -60 "$RUNNER_TEMP/latex-$pass.log"; exit 1; }
+          done
+          if grep -E 'undefined references|undefined citations|multiply defined|Overfull .[hv]box' paper/access-is-not-use.log; then exit 1; fi
+          pdfinfo "$pdf" | grep -E '^Pages: +94$'
+          pdftotext -layout "$pdf" "$RUNNER_TEMP/after.txt"
+          cmp "$RUNNER_TEMP/before.txt" "$RUNNER_TEMP/after.txt"
+          pdfinfo -url "$pdf" > "$RUNNER_TEMP/after.urls"
+          sed 's@access-is-not-use-codes/tree/@access-is-not-use/tree/@g' "$RUNNER_TEMP/before.urls" | cmp - "$RUNNER_TEMP/after.urls"
+          grep github.com "$RUNNER_TEMP/after.urls"
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.parse import unquote,urlsplit
+          import re, subprocess
+          paths = set(subprocess.check_output(['git','ls-files','-z'],text=True).split(chr(0)))
+          checked=0
+          for doc in sorted(Path(p) for p in paths if p.endswith('.md')):
+              text=doc.read_text()
+              assert 'access-is-not-use-codes' not in text, doc
+              for raw in re.findall(r'\]\(([^)\s]+)\)',text):
+                  link=urlsplit(raw)
+                  if link.scheme or link.netloc or not link.path:
+                      continue
+                  assert (doc.parent / unquote(link.path)).exists(), (doc,raw)
+                  checked+=1
+          print('Verified',checked,'local documentation links')
           PY
-      - name: Preserve original publication dates and authors
+      - name: Publish the manuscript and research guide
         shell: bash
         run: |
           python3 - <<'PY'
           import json, pathlib, hashlib
           p = pathlib.Path('MANIFEST_SHA256.json')
           m = json.loads(p.read_text())
-          for name in ['docs/versions.md']:
+          for name in ['README.md', 'docs/aftercare.py', 'docs/aftercare.svg', 'REPLICATION.md', 'replication/clean_reproduction/README.md', 'validation/README.md', 'paper/access-is-not-use.tex', 'paper/access-is-not-use.pdf']:
               m[name] = hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()
           p.write_text(json.dumps(m, ensure_ascii=False, sort_keys=True, indent=2)+'\n')
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- MANIFEST_SHA256.json docs/versions.md
+          git add -- MANIFEST_SHA256.json README.md docs/aftercare.py docs/aftercare.svg REPLICATION.md replication/clean_reproduction/README.md validation/README.md paper/access-is-not-use.tex paper/access-is-not-use.pdf
           git diff --cached --stat
           if ! git diff --cached --quiet; then
-              git commit -m 'Document original publication dates, tag targets and archive integrity'
+              git commit -m 'Point the paper to its original snapshot and illustrate who loses follow-up time'
               git push origin HEAD:main
           fi
