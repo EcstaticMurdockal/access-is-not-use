@@ -5,7 +5,7 @@
 - Separate the equilibrium, adoption, allocation, policy, welfare and validation code into a typed Python package. Preserve the original model and runner entry points.
 - Reject nonfinite parameters and impossible service totals. Require complete two-sided checks and a minimum share of eligible draws in the seeded derivative audit.
 - Rebuild the baseline and extended runs in independent directories. Check inputs and reference data by digest and compare numerical outputs with documented tolerances or exact bytes.
-- Organize the survey data, robustness checks, figure scripts and reference results. Update LaTeX input paths while retaining the original PDF and the v1.5.0 citation.
+- Organize the survey data, robustness checks, figure scripts and reference results. Update LaTeX input paths while preserving the manuscript text and v1.5.0 citation. Refresh bibliography destinations for relocated attachments. See [source access notes](docs/sources.md).
 - Add the interactive two-group calculator, independent numerical tests, policy and claims charts, and two illustrations. Extend CI to cover the policy bounds and the common-pool prediction.
 
 ## v1.5.1

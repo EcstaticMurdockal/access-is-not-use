@@ -106,7 +106,7 @@ The baseline verifies 86 inputs, runs 11 stages in a separate directory and comp
 | Which policy wins? | [Welfare bounds](replication/model_checks/ranking_bounds.py) | [Intervals](replication/model_checks/ranking_bounds.json) |
 | What can we observe? | [Six public studies](replication/public_hearing_evidence) | [All results](RESULTS_MAP.csv) |
 
-[Project structure](docs/guide.md) · [Input ledger](data/provenance.json) · [Tests](tests) · [Version history](docs/versions.md)
+[Project structure](docs/guide.md) · [Source access notes](docs/sources.md) · [Input ledger](data/provenance.json) · [Tests](tests) · [Version history](docs/versions.md)
 
 ## Authorship and citation
 

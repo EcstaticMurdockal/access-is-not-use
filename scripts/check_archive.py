@@ -77,8 +77,21 @@ def check_paper():
     urls = {u for u in links if u.startswith(("http:", "https:"))}
     snapshot = f"{REPO}/tree/v1.5.0"
     expected = {snapshot, snapshot + "/replication/public_hearing_evidence"}
+    edition = f"{REPO}/blob/v1.6.0/"
+    note = edition + "docs/sources.md#"
+    expected.update({
+        note + "north-west-london-referrals", note + "north-west-london-transfers",
+        note + "australian-maintenance-agreements",
+        edition + "replication/london_queues/lewisham_june2007.pdf",
+    })
+    for url in expected:
+        if url.startswith(edition):
+            path, _, anchor = url.removeprefix(edition).partition("#")
+            check((ROOT / path).is_file(), f"Missing cited file {path}")
+            if anchor:
+                check("## " + anchor.replace("-", " ") in read(path).lower(), f"Missing {anchor}")
     actual = {u for u in urls if u.startswith("https://github.com/EcstaticMurdockal/")}
-    check(actual == expected and all(u in source for u in expected), "Unexpected paper archive links")
+    check(actual == expected and all(u in source.replace(r"\#", "#") for u in expected), "Unexpected paper archive links")
     print(f"Verified paper inputs, author and snapshot. Parsed {len(urls)} PDF URLs")
     return urls
 

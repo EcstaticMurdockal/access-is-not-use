@@ -24,7 +24,7 @@ For local setup, create a virtual environment with `python -m venv .venv`. Activ
 
 ## Check the release
 
-Run `python scripts/check_archive.py` before regenerating any tracked files. This checks the SHA-256 manifest, Markdown paths, SVG references, manuscript inputs and its two GitHub links. It requires Poppler. The [overview](README.md) uses original vector illustrations and [data-driven SVG charts](docs/graphs.py). The printed manuscript retains its original figures. The [project guide](docs/guide.md) includes a typed Python example.
+Run `python scripts/check_archive.py` before regenerating any tracked files. This checks the SHA-256 manifest, Markdown paths, SVG references, manuscript inputs and its historical snapshot and source-note links. It requires Poppler. The [overview](README.md) uses original vector illustrations and [data-driven SVG charts](docs/graphs.py). The printed manuscript retains its original figures. The [project guide](docs/guide.md) includes a typed Python example.
 
 ## How the model is checked
 

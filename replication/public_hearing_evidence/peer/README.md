@@ -14,5 +14,5 @@ For visits per person N and the first-visit indicator I = 1(N > 0), the number o
 
 ## Sources
 
-- Chuan-Fen Liu, Margaret P. Collins, Pamela E. Souza and Bevan Yueh (2011), *Long-term cost-effectiveness of screening strategies for hearing loss*, Journal of Rehabilitation Research and Development, 48(3), 235–244. Especially Methods, pp. 236–237, and Table 3, p. 239. [Journal PDF](https://www.rehab.research.va.gov/jour/11/483/pdf/liu.pdf) · [DOI](https://doi.org/10.1682/JRRD.2010.03.0041).
+- Chuan-Fen Liu, Margaret P. Collins, Pamela E. Souza and Bevan Yueh (2011), *Long-term cost-effectiveness of screening strategies for hearing loss*, Journal of Rehabilitation Research and Development, 48(3), 235–244. Especially Methods, pp. 236–237, and Table 3, p. 239. [PubMed](https://pubmed.ncbi.nlm.nih.gov/21480098/) · [Journal PDF](https://www.rehab.research.va.gov/jour/11/483/pdf/liu.pdf) · [DOI](https://doi.org/10.1682/JRRD.2010.03.0041).
 - Bevan Yueh and colleagues (2010), *Long-term effectiveness of screening for hearing loss: the SAI-WHAT randomized trial*. Primary clinical analysis, with different denominators. [PubMed](https://pubmed.ncbi.nlm.nih.gov/20398111/).
